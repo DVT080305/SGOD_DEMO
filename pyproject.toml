@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sgod-federated"
+version = "0.1.0"
+description = "SGOD CAN CNN with three-client FedAvg"
+requires-python = ">=3.12,<3.13"
+dependencies = ["flwr==1.44.0", "numpy==2.3.5", "torch==2.15.0+cpu"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sgod"]
+
+[tool.flwr.app]
+publisher = "sgod"
+fab-include = ["src/sgod/**/*.py"]
+
+[tool.flwr.app.components]
+serverapp = "sgod.federated.server_app:app"
+clientapp = "sgod.federated.client_app:app"
+
+[tool.flwr.app.config]
+experiment = "sgod"

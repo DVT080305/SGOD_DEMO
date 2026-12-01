@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": {
+    "train_sequence_context_and_loader": true,
+    "validation_sequence_context_and_loader": true,
+    "test_sequence_context_and_loader": true,
+    "cross_split_frame_overlap_zero": true,
+    "cross_split_model_input_sequence_duplicates_zero": true,
+    "scaler_fit_train_only_independent_statistics_verified": true,
+    "client_frames_disjoint_and_train_union_exact": true,
+    "baseline_fl_sequence_pool_identical": true,
+    "client_export_features_and_labels_verified": true,
+    "all_inferred_attack_clusters_have_positive_sequence_endpoints": true,
+    "raw_inputs_unchanged": true
+  },
+  "feature_count": 24,
+  "sequence_shape": [
+    64,
+    24
+  ],
+  "max_numeric_train_mean_abs": 1.607764150917388e-08,
+  "max_numeric_train_variance_deviation": 6.30252179334434e-08
+}

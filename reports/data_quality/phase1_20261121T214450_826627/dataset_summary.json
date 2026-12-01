@@ -1,0 +1,424 @@
+{
+  "run_id": "phase1_20261121T214450_826627",
+  "splits": {
+    "train": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train",
+      "frame_count": 10456350,
+      "sequence_count": 323088,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 271601,
+        "DoS": 12681,
+        "Fuzzy": 11539,
+        "Gear": 13326,
+        "RPM": 13941
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/processed/phase1_20261121T214450_826627/train",
+      "frame_class_counts": {
+        "Normal": 8785421,
+        "DoS": 416160,
+        "Fuzzy": 383625,
+        "Gear": 422667,
+        "RPM": 448477
+      }
+    },
+    "validation": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "validation",
+      "frame_count": 2169040,
+      "sequence_count": 67160,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 56914,
+        "DoS": 2724,
+        "Fuzzy": 1240,
+        "Gear": 2865,
+        "RPM": 3417
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/processed/phase1_20261121T214450_826627/validation",
+      "frame_class_counts": {
+        "Normal": 1831648,
+        "DoS": 88397,
+        "Fuzzy": 47118,
+        "Gear": 91527,
+        "RPM": 110350
+      }
+    },
+    "test": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "test",
+      "frame_count": 2215417,
+      "sequence_count": 68624,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 58897,
+        "DoS": 2515,
+        "Fuzzy": 1586,
+        "Gear": 2636,
+        "RPM": 2990
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/processed/phase1_20261121T214450_826627/test",
+      "frame_class_counts": {
+        "Normal": 1892221,
+        "DoS": 82964,
+        "Fuzzy": 61104,
+        "Gear": 83058,
+        "RPM": 96070
+      }
+    }
+  },
+  "clients": {
+    "1": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train_client",
+      "frame_count": 3489826,
+      "sequence_count": 107800,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 90447,
+        "DoS": 4338,
+        "Fuzzy": 3963,
+        "Gear": 4426,
+        "RPM": 4626
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/clients/phase1_20261121T214450_826627/client_1",
+      "block_count": 77
+    },
+    "2": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train_client",
+      "frame_count": 3485634,
+      "sequence_count": 107685,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 90569,
+        "DoS": 4157,
+        "Fuzzy": 3757,
+        "Gear": 4503,
+        "RPM": 4699
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/clients/phase1_20261121T214450_826627/client_2",
+      "block_count": 76
+    },
+    "3": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train_client",
+      "frame_count": 3480890,
+      "sequence_count": 107603,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 90585,
+        "DoS": 4186,
+        "Fuzzy": 3819,
+        "Gear": 4397,
+        "RPM": 4616
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/clients/phase1_20261121T214450_826627/client_3",
+      "block_count": 76
+    }
+  },
+  "coverage": {
+    "train": {
+      "inferred_clusters": 848,
+      "covered_by_positive_endpoints": 848
+    },
+    "validation": {
+      "inferred_clusters": 182,
+      "covered_by_positive_endpoints": 182
+    },
+    "test": {
+      "inferred_clusters": 170,
+      "covered_by_positive_endpoints": 170
+    }
+  },
+  "acceptance": {
+    "status": "passed",
+    "checks": {
+      "train_sequence_context_and_loader": true,
+      "validation_sequence_context_and_loader": true,
+      "test_sequence_context_and_loader": true,
+      "cross_split_frame_overlap_zero": true,
+      "cross_split_model_input_sequence_duplicates_zero": true,
+      "scaler_fit_train_only_independent_statistics_verified": true,
+      "client_frames_disjoint_and_train_union_exact": true,
+      "baseline_fl_sequence_pool_identical": true,
+      "client_export_features_and_labels_verified": true,
+      "all_inferred_attack_clusters_have_positive_sequence_endpoints": true,
+      "raw_inputs_unchanged": true
+    },
+    "feature_count": 24,
+    "sequence_shape": [
+      64,
+      24
+    ],
+    "max_numeric_train_mean_abs": 1.607764150917388e-08,
+    "max_numeric_train_variance_deviation": 6.30252179334434e-08
+  },
+  "limitations": [
+    "No IDS model, Flower training or blockchain system has been trained or implemented in phase 1.",
+    "Inference is current-frame classification from causal context, not whole-window any-attack detection.",
+    "Held-out intervals belong to the same collection recordings; no claim of generalization to unseen vehicles.",
+    "Cross-split exact normalized sequence hashes are checked; arbitrary time-shifted near-duplicates are not certified absent.",
+    "Dataset authenticity is recorded by local SHA-256; no official release checksum was supplied.",
+    "Federated preprocessing sufficient statistics are not a differential-privacy guarantee."
+  ]
+}

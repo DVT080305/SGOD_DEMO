@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "stage": "phase3_step2_network",
+  "chain_id": 20261126,
+  "validators": [
+    {
+      "url": "http://validator1:8545",
+      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25",
+      "peers": 3,
+      "validator_count": 4,
+      "account_permissioning_verified": true,
+      "node_allowlist_verified": true
+    },
+    {
+      "url": "http://validator2:8545",
+      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25",
+      "peers": 3,
+      "validator_count": 4,
+      "account_permissioning_verified": true,
+      "node_allowlist_verified": true
+    },
+    {
+      "url": "http://validator3:8545",
+      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25",
+      "peers": 3,
+      "validator_count": 4,
+      "account_permissioning_verified": true,
+      "node_allowlist_verified": true
+    },
+    {
+      "url": "http://validator4:8545",
+      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25",
+      "peers": 3,
+      "validator_count": 4,
+      "account_permissioning_verified": true,
+      "node_allowlist_verified": true
+    }
+  ],
+  "payload_description": "SGOD phase 3 step 2 blockchain connectivity probe",
+  "payload_sha256": "8e906ac63aa393660a3615550b06231116ebbd19f3460809cb5dadef8a2d6dde",
+  "transaction_hash": "0xef994efc264b630f50c386e4cc2c8bb0e442baa09a5af8f3f14e524f3f700274",
+  "transaction_block_number": 5,
+  "transaction_block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+  "confirmation_seconds": 2.220164781999756,
+  "replication": [
+    {
+      "url": "http://validator1:8545",
+      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "stored_hash_verified": true
+    },
+    {
+      "url": "http://validator2:8545",
+      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "stored_hash_verified": true
+    },
+    {
+      "url": "http://validator3:8545",
+      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "stored_hash_verified": true
+    },
+    {
+      "url": "http://validator4:8545",
+      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "stored_hash_verified": true
+    }
+  ],
+  "unauthorized_sender_checks": [
+    {
+      "url": "http://validator1:8545",
+      "rejected": true,
+      "reason": "-32007: Sender account not authorized to send transactions"
+    },
+    {
+      "url": "http://validator2:8545",
+      "rejected": true,
+      "reason": "-32007: Sender account not authorized to send transactions"
+    },
+    {
+      "url": "http://validator3:8545",
+      "rejected": true,
+      "reason": "-32007: Sender account not authorized to send transactions"
+    },
+    {
+      "url": "http://validator4:8545",
+      "rejected": true,
+      "reason": "-32007: Sender account not authorized to send transactions"
+    }
+  ],
+  "block_production_verified": true,
+  "elapsed_seconds": 29.69033357299986,
+  "scope": "Real hash transaction only; no model contract, poisoning defense or FL integration.",
+  "phase2_files_unchanged": true
+}

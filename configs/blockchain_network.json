@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "chain_id": 20261126,
+  "besu_image": "hyperledger/besu:26.11.2@sha256:19d6cf7fffda207c814778b301b9d4eb8f6f2d7acaad7e4ca4a974784b4f8554",
+  "tools_image": "sgod-blockchain-tools:0.1.0",
+  "validator_count": 4,
+  "subnet": "172.30.62.0/24",
+  "block_period_seconds": 2,
+  "request_timeout_seconds": 4,
+  "startup_timeout_seconds": 180,
+  "rpc_timeout_seconds": 5,
+  "transaction_timeout_seconds": 60
+}

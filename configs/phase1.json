@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "seed": 2026,
+  "input_manifest": "data/manifests/interim_20261121T181217_078729.json",
+  "split_proposal": "reports/data_quality/temporal_analysis_20261121T211844_201753/split_proposal.json",
+  "requirements_document": null,
+  "feature_lookback_ms": 100,
+  "window_size": 64,
+  "stride": 32,
+  "max_sequence_span_ms": 250,
+  "warmup_ms": 100,
+  "guard_seconds_each_side": 1,
+  "client_count": 3,
+  "train_block_seconds": 30,
+  "label_rule": "label of the final frame of the causal sequence",
+  "duplicate_policy": "fail_on_exact_cross_split_model_input_duplicates",
+  "minimum_sequences_per_class": 100,
+  "source_gap_seconds": 1,
+  "sequence_task": "classify_current_CAN_frame_from_past_and_current_frames",
+  "notes": "Engineering choices frozen before training; not inherited from the previous project context."
+}

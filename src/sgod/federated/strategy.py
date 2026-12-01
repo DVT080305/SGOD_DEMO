@@ -1,0 +1,93 @@
+"""FedAvg requiring exactly the three expected clients in every round."""
+import time
+import numpy as np
+import torch
+from flwr.app import MetricRecord
+from flwr.serverapp.strategy import FedAvg
+from sgod.federated.common import state_digest, tensor_bytes, validate_state
+
+
+class StrictFedAvg(FedAvg):
+    def __init__(self, expected_counts, connection_timeout=180):
+        super().__init__(fraction_train=1.0, fraction_evaluate=0.0,
+                         min_train_nodes=3, min_evaluate_nodes=0, min_available_nodes=3,
+                         train_metrics_aggr_fn=self.aggregate_metrics)
+        self.expected_counts = {int(k):int(v) for k,v in expected_counts.items()}
+        if set(self.expected_counts) != {1,2,3} or min(self.expected_counts.values()) < 1:
+            raise ValueError("Exactly clients 1, 2, 3 with positive sample counts are required")
+        self.connection_timeout = connection_timeout
+        self.round_audits = {}
+
+    @staticmethod
+    def aggregate_metrics(records, weight_key):
+        total = sum(record["metrics"][weight_key] for record in records)
+        return MetricRecord({key: sum(record["metrics"][key]*record["metrics"][weight_key]
+                                     for record in records)/total
+                             for key in ("train-loss", "train-objective-loss", "train-seconds")})
+
+    def configure_train(self, server_round, arrays, config, grid):
+        deadline = time.monotonic()+self.connection_timeout
+        while len(list(grid.get_node_ids())) < 3:
+            if time.monotonic() > deadline:
+                raise TimeoutError("Timed out waiting for all three clients")
+            time.sleep(1)
+        if len(list(grid.get_node_ids())) != 3:
+            raise ValueError("Unexpected number of connected nodes")
+        messages = list(super().configure_train(server_round, arrays, config, grid))
+        if len(messages) != 3:
+            raise ValueError("Round must dispatch to exactly three nodes")
+        self.dispatched_nodes = {msg.metadata.dst_node_id for msg in messages}
+        self.input_state = arrays.to_torch_state_dict()
+        self.input_hash = state_digest(self.input_state)
+        self.round_started = time.perf_counter()
+        return messages
+
+    def aggregate_train(self, server_round, replies):
+        replies = list(replies)
+        if len(replies) != 3 or any(reply.has_error() for reply in replies):
+            raise ValueError("Round aborted: three successful replies are required")
+        if {reply.metadata.src_node_id for reply in replies} != self.dispatched_nodes:
+            raise ValueError("Round reply node identities do not match dispatch")
+        seen, updates, clients = set(), [], []
+        for reply in replies:
+            audit, metrics = reply.content["audit"], reply.content["metrics"]
+            client_id = audit["client-id"]
+            if type(client_id) is not int or client_id not in self.expected_counts or client_id in seen:
+                raise ValueError("Duplicate or unexpected client identity")
+            seen.add(client_id)
+            if audit["round"] != server_round or audit["input-hash"] != self.input_hash:
+                raise ValueError("Stale round or incorrect input model")
+            count = metrics["num-examples"]
+            if type(count) is not int or count != self.expected_counts[client_id]:
+                raise ValueError("Client sample count differs from verified manifest")
+            if any(not np.isfinite(value) for value in metrics.values()):
+                raise ValueError("Non-finite client metric")
+            state = reply.content["arrays"].to_torch_state_dict()
+            validate_state(state, self.input_state)
+            output_hash = state_digest(state)
+            if output_hash != audit["output-hash"] or output_hash == self.input_hash:
+                raise ValueError("Client update hash mismatch or unchanged weights")
+            updates.append((count, state))
+            clients.append(dict(client_id=client_id, sequences=count,
+                                input_state_sha256=self.input_hash, output_state_sha256=output_hash,
+                                tensor_payload_bytes=tensor_bytes(state), metrics=dict(metrics)))
+        arrays, metrics = super().aggregate_train(server_round, replies)
+        if arrays is None:
+            raise ValueError("Flower returned no aggregated model")
+        result = arrays.to_torch_state_dict()
+        validate_state(result, self.input_state)
+        # Independent float64 calculation checks actual Flower weighted aggregation.
+        total = sum(count for count, _ in updates)
+        for name, value in result.items():
+            expected = sum(state[name].double()*(count/total) for count,state in updates)
+            if not torch.allclose(value.double(), expected, rtol=1e-5, atol=1e-6):
+                raise ValueError(f"FedAvg verification failed for {name}")
+        self.round_audits[server_round] = dict(
+            round=server_round, clients=sorted(clients,key=lambda item:item["client_id"]),
+            total_sequences=total, aggregation_verified=True,
+            global_input_sha256=self.input_hash, global_output_sha256=state_digest(result),
+            train_and_aggregation_seconds=time.perf_counter()-self.round_started,
+            download_tensor_payload_bytes=3*tensor_bytes(self.input_state),
+            upload_tensor_payload_bytes=sum(tensor_bytes(state) for _,state in updates),
+            byte_measurement_scope="model tensor payload only; excludes Flower/HTTP/TCP overhead")
+        return arrays, metrics

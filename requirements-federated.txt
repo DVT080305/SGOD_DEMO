@@ -1,0 +1,2 @@
+-r requirements-training.txt
+flwr==1.44.0

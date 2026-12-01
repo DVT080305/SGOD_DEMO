@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "run_id": "interim_20261121T181217_078729",
+  "created_at": "2026-11-21T18:12:17.078729+07:00",
+  "cleaning_plan": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\manifests\\raw_duplicates_20261121T180126_479570_cleaning_plan.json",
+  "cleaning_plan_sha256": "847db344c6ecc4173acb5cd9d1f551569e1a901e9d4aa3e33fb051a8fcffde49",
+  "raw_file_sha256": {
+    "DoS_dataset.csv": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+    "Fuzzy_dataset.csv": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+    "gear_dataset.csv": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+    "RPM_dataset.csv": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+    "normal_run_data.txt": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea"
+  },
+  "label_mapping": {
+    "Normal": 0,
+    "DoS": 1,
+    "Fuzzy": 2,
+    "Gear": 3,
+    "RPM": 4
+  },
+  "columns": [
+    "timestamp",
+    "can_id",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "flag",
+    "label",
+    "source_file",
+    "source_line",
+    "recording_id"
+  ],
+  "timestamp_unit": "seconds; numeric values preserve raw float64 precision",
+  "can_id_and_payload_encoding": "decimal integers converted from hexadecimal",
+  "missing_payload_bytes": "zero padded after DLC; original DLC retained",
+  "source_line_numbering": "one-based physical raw-file lines",
+  "recording_boundary_rule": "separate planned region per output; audited maximum gap of 1 second",
+  "compression": "none (ordinary UTF-8 CSV)",
+  "independent_verifier_parser_sha256": "89c6d7020c51b83bb6eba5fccc7c85bc298d7c43d5c45c6d2e6fb146fa50f58b",
+  "python_version": "3.12.14",
+  "source_code_sha256": {
+    "interim.py": "2a95e3cd9fd4724455279d99b79dd2fbc52057bb89421b304fd4c84327a948c9",
+    "raw_can.py": "e3a40954779ef67c07f427c333a57d15031a170fff1e2cc96d10b67b91a3ddc4"
+  },
+  "recordings": [
+    {
+      "recording_id": "DoS_dataset_segment_1",
+      "path": "data/interim/interim_20261121T181217_078729/DoS_dataset_segment_1.csv",
+      "source_file": "DoS_dataset.csv",
+      "source_start_line_1based": 1,
+      "source_end_line_1based_inclusive": 2774703,
+      "frame_count": 2774703,
+      "class_counts": [
+        2187182,
+        587521,
+        0,
+        0,
+        0
+      ],
+      "raw_region_sha256": "47c11d309a752d7b3428a094ef70cee8f25c48720223be993d37d980ac57ce7b",
+      "sha256": "557e0b3fd4310d4c68b347d307b3fdc27e352ee3b853e53bba99e9da1a057eea",
+      "size_bytes": 259641915,
+      "compressed_source": {
+        "path": "data/interim/interim_20261121T181217_078729/DoS_dataset_segment_1.csv.gz",
+        "sha256": "4c8ae2a610ea3d03905710fa69f847843bbd33b27aca3c92747dba044e951f3a",
+        "size_bytes": 35505488
+      }
+    },
+    {
+      "recording_id": "DoS_dataset_segment_2",
+      "path": "data/interim/interim_20261121T181217_078729/DoS_dataset_segment_2.csv",
+      "source_file": "DoS_dataset.csv",
+      "source_start_line_1based": 2774704,
+      "source_end_line_1based_inclusive": 3665771,
+      "frame_count": 891068,
+      "class_counts": [
+        891068,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec",
+      "sha256": "1c50068f992044f1797036910bb7eb0b7d62811f315c203a91aeca11b11cac51",
+      "size_bytes": 85201711,
+      "compressed_source": {
+        "path": "data/interim/interim_20261121T181217_078729/DoS_dataset_segment_2.csv.gz",
+        "sha256": "456e144f4fd1fc69f83f099cea4454543e0817a7ceda955e9a58783c738cb9d7",
+        "size_bytes": 12087827
+      }
+    },
+    {
+      "recording_id": "Fuzzy_dataset_segment_1",
+      "path": "data/interim/interim_20261121T181217_078729/Fuzzy_dataset_segment_1.csv",
+      "source_file": "Fuzzy_dataset.csv",
+      "source_start_line_1based": 1,
+      "source_end_line_1based_inclusive": 2947792,
+      "frame_count": 2947792,
+      "class_counts": [
+        2455945,
+        0,
+        491847,
+        0,
+        0
+      ],
+      "raw_region_sha256": "70f1b91740ff1a9f60793cd78329ec56e1268d488ddee4bfbd2693cd6f5a2503",
+      "sha256": "f81c6a774428305baf08e64cf279c3bcc832820745f8d8831e35c5768949f6f0",
+      "size_bytes": 295997043,
+      "compressed_source": {
+        "path": "data/interim/interim_20261121T181217_078729/Fuzzy_dataset_segment_1.csv.gz",
+        "sha256": "701a695861f6c90b5c50b4e2df7a3babe94d49c91a52683d7676c34fa1c6e32a",
+        "size_bytes": 47767664
+      }
+    },
+    {
+      "recording_id": "gear_dataset_segment_1",
+      "path": "data/interim/interim_20261121T181217_078729/gear_dataset_segment_1.csv",
+      "source_file": "gear_dataset.csv",
+      "source_start_line_1based": 1,
+      "source_end_line_1based_inclusive": 3552074,
+      "frame_count": 3552074,
+      "class_counts": [
+        2954822,
+        0,
+        0,
+        597252,
+        0
+      ],
+      "raw_region_sha256": "c556226ea3bd87f1d98406018cda83e92b04aac463086a46585b908d07c1df8d",
+      "sha256": "2b49db9759bf24e100811563d276e46beed7b6b1b7cf2d99a36259d8b2a1eadb",
+      "size_bytes": 345860563,
+      "compressed_source": {
+        "path": "data/interim/interim_20261121T181217_078729/gear_dataset_segment_1.csv.gz",
+        "sha256": "8bc9fb1567e97541fa798f74129905bee8a106063c3f830aad67f13eb1a617a9",
+        "size_bytes": 47101225
+      }
+    },
+    {
+      "recording_id": "RPM_dataset_segment_1",
+      "path": "data/interim/interim_20261121T181217_078729/RPM_dataset_segment_1.csv",
+      "source_file": "RPM_dataset.csv",
+      "source_start_line_1based": 1,
+      "source_end_line_1based_inclusive": 3730634,
+      "frame_count": 3730634,
+      "class_counts": [
+        3075737,
+        0,
+        0,
+        0,
+        654897
+      ],
+      "raw_region_sha256": "f97d7faa6aeeb603bf901b400a1b6dd169c0ce5959ece9093ff6b18c765becc9",
+      "sha256": "a8464da655041f7d95a7d38289075a4bb7a6c95df988fccc23b9464b60e9e993",
+      "size_bytes": 357439386,
+      "compressed_source": {
+        "path": "data/interim/interim_20261121T181217_078729/RPM_dataset_segment_1.csv.gz",
+        "sha256": "0b22cfdc800988a0596da3dc3caf9f391ed9f1bd8f79c6094af4c7aacb9238d7",
+        "size_bytes": 49205281
+      }
+    },
+    {
+      "recording_id": "normal_run_data_segment_1",
+      "path": "data/interim/interim_20261121T181217_078729/normal_run_data_segment_1.csv",
+      "source_file": "normal_run_data.txt",
+      "source_start_line_1based": 1,
+      "source_end_line_1based_inclusive": 988871,
+      "frame_count": 988871,
+      "class_counts": [
+        988871,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_region_sha256": "c8e67556d38e2afa20cd01b0a1f035e7a6aafe735b12b2a440e780c9d291558c",
+      "sha256": "793ef32c5906ec163268e8db376029ab3b9eb24b0e36d1a25c34695290e1d4c1",
+      "size_bytes": 101665624,
+      "compressed_source": {
+        "path": "data/interim/interim_20261121T181217_078729/normal_run_data_segment_1.csv.gz",
+        "sha256": "ebecec2343883d67099fedd8b55c14150149be5a74decb114d17daf7b298aacf",
+        "size_bytes": 14696789
+      }
+    }
+  ],
+  "exclusions": {
+    "redundant_recording_ids": [
+      "Fuzzy_dataset_segment_2",
+      "RPM_dataset_segment_2",
+      "gear_dataset_segment_2"
+    ],
+    "invalid_raw_rows": [
+      {
+        "filename": "normal_run_data.txt",
+        "line_1based": 988872,
+        "reason": "normal_text_format",
+        "text": "Timestamp: 1479121941.287013"
+      }
+    ]
+  },
+  "expected_counts": {
+    "valid_raw_frames_including_duplicates": 17558346,
+    "redundant_normal_copies": 2673204,
+    "invalid_physical_lines": 1,
+    "retained_frames": 14885142,
+    "retained_class_counts": {
+      "Normal": 12553625,
+      "DoS": 587521,
+      "Fuzzy": 491847,
+      "Gear": 597252,
+      "RPM": 654897
+    },
+    "all_attack_frames_preserved": true
+  },
+  "verification": {
+    "all_rows_compared_to_raw": true,
+    "verified_frames": 14885142,
+    "verified_class_counts": {
+      "Normal": 12553625,
+      "DoS": 587521,
+      "Fuzzy": 491847,
+      "Gear": 597252,
+      "RPM": 654897
+    },
+    "all_provenance_fields_verified": true,
+    "recording_order_and_continuity_verified": true,
+    "recordings": [
+      {
+        "recording_id": "DoS_dataset_segment_1",
+        "verified_frames": 2774703
+      },
+      {
+        "recording_id": "DoS_dataset_segment_2",
+        "verified_frames": 891068
+      },
+      {
+        "recording_id": "Fuzzy_dataset_segment_1",
+        "verified_frames": 2947792
+      },
+      {
+        "recording_id": "gear_dataset_segment_1",
+        "verified_frames": 3552074
+      },
+      {
+        "recording_id": "RPM_dataset_segment_1",
+        "verified_frames": 3730634
+      },
+      {
+        "recording_id": "normal_run_data_segment_1",
+        "verified_frames": 988871
+      }
+    ]
+  },
+  "raw_files_unchanged": true,
+  "finished_at": "2026-11-21T18:21:36.989732+07:00",
+  "elapsed_seconds": 559.912,
+  "format_conversion": {
+    "conversion_id": "csv_decompress_20261121T190520_943070",
+    "converted_at": "2026-11-21T19:05:33.931477+07:00",
+    "script_sha256": "7aa7fe7217c2fbac6eb54d31a531577dc55de026b1af991eac39ee6036cab49c",
+    "original_manifest_backup": "data/manifests/interim_20261121T181217_078729_gzip_before_csv_decompress_20261121T190520_943070.json",
+    "original_manifest_sha256": "d4304b66ceb1af0f93b94b790c816c4a7cfa51d0455ca0510d615d962247828e",
+    "report_path": "reports/data_quality/csv_decompress_20261121T190520_943070.json",
+    "all_csv_bytes_identical_to_verified_gzip_contents": true,
+    "previous_raw_verification_preserved_through_lossless_decompression": true,
+    "gzip_originals_retained": true
+  }
+}

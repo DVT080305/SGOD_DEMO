@@ -1,0 +1,13 @@
+Verifying each role's Phase 1 artifacts...
+Prepared: C:\Users\DEL\Desktop\SGOD_data\experiments\federated_full_20261122T081053_401388Z
+Docker step: compose_validate
+Docker step: build
+Docker step: image_inspect
+Docker step: startup
+Docker step: container_ids
+Docker step: container_inspect
+Docker step: training
+Docker step: container_requirements
+Federated run passed: C:\Users\DEL\Desktop\SGOD_data\experiments\federated_full_20261122T081053_401388Z
+Docker step: container_logs
+Docker step: shutdown

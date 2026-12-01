@@ -1,0 +1,449 @@
+{
+  "run_id": "raw_audit_20261121T175316_449605",
+  "started_at": "2026-11-21T17:53:16.449605+07:00",
+  "finished_at": "2026-11-21T17:55:55.051023+07:00",
+  "python_version": "3.12.14",
+  "script_sha256": "89c6d7020c51b83bb6eba5fccc7c85bc298d7c43d5c45c6d2e6fb146fa50f58b",
+  "raw_files": [
+    {
+      "filename": "DoS_dataset.csv",
+      "size_bytes": 190058708,
+      "sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "physical_lines": 3665771,
+      "valid_records": 3665771,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "Fuzzy_dataset.csv",
+      "size_bytes": 198520767,
+      "sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "physical_lines": 3838860,
+      "valid_records": 3838860,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "gear_dataset.csv",
+      "size_bytes": 230320414,
+      "sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "physical_lines": 4443142,
+      "valid_records": 4443142,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "RPM_dataset.csv",
+      "size_bytes": 239581936,
+      "sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "physical_lines": 4621702,
+      "valid_records": 4621702,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "normal_run_data.txt",
+      "size_bytes": 87371776,
+      "sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "physical_lines": 988872,
+      "valid_records": 988871,
+      "invalid_records": 1,
+      "unchanged_during_audit": true
+    }
+  ],
+  "files": [
+    {
+      "filename": "DoS_dataset.csv",
+      "attack_class": "DoS",
+      "size_bytes": 190058708,
+      "sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "normalized_records_with_flags_sha256": "cb5cc0ff343473b2e2faf3e75d16da31c2b446437804b526856ac0b2d465b118",
+      "unchanged_during_audit": true,
+      "physical_lines": 3665771,
+      "valid_records": 3665771,
+      "invalid_records": 0,
+      "invalid_reasons": {},
+      "invalid_examples": [],
+      "flag_counts": {
+        "R": 3078250,
+        "T": 587521
+      },
+      "dlc_counts": {
+        "2": 31188,
+        "8": 3634583
+      },
+      "distinct_can_ids": 27,
+      "can_id_min": 0,
+      "can_id_max": 1680,
+      "attack_can_id_top10": [
+        {
+          "can_id_hex": "0000",
+          "frames": 587521
+        }
+      ],
+      "first_timestamp": 1478198376.389427,
+      "last_timestamp": 1478201209.058944,
+      "equal_consecutive_timestamps": 0,
+      "negative_timestamp_jumps": 0,
+      "time_gaps_over_1s": 1,
+      "time_gap_examples": [
+        {
+          "previous_line_1based": 2774703,
+          "line_1based": 2774704,
+          "previous_timestamp": 1478200705.061203,
+          "timestamp": 1478200727.41947,
+          "delta_seconds": 22.358267068862915
+        }
+      ],
+      "segments_using_1s_gap": [
+        {
+          "start_line_1based": 1,
+          "end_line_1based_inclusive": 2774703,
+          "first_timestamp": 1478198376.389427,
+          "last_timestamp": 1478200705.061203,
+          "normal_frames": 2187182,
+          "attack_frames": 587521
+        },
+        {
+          "start_line_1based": 2774704,
+          "end_line_1based_inclusive": 3665771,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0
+        }
+      ],
+      "tail_valid_contiguous_rows": 4096,
+      "tail_records_without_flags_sha256": "9a5986aa77784b8976ee9ceed161b195498f5d712049e89cf5ac1f814da46f62",
+      "elapsed_seconds": 34.547
+    },
+    {
+      "filename": "Fuzzy_dataset.csv",
+      "attack_class": "Fuzzy",
+      "size_bytes": 198520767,
+      "sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "normalized_records_with_flags_sha256": "6a4ac18ae287dcff6f5219af79537ff359724f322546f883a92fa6494346d1e0",
+      "unchanged_during_audit": true,
+      "physical_lines": 3838860,
+      "valid_records": 3838860,
+      "invalid_records": 0,
+      "invalid_reasons": {},
+      "invalid_examples": [],
+      "flag_counts": {
+        "R": 3347013,
+        "T": 491847
+      },
+      "dlc_counts": {
+        "2": 34382,
+        "5": 53451,
+        "6": 3,
+        "8": 3751024
+      },
+      "distinct_can_ids": 2048,
+      "can_id_min": 0,
+      "can_id_max": 2047,
+      "attack_can_id_top10": [
+        {
+          "can_id_hex": "0322",
+          "frames": 294
+        },
+        {
+          "can_id_hex": "0502",
+          "frames": 293
+        },
+        {
+          "can_id_hex": "01e1",
+          "frames": 293
+        },
+        {
+          "can_id_hex": "0088",
+          "frames": 291
+        },
+        {
+          "can_id_hex": "0735",
+          "frames": 289
+        },
+        {
+          "can_id_hex": "0041",
+          "frames": 288
+        },
+        {
+          "can_id_hex": "0276",
+          "frames": 286
+        },
+        {
+          "can_id_hex": "05d1",
+          "frames": 285
+        },
+        {
+          "can_id_hex": "0123",
+          "frames": 284
+        },
+        {
+          "can_id_hex": "06e5",
+          "frames": 284
+        }
+      ],
+      "first_timestamp": 1478195721.903877,
+      "last_timestamp": 1478201209.058944,
+      "equal_consecutive_timestamps": 0,
+      "negative_timestamp_jumps": 0,
+      "time_gaps_over_1s": 1,
+      "time_gap_examples": [
+        {
+          "previous_line_1based": 2947792,
+          "line_1based": 2947793,
+          "previous_timestamp": 1478198187.937162,
+          "timestamp": 1478200727.41947,
+          "delta_seconds": 2539.4823081493378
+        }
+      ],
+      "segments_using_1s_gap": [
+        {
+          "start_line_1based": 1,
+          "end_line_1based_inclusive": 2947792,
+          "first_timestamp": 1478195721.903877,
+          "last_timestamp": 1478198187.937162,
+          "normal_frames": 2455945,
+          "attack_frames": 491847
+        },
+        {
+          "start_line_1based": 2947793,
+          "end_line_1based_inclusive": 3838860,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0
+        }
+      ],
+      "tail_valid_contiguous_rows": 4096,
+      "tail_records_without_flags_sha256": "9a5986aa77784b8976ee9ceed161b195498f5d712049e89cf5ac1f814da46f62",
+      "elapsed_seconds": 35.278
+    },
+    {
+      "filename": "gear_dataset.csv",
+      "attack_class": "Gear",
+      "size_bytes": 230320414,
+      "sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "normalized_records_with_flags_sha256": "1aded1977ad37c0bd9eb13ab7a3852f5e8dd4b57633e316f2fc80567e16c6e0c",
+      "unchanged_during_audit": true,
+      "physical_lines": 4443142,
+      "valid_records": 4443142,
+      "invalid_records": 0,
+      "invalid_reasons": {},
+      "invalid_examples": [],
+      "flag_counts": {
+        "R": 3845890,
+        "T": 597252
+      },
+      "dlc_counts": {
+        "2": 40165,
+        "8": 4402977
+      },
+      "distinct_can_ids": 26,
+      "can_id_min": 2,
+      "can_id_max": 1680,
+      "attack_can_id_top10": [
+        {
+          "can_id_hex": "043f",
+          "frames": 597252
+        }
+      ],
+      "first_timestamp": 1478193190.056566,
+      "last_timestamp": 1478201209.058944,
+      "equal_consecutive_timestamps": 0,
+      "negative_timestamp_jumps": 0,
+      "time_gaps_over_1s": 1,
+      "time_gap_examples": [
+        {
+          "previous_line_1based": 3552074,
+          "line_1based": 3552075,
+          "previous_timestamp": 1478195139.293625,
+          "timestamp": 1478200727.41947,
+          "delta_seconds": 5588.125844955444
+        }
+      ],
+      "segments_using_1s_gap": [
+        {
+          "start_line_1based": 1,
+          "end_line_1based_inclusive": 3552074,
+          "first_timestamp": 1478193190.056566,
+          "last_timestamp": 1478195139.293625,
+          "normal_frames": 2954822,
+          "attack_frames": 597252
+        },
+        {
+          "start_line_1based": 3552075,
+          "end_line_1based_inclusive": 4443142,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0
+        }
+      ],
+      "tail_valid_contiguous_rows": 4096,
+      "tail_records_without_flags_sha256": "9a5986aa77784b8976ee9ceed161b195498f5d712049e89cf5ac1f814da46f62",
+      "elapsed_seconds": 41.221
+    },
+    {
+      "filename": "RPM_dataset.csv",
+      "attack_class": "RPM",
+      "size_bytes": 239581936,
+      "sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "normalized_records_with_flags_sha256": "0c427b3ec2a4eb3296804016d373d03d05b8e7995c20e370d806ddc631042d98",
+      "unchanged_during_audit": true,
+      "physical_lines": 4621702,
+      "valid_records": 4621702,
+      "invalid_records": 0,
+      "invalid_reasons": {},
+      "invalid_examples": [],
+      "flag_counts": {
+        "R": 3966805,
+        "T": 654897
+      },
+      "dlc_counts": {
+        "2": 41476,
+        "8": 4580226
+      },
+      "distinct_can_ids": 26,
+      "can_id_min": 2,
+      "can_id_max": 1680,
+      "attack_can_id_top10": [
+        {
+          "can_id_hex": "0316",
+          "frames": 654897
+        }
+      ],
+      "first_timestamp": 1478191030.045114,
+      "last_timestamp": 1478201209.058944,
+      "equal_consecutive_timestamps": 0,
+      "negative_timestamp_jumps": 0,
+      "time_gaps_over_1s": 1,
+      "time_gap_examples": [
+        {
+          "previous_line_1based": 3730634,
+          "line_1based": 3730635,
+          "previous_timestamp": 1478192982.484684,
+          "timestamp": 1478200727.41947,
+          "delta_seconds": 7744.934786081314
+        }
+      ],
+      "segments_using_1s_gap": [
+        {
+          "start_line_1based": 1,
+          "end_line_1based_inclusive": 3730634,
+          "first_timestamp": 1478191030.045114,
+          "last_timestamp": 1478192982.484684,
+          "normal_frames": 3075737,
+          "attack_frames": 654897
+        },
+        {
+          "start_line_1based": 3730635,
+          "end_line_1based_inclusive": 4621702,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0
+        }
+      ],
+      "tail_valid_contiguous_rows": 4096,
+      "tail_records_without_flags_sha256": "9a5986aa77784b8976ee9ceed161b195498f5d712049e89cf5ac1f814da46f62",
+      "elapsed_seconds": 41.541
+    },
+    {
+      "filename": "normal_run_data.txt",
+      "attack_class": "Normal",
+      "size_bytes": 87371776,
+      "sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "normalized_records_with_flags_sha256": "62a4b3a8b1c5e428197632565af51e054baa3f88a7ad903651995df38c6cbc32",
+      "unchanged_during_audit": true,
+      "physical_lines": 988872,
+      "valid_records": 988871,
+      "invalid_records": 1,
+      "invalid_reasons": {
+        "normal_text_format": 1
+      },
+      "invalid_examples": [
+        {
+          "line_1based": 988872,
+          "reason": "normal_text_format",
+          "text": "Timestamp: 1479121941.287013"
+        }
+      ],
+      "flag_counts": {
+        "R": 988871
+      },
+      "dlc_counts": {
+        "2": 10129,
+        "5": 50606,
+        "8": 928136
+      },
+      "distinct_can_ids": 27,
+      "can_id_min": 2,
+      "can_id_max": 1680,
+      "attack_can_id_top10": [],
+      "first_timestamp": 1479121434.850202,
+      "last_timestamp": 1479121941.286773,
+      "equal_consecutive_timestamps": 0,
+      "negative_timestamp_jumps": 0,
+      "time_gaps_over_1s": 0,
+      "time_gap_examples": [],
+      "segments_using_1s_gap": [
+        {
+          "start_line_1based": 1,
+          "end_line_1based_inclusive": 988871,
+          "first_timestamp": 1479121434.850202,
+          "last_timestamp": 1479121941.286773,
+          "normal_frames": 988871,
+          "attack_frames": 0
+        }
+      ],
+      "tail_valid_contiguous_rows": 0,
+      "tail_records_without_flags_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 6.002
+    }
+  ],
+  "identical_tail_pairs": [
+    {
+      "left": "DoS_dataset.csv",
+      "right": "Fuzzy_dataset.csv",
+      "identical_last_valid_rows": 4096,
+      "method": "SHA-256 of normalized timestamp, CAN ID, DLC and payload; labels excluded"
+    },
+    {
+      "left": "DoS_dataset.csv",
+      "right": "gear_dataset.csv",
+      "identical_last_valid_rows": 4096,
+      "method": "SHA-256 of normalized timestamp, CAN ID, DLC and payload; labels excluded"
+    },
+    {
+      "left": "DoS_dataset.csv",
+      "right": "RPM_dataset.csv",
+      "identical_last_valid_rows": 4096,
+      "method": "SHA-256 of normalized timestamp, CAN ID, DLC and payload; labels excluded"
+    },
+    {
+      "left": "Fuzzy_dataset.csv",
+      "right": "gear_dataset.csv",
+      "identical_last_valid_rows": 4096,
+      "method": "SHA-256 of normalized timestamp, CAN ID, DLC and payload; labels excluded"
+    },
+    {
+      "left": "Fuzzy_dataset.csv",
+      "right": "RPM_dataset.csv",
+      "identical_last_valid_rows": 4096,
+      "method": "SHA-256 of normalized timestamp, CAN ID, DLC and payload; labels excluded"
+    },
+    {
+      "left": "gear_dataset.csv",
+      "right": "RPM_dataset.csv",
+      "identical_last_valid_rows": 4096,
+      "method": "SHA-256 of normalized timestamp, CAN ID, DLC and payload; labels excluded"
+    }
+  ],
+  "full_cross_file_deduplication_done": false,
+  "scope": "Full format/label/timestamp scan and file SHA-256; tail comparison only for cross-file content.",
+  "no_raw_files_modified": true,
+  "ready_to_split": false,
+  "next_step": "Review invalid rows, session boundaries and shared content before deciding the split."
+}

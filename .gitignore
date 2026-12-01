@@ -1,0 +1,44 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large source datasets and generated data
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/data/clients/*
+!/data/clients/.gitkeep
+/data/scalers/*
+!/data/scalers/.gitkeep
+
+# Per-run artifacts; curated reports and manifests remain trackable
+/experiments/*
+!/experiments/.gitkeep
+
+# Operating system files
+Thumbs.db
+.DS_Store
+# Machine-local selection and generated rebuild configuration
+/data/manifests/phase1_current.json
+/reports/blockchain_current.json
+/configs/phase1_rebuild_*.json

@@ -1,0 +1,50 @@
+{
+  "run_id": "interim_20261121T181217_078729",
+  "status": "passed",
+  "dataset_directory": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\interim\\interim_20261121T181217_078729",
+  "manifest_path": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\manifests\\interim_20261121T181217_078729.json",
+  "raw_files_unchanged": true,
+  "verification": {
+    "all_rows_compared_to_raw": true,
+    "verified_frames": 14885142,
+    "verified_class_counts": {
+      "Normal": 12553625,
+      "DoS": 587521,
+      "Fuzzy": 491847,
+      "Gear": 597252,
+      "RPM": 654897
+    },
+    "all_provenance_fields_verified": true,
+    "recording_order_and_continuity_verified": true,
+    "recordings": [
+      {
+        "recording_id": "DoS_dataset_segment_1",
+        "verified_frames": 2774703
+      },
+      {
+        "recording_id": "DoS_dataset_segment_2",
+        "verified_frames": 891068
+      },
+      {
+        "recording_id": "Fuzzy_dataset_segment_1",
+        "verified_frames": 2947792
+      },
+      {
+        "recording_id": "gear_dataset_segment_1",
+        "verified_frames": 3552074
+      },
+      {
+        "recording_id": "RPM_dataset_segment_1",
+        "verified_frames": 3730634
+      },
+      {
+        "recording_id": "normal_run_data_segment_1",
+        "verified_frames": 988871
+      }
+    ]
+  },
+  "excluded_redundant_frames": 2673204,
+  "excluded_invalid_lines": 1,
+  "elapsed_seconds": 559.912,
+  "scope": "Intermediate conversion only; no split, feature engineering, scaling or training."
+}

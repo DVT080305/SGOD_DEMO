@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "completed_at": "2026-11-22T15:30:04.864824+07:00",
+  "run": "experiments/federated_full_20261122T081053_401388Z",
+  "baseline_run": "experiments/baseline_full_20261121T165015_486368Z",
+  "train_sequences": 323088,
+  "validation_sequences": 67160,
+  "baseline_epochs": 10,
+  "federated_rounds": 10,
+  "local_epochs": 1,
+  "selected_baseline_epoch": 7,
+  "selected_federated_round": 9,
+  "baseline": {
+    "accuracy": 0.9998511018463371,
+    "macro_f1": 0.9994945228823713,
+    "macro_precision": 0.9993845851802234,
+    "macro_recall": 0.9996045877393177
+  },
+  "federated": {
+    "accuracy": 0.9997468731387731,
+    "macro_f1": 0.9991488005257716,
+    "macro_precision": 0.9988063239750152,
+    "macro_recall": 0.9994921203387366
+  },
+  "per_class_federated": {
+    "Normal": {
+      "precision": 0.999929707407082,
+      "recall": 0.9997715851987209,
+      "f1": 0.9998506400513095,
+      "support": 56914
+    },
+    "DoS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2724
+    },
+    "Fuzzy": {
+      "precision": 0.9975825946817083,
+      "recall": 0.9983870967741936,
+      "f1": 0.9979846835953244,
+      "support": 1240
+    },
+    "Gear": {
+      "precision": 0.9965193177862861,
+      "recall": 0.9993019197207679,
+      "f1": 0.9979086789822238,
+      "support": 2865
+    },
+    "RPM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3417
+    }
+  },
+  "macro_f1_difference_percentage_points": -0.0345722356599687,
+  "misclassified_validation_sequences": 17,
+  "wall_seconds": 822.626528624,
+  "tensor_payload_bytes_up": 3905880,
+  "tensor_payload_bytes_down": 3905880,
+  "communication_measurement": "Model tensor payload only; excludes Flower/HTTP/TCP overhead.",
+  "cpu_inference_benchmark": {
+    "device": "cpu",
+    "threads": 2,
+    "logical_cpu_count": 12,
+    "platform": "Windows-11-10.0.26100-SP0",
+    "python_version": "3.12.14",
+    "torch_version": "2.15.0+cpu",
+    "numpy_version": "2.3.5",
+    "input_shape_per_sequence": [
+      64,
+      24
+    ],
+    "validation_indices_file": "inference_validation_indices.npy",
+    "models_unchanged": true,
+    "results": {
+      "baseline_batch_1": {
+        "batch_size": 1,
+        "iterations": 500,
+        "warmup_calls": 50,
+        "measurement_order": "paired alternating model order",
+        "mean_ms_per_batch": 0.3926168,
+        "median_ms_per_batch": 0.35805,
+        "p95_ms_per_batch": 0.5591349999999996,
+        "median_ms_per_sequence": 0.35805
+      },
+      "federated_batch_1": {
+        "batch_size": 1,
+        "iterations": 500,
+        "warmup_calls": 50,
+        "measurement_order": "paired alternating model order",
+        "mean_ms_per_batch": 0.3884514,
+        "median_ms_per_batch": 0.35760000000000003,
+        "p95_ms_per_batch": 0.5557799999999998,
+        "median_ms_per_sequence": 0.35760000000000003
+      },
+      "baseline_batch_128": {
+        "batch_size": 128,
+        "iterations": 500,
+        "warmup_calls": 50,
+        "measurement_order": "paired alternating model order",
+        "mean_ms_per_batch": 3.5913323999999998,
+        "median_ms_per_batch": 3.3047,
+        "p95_ms_per_batch": 5.432079999999998,
+        "median_ms_per_sequence": 0.02581796875
+      },
+      "federated_batch_128": {
+        "batch_size": 128,
+        "iterations": 500,
+        "warmup_calls": 50,
+        "measurement_order": "paired alternating model order",
+        "mean_ms_per_batch": 3.5870523999999997,
+        "median_ms_per_batch": 3.26905,
+        "p95_ms_per_batch": 5.535814999999997,
+        "median_ms_per_sequence": 0.025539453125
+      }
+    },
+    "scope": "Warm cached CPU logits inference only; excludes CAN acquisition, feature extraction, disk IO, argmax, serialization and network. Descriptive timings on this host, not deployment latency."
+  },
+  "figures": "reports/figures/federated_full_20261122T081053_401388Z",
+  "same_initial_weights": true,
+  "same_train_pool": true,
+  "same_data_pass_budget": true,
+  "optimizer_policy": "Baseline keeps AdamW state between epochs; FL resets AdamW on clients each round.",
+  "test_arrays_read": false,
+  "report_script_sha256": "9da69979e8076654b76e65cbe88c72c76ea47801ee5c20aa7ba1a29060b0bcec",
+  "interpretation": "One seed and this temporal Validation split. Model selection used Validation. Independent Test evaluation and generalization to other vehicles are not established."
+}

@@ -1,0 +1,702 @@
+{
+  "status": "analysis_only_not_applied",
+  "input_manifest": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\manifests\\interim_20261121T181217_078729.json",
+  "input_manifest_sha256": "37011077fab148038ae8f3799da2f53aae00d0647801b8760a01abaff8299060",
+  "parameters": {
+    "time_bin_seconds": 30.0,
+    "nominal_time_fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "attack_cluster_gap_seconds": 1.0,
+    "guard_seconds_each_side_of_boundary": 1.0,
+    "maximum_boundary_shift_fraction_of_recording_duration": 0.05,
+    "boundary_selection": "Nearest eligible Normal gap, using its midpoint if the nominal cut is not safely inside it.",
+    "status": "Engineering proposal; these values are not prescribed by the project document."
+  },
+  "aggregate_counts": {
+    "splits": {
+      "train": {
+        "frame_count": 10456350,
+        "class_counts": {
+          "Normal": 8785421,
+          "DoS": 416160,
+          "Fuzzy": 383625,
+          "Gear": 422667,
+          "RPM": 448477
+        },
+        "all_five_classes_present": true,
+        "fraction_of_retained_frames": 0.7045674807306638
+      },
+      "validation": {
+        "frame_count": 2169040,
+        "class_counts": {
+          "Normal": 1831648,
+          "DoS": 88397,
+          "Fuzzy": 47118,
+          "Gear": 91527,
+          "RPM": 110350
+        },
+        "all_five_classes_present": true,
+        "fraction_of_retained_frames": 0.14615377721710146
+      },
+      "test": {
+        "frame_count": 2215417,
+        "class_counts": {
+          "Normal": 1892221,
+          "DoS": 82964,
+          "Fuzzy": 61104,
+          "Gear": 83058,
+          "RPM": 96070
+        },
+        "all_five_classes_present": true,
+        "fraction_of_retained_frames": 0.14927874205223476
+      }
+    },
+    "excluded_frame_count": 44335,
+    "excluded_class_counts": {
+      "Normal": 44335,
+      "DoS": 0,
+      "Fuzzy": 0,
+      "Gear": 0,
+      "RPM": 0
+    },
+    "inferred_attack_clusters_crossing_retained_splits": 0,
+    "inferred_attack_cluster_counts": {
+      "train": 848,
+      "validation": 182,
+      "test": 170
+    },
+    "retained_frames": 14840807
+  },
+  "recording_intervals": [
+    {
+      "recording_id": "DoS_dataset_segment_1",
+      "cut_timestamps": [
+        1478200006.45967,
+        1478200355.7604365
+      ],
+      "guard_seconds_each_side": 1.0,
+      "splits": [
+        {
+          "split": "train",
+          "recording_id": "DoS_dataset_segment_1",
+          "start_index_0based": 0,
+          "end_index_exclusive": 1905026,
+          "source_start_line_1based": 1,
+          "source_end_line_1based_inclusive": 1905026,
+          "first_timestamp": 1478198376.389427,
+          "last_timestamp": 1478200005.459438,
+          "frame_count": 1905026,
+          "class_counts": {
+            "Normal": 1488866,
+            "DoS": 416160,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.6865693373308783
+        },
+        {
+          "split": "validation",
+          "recording_id": "DoS_dataset_segment_1",
+          "start_index_0based": 1908731,
+          "end_index_exclusive": 2315649,
+          "source_start_line_1based": 1908732,
+          "source_end_line_1based_inclusive": 2315649,
+          "first_timestamp": 1478200007.462164,
+          "last_timestamp": 1478200354.760227,
+          "frame_count": 406918,
+          "class_counts": {
+            "Normal": 318521,
+            "DoS": 88397,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.14665281293169036
+        },
+        {
+          "split": "test",
+          "recording_id": "DoS_dataset_segment_1",
+          "start_index_0based": 2318824,
+          "end_index_exclusive": 2774703,
+          "source_start_line_1based": 2318825,
+          "source_end_line_1based_inclusive": 2774703,
+          "first_timestamp": 1478200356.760449,
+          "last_timestamp": 1478200705.061203,
+          "frame_count": 455879,
+          "class_counts": {
+            "Normal": 372915,
+            "DoS": 82964,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.164298305079859
+        }
+      ],
+      "excluded_frame_count": 6880,
+      "excluded_class_counts": {
+        "Normal": 6880,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 215,
+        "validation": 46,
+        "test": 39
+      },
+      "boundary_adjustments": [
+        {
+          "nominal_cut_timestamp": 1478200006.45967,
+          "proposed_cut_timestamp": 1478200006.45967,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1478200005.048644,
+          "normal_gap_end_timestamp": 1478200008.052288,
+          "distance_to_left_gap_edge_seconds": 1.4110260009765625,
+          "distance_to_right_gap_edge_seconds": 1.5926179885864258
+        },
+        {
+          "nominal_cut_timestamp": 1478200355.7604365,
+          "proposed_cut_timestamp": 1478200355.7604365,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1478200353.800257,
+          "normal_gap_end_timestamp": 1478200356.808091,
+          "distance_to_left_gap_edge_seconds": 1.9601795673370361,
+          "distance_to_right_gap_edge_seconds": 1.047654390335083
+        }
+      ]
+    },
+    {
+      "recording_id": "DoS_dataset_segment_2",
+      "cut_timestamps": [
+        1478201064.5671017,
+        1478201136.8130229
+      ],
+      "guard_seconds_each_side": 1.0,
+      "splits": [
+        {
+          "split": "train",
+          "recording_id": "DoS_dataset_segment_2",
+          "start_index_0based": 0,
+          "end_index_exclusive": 622032,
+          "source_start_line_1based": 2774704,
+          "source_end_line_1based_inclusive": 3396735,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201063.563169,
+          "frame_count": 622032,
+          "class_counts": {
+            "Normal": 622032,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.6980746699466258
+        },
+        {
+          "split": "validation",
+          "recording_id": "DoS_dataset_segment_2",
+          "start_index_0based": 625738,
+          "end_index_exclusive": 755884,
+          "source_start_line_1based": 3400442,
+          "source_end_line_1based_inclusive": 3530587,
+          "first_timestamp": 1478201065.56724,
+          "last_timestamp": 1478201135.809667,
+          "frame_count": 130146,
+          "class_counts": {
+            "Normal": 130146,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.1460561932422666
+        },
+        {
+          "split": "test",
+          "recording_id": "DoS_dataset_segment_2",
+          "start_index_0based": 759589,
+          "end_index_exclusive": 891068,
+          "source_start_line_1based": 3534293,
+          "source_end_line_1based_inclusive": 3665771,
+          "first_timestamp": 1478201137.81474,
+          "last_timestamp": 1478201209.058944,
+          "frame_count": 131479,
+          "class_counts": {
+            "Normal": 131479,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.14755215090206358
+        }
+      ],
+      "excluded_frame_count": 7411,
+      "excluded_class_counts": {
+        "Normal": 7411,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "boundary_adjustments": [
+        {
+          "nominal_cut_timestamp": 1478201064.5671017,
+          "proposed_cut_timestamp": 1478201064.5671017,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1478200727.41947,
+          "normal_gap_end_timestamp": 1478201209.058944,
+          "distance_to_left_gap_edge_seconds": 337.14763164520264,
+          "distance_to_right_gap_edge_seconds": 144.49184226989746
+        },
+        {
+          "nominal_cut_timestamp": 1478201136.8130229,
+          "proposed_cut_timestamp": 1478201136.8130229,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1478200727.41947,
+          "normal_gap_end_timestamp": 1478201209.058944,
+          "distance_to_left_gap_edge_seconds": 409.39355278015137,
+          "distance_to_right_gap_edge_seconds": 72.24592113494873
+        }
+      ]
+    },
+    {
+      "recording_id": "Fuzzy_dataset_segment_1",
+      "cut_timestamps": [
+        1478197448.675375,
+        1478197818.032169
+      ],
+      "guard_seconds_each_side": 1.0,
+      "splits": [
+        {
+          "split": "train",
+          "recording_id": "Fuzzy_dataset_segment_1",
+          "start_index_0based": 0,
+          "end_index_exclusive": 2182472,
+          "source_start_line_1based": 1,
+          "source_end_line_1based_inclusive": 2182472,
+          "first_timestamp": 1478195721.903877,
+          "last_timestamp": 1478197447.675133,
+          "frame_count": 2182472,
+          "class_counts": {
+            "Normal": 1798847,
+            "DoS": 0,
+            "Fuzzy": 383625,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.7403751689400067
+        },
+        {
+          "split": "validation",
+          "recording_id": "Fuzzy_dataset_segment_1",
+          "start_index_0based": 2186176,
+          "end_index_exclusive": 2542665,
+          "source_start_line_1based": 2186177,
+          "source_end_line_1based_inclusive": 2542665,
+          "first_timestamp": 1478197449.677689,
+          "last_timestamp": 1478197817.030837,
+          "frame_count": 356489,
+          "class_counts": {
+            "Normal": 309371,
+            "DoS": 0,
+            "Fuzzy": 47118,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.12093424502135836
+        },
+        {
+          "split": "test",
+          "recording_id": "Fuzzy_dataset_segment_1",
+          "start_index_0based": 2546369,
+          "end_index_exclusive": 2947792,
+          "source_start_line_1based": 2546370,
+          "source_end_line_1based_inclusive": 2947792,
+          "first_timestamp": 1478197819.032175,
+          "last_timestamp": 1478198187.937162,
+          "frame_count": 401423,
+          "class_counts": {
+            "Normal": 340319,
+            "DoS": 0,
+            "Fuzzy": 61104,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.1361775186308939
+        }
+      ],
+      "excluded_frame_count": 7408,
+      "excluded_class_counts": {
+        "Normal": 7408,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 211,
+        "validation": 45,
+        "test": 44
+      },
+      "boundary_adjustments": [
+        {
+          "nominal_cut_timestamp": 1478197448.1271765,
+          "proposed_cut_timestamp": 1478197448.675375,
+          "shift_seconds": 0.5481984615325928,
+          "normal_gap_start_timestamp": 1478197447.173108,
+          "normal_gap_end_timestamp": 1478197450.177642,
+          "distance_to_left_gap_edge_seconds": 1.5022668838500977,
+          "distance_to_right_gap_edge_seconds": 1.5022671222686768
+        },
+        {
+          "nominal_cut_timestamp": 1478197818.032169,
+          "proposed_cut_timestamp": 1478197818.032169,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1478197816.387217,
+          "normal_gap_end_timestamp": 1478197819.3953,
+          "distance_to_left_gap_edge_seconds": 1.6449520587921143,
+          "distance_to_right_gap_edge_seconds": 1.363130807876587
+        }
+      ]
+    },
+    {
+      "recording_id": "gear_dataset_segment_1",
+      "cut_timestamps": [
+        1478194552.8096876,
+        1478194849.8567271
+      ],
+      "guard_seconds_each_side": 1.0,
+      "splits": [
+        {
+          "split": "train",
+          "recording_id": "gear_dataset_segment_1",
+          "start_index_0based": 0,
+          "end_index_exclusive": 2487576,
+          "source_start_line_1based": 1,
+          "source_end_line_1based_inclusive": 2487576,
+          "first_timestamp": 1478193190.056566,
+          "last_timestamp": 1478194551.808695,
+          "frame_count": 2487576,
+          "class_counts": {
+            "Normal": 2064909,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 422667,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.700316491154182
+        },
+        {
+          "split": "validation",
+          "recording_id": "gear_dataset_segment_1",
+          "start_index_0based": 2491280,
+          "end_index_exclusive": 3028595,
+          "source_start_line_1based": 2491281,
+          "source_end_line_1based_inclusive": 3028595,
+          "first_timestamp": 1478194553.809776,
+          "last_timestamp": 1478194848.856645,
+          "frame_count": 537315,
+          "class_counts": {
+            "Normal": 445788,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 91527,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.15126796344895968
+        },
+        {
+          "split": "test",
+          "recording_id": "gear_dataset_segment_1",
+          "start_index_0based": 3032305,
+          "end_index_exclusive": 3552074,
+          "source_start_line_1based": 3032306,
+          "source_end_line_1based_inclusive": 3552074,
+          "first_timestamp": 1478194850.856936,
+          "last_timestamp": 1478195139.293625,
+          "frame_count": 519769,
+          "class_counts": {
+            "Normal": 436711,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 83058,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.14632831410606872
+        }
+      ],
+      "excluded_frame_count": 7414,
+      "excluded_class_counts": {
+        "Normal": 7414,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 211,
+        "validation": 46,
+        "test": 43
+      },
+      "boundary_adjustments": [
+        {
+          "nominal_cut_timestamp": 1478194554.5225074,
+          "proposed_cut_timestamp": 1478194552.8096876,
+          "shift_seconds": -1.7128198146820068,
+          "normal_gap_start_timestamp": 1478194551.306259,
+          "normal_gap_end_timestamp": 1478194554.313116,
+          "distance_to_left_gap_edge_seconds": 1.5034286975860596,
+          "distance_to_right_gap_edge_seconds": 1.5034284591674805
+        },
+        {
+          "nominal_cut_timestamp": 1478194846.9080663,
+          "proposed_cut_timestamp": 1478194849.8567271,
+          "shift_seconds": 2.9486608505249023,
+          "normal_gap_start_timestamp": 1478194848.354119,
+          "normal_gap_end_timestamp": 1478194851.359335,
+          "distance_to_left_gap_edge_seconds": 1.502608060836792,
+          "distance_to_right_gap_edge_seconds": 1.502607822418213
+        }
+      ]
+    },
+    {
+      "recording_id": "RPM_dataset_segment_1",
+      "cut_timestamps": [
+        1478192395.1180785,
+        1478192687.54266
+      ],
+      "guard_seconds_each_side": 1.0,
+      "splits": [
+        {
+          "split": "train",
+          "recording_id": "RPM_dataset_segment_1",
+          "start_index_0based": 0,
+          "end_index_exclusive": 2568983,
+          "source_start_line_1based": 1,
+          "source_end_line_1based_inclusive": 2568983,
+          "first_timestamp": 1478191030.045114,
+          "last_timestamp": 1478192394.117986,
+          "frame_count": 2568983,
+          "class_counts": {
+            "Normal": 2120506,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 448477
+          },
+          "fraction_of_original_frames": 0.68861834208341
+        },
+        {
+          "split": "validation",
+          "recording_id": "RPM_dataset_segment_1",
+          "start_index_0based": 2572687,
+          "end_index_exclusive": 3166438,
+          "source_start_line_1based": 2572688,
+          "source_end_line_1based_inclusive": 3166438,
+          "first_timestamp": 1478192396.118103,
+          "last_timestamp": 1478192686.542138,
+          "frame_count": 593751,
+          "class_counts": {
+            "Normal": 483401,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 110350
+          },
+          "fraction_of_original_frames": 0.1591555215547813
+        },
+        {
+          "split": "test",
+          "recording_id": "RPM_dataset_segment_1",
+          "start_index_0based": 3170142,
+          "end_index_exclusive": 3730634,
+          "source_start_line_1based": 3170143,
+          "source_end_line_1based_inclusive": 3730634,
+          "first_timestamp": 1478192688.5429,
+          "last_timestamp": 1478192982.484684,
+          "frame_count": 560492,
+          "class_counts": {
+            "Normal": 464422,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 96070
+          },
+          "fraction_of_original_frames": 0.15024041489998752
+        }
+      ],
+      "excluded_frame_count": 7408,
+      "excluded_class_counts": {
+        "Normal": 7408,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 211,
+        "validation": 45,
+        "test": 44
+      },
+      "boundary_adjustments": [
+        {
+          "nominal_cut_timestamp": 1478192396.752813,
+          "proposed_cut_timestamp": 1478192395.1180785,
+          "shift_seconds": -1.6347346305847168,
+          "normal_gap_start_timestamp": 1478192393.615788,
+          "normal_gap_end_timestamp": 1478192396.620369,
+          "distance_to_left_gap_edge_seconds": 1.5022904872894287,
+          "distance_to_right_gap_edge_seconds": 1.5022904872894287
+        },
+        {
+          "nominal_cut_timestamp": 1478192689.6187484,
+          "proposed_cut_timestamp": 1478192687.54266,
+          "shift_seconds": -2.0760884284973145,
+          "normal_gap_start_timestamp": 1478192686.04015,
+          "normal_gap_end_timestamp": 1478192689.04517,
+          "distance_to_left_gap_edge_seconds": 1.5025100708007812,
+          "distance_to_right_gap_edge_seconds": 1.5025100708007812
+        }
+      ]
+    },
+    {
+      "recording_id": "normal_run_data_segment_1",
+      "cut_timestamps": [
+        1479121789.3558016,
+        1479121865.3212874
+      ],
+      "guard_seconds_each_side": 1.0,
+      "splits": [
+        {
+          "split": "train",
+          "recording_id": "normal_run_data_segment_1",
+          "start_index_0based": 0,
+          "end_index_exclusive": 690261,
+          "source_start_line_1based": 1,
+          "source_end_line_1based_inclusive": 690261,
+          "first_timestamp": 1479121434.850202,
+          "last_timestamp": 1479121788.355655,
+          "frame_count": 690261,
+          "class_counts": {
+            "Normal": 690261,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.6980293688458858
+        },
+        {
+          "split": "validation",
+          "recording_id": "normal_run_data_segment_1",
+          "start_index_0based": 694167,
+          "end_index_exclusive": 838588,
+          "source_start_line_1based": 694168,
+          "source_end_line_1based_inclusive": 838588,
+          "first_timestamp": 1479121790.357507,
+          "last_timestamp": 1479121864.321202,
+          "frame_count": 144421,
+          "class_counts": {
+            "Normal": 144421,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.14604634982722722
+        },
+        {
+          "split": "test",
+          "recording_id": "normal_run_data_segment_1",
+          "start_index_0based": 842496,
+          "end_index_exclusive": 988871,
+          "source_start_line_1based": 842497,
+          "source_end_line_1based_inclusive": 988871,
+          "first_timestamp": 1479121866.323942,
+          "last_timestamp": 1479121941.286773,
+          "frame_count": 146375,
+          "class_counts": {
+            "Normal": 146375,
+            "DoS": 0,
+            "Fuzzy": 0,
+            "Gear": 0,
+            "RPM": 0
+          },
+          "fraction_of_original_frames": 0.14802234062885858
+        }
+      ],
+      "excluded_frame_count": 7814,
+      "excluded_class_counts": {
+        "Normal": 7814,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "boundary_adjustments": [
+        {
+          "nominal_cut_timestamp": 1479121789.3558016,
+          "proposed_cut_timestamp": 1479121789.3558016,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1479121434.850202,
+          "normal_gap_end_timestamp": 1479121941.286773,
+          "distance_to_left_gap_edge_seconds": 354.5055994987488,
+          "distance_to_right_gap_edge_seconds": 151.93097138404846
+        },
+        {
+          "nominal_cut_timestamp": 1479121865.3212874,
+          "proposed_cut_timestamp": 1479121865.3212874,
+          "shift_seconds": 0.0,
+          "normal_gap_start_timestamp": 1479121434.850202,
+          "normal_gap_end_timestamp": 1479121941.286773,
+          "distance_to_left_gap_edge_seconds": 430.4710853099823,
+          "distance_to_right_gap_edge_seconds": 75.96548557281494
+        }
+      ]
+    }
+  ],
+  "acceptance_checks": {
+    "all_five_classes_in_each_split": true,
+    "no_inferred_attack_cluster_shared_between_retained_splits": true,
+    "all_attack_frames_preserved": true,
+    "all_frame_counts_reconcile": true
+  },
+  "required_before_applying": [
+    "Review and freeze the protocol before training.",
+    "Specify maximum feature lookback and sequence context; re-evaluate guard and boundary warmup as needed.",
+    "Generate explicit split interval manifests and verify source-frame disjointness.",
+    "Generate sequences only within each retained recording interval."
+  ],
+  "limitations": [
+    "No input files or dataset manifests were modified and no split files were produced.",
+    "Cluster IDs are inferred from gaps between injected frames, not supplied physical intrusion IDs.",
+    "The proposed 1-second guard is provisional: feature lookback and sequence context must be specified and checked before applying the split.",
+    "Counts are frame counts; sequence counts will differ after context warmup and window selection.",
+    "Evaluation would hold out later time intervals within recordings, not unseen vehicles or independent collection sessions.",
+    "This analysis does not detect near-duplicate content with shifted timestamps.",
+    "Label information is used only for split design and avoiding cluster cuts; no model or test performance is used."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "conversion_id": "csv_decompress_20261121T190520_943070",
+  "status": "passed",
+  "started_at": "2026-11-21T19:05:20.943070+07:00",
+  "finished_at": "2026-11-21T19:05:33.947704+07:00",
+  "run_id": "interim_20261121T181217_078729",
+  "recordings": [
+    {
+      "recording_id": "DoS_dataset_segment_1",
+      "csv_path": "data/interim/interim_20261121T181217_078729/DoS_dataset_segment_1.csv",
+      "csv_sha256": "557e0b3fd4310d4c68b347d307b3fdc27e352ee3b853e53bba99e9da1a057eea",
+      "csv_size_bytes": 259641915,
+      "verified_frames": 2774703,
+      "all_decompressed_bytes_identical": true,
+      "gzip_source_unchanged": true
+    },
+    {
+      "recording_id": "DoS_dataset_segment_2",
+      "csv_path": "data/interim/interim_20261121T181217_078729/DoS_dataset_segment_2.csv",
+      "csv_sha256": "1c50068f992044f1797036910bb7eb0b7d62811f315c203a91aeca11b11cac51",
+      "csv_size_bytes": 85201711,
+      "verified_frames": 891068,
+      "all_decompressed_bytes_identical": true,
+      "gzip_source_unchanged": true
+    },
+    {
+      "recording_id": "Fuzzy_dataset_segment_1",
+      "csv_path": "data/interim/interim_20261121T181217_078729/Fuzzy_dataset_segment_1.csv",
+      "csv_sha256": "f81c6a774428305baf08e64cf279c3bcc832820745f8d8831e35c5768949f6f0",
+      "csv_size_bytes": 295997043,
+      "verified_frames": 2947792,
+      "all_decompressed_bytes_identical": true,
+      "gzip_source_unchanged": true
+    },
+    {
+      "recording_id": "gear_dataset_segment_1",
+      "csv_path": "data/interim/interim_20261121T181217_078729/gear_dataset_segment_1.csv",
+      "csv_sha256": "2b49db9759bf24e100811563d276e46beed7b6b1b7cf2d99a36259d8b2a1eadb",
+      "csv_size_bytes": 345860563,
+      "verified_frames": 3552074,
+      "all_decompressed_bytes_identical": true,
+      "gzip_source_unchanged": true
+    },
+    {
+      "recording_id": "RPM_dataset_segment_1",
+      "csv_path": "data/interim/interim_20261121T181217_078729/RPM_dataset_segment_1.csv",
+      "csv_sha256": "a8464da655041f7d95a7d38289075a4bb7a6c95df988fccc23b9464b60e9e993",
+      "csv_size_bytes": 357439386,
+      "verified_frames": 3730634,
+      "all_decompressed_bytes_identical": true,
+      "gzip_source_unchanged": true
+    },
+    {
+      "recording_id": "normal_run_data_segment_1",
+      "csv_path": "data/interim/interim_20261121T181217_078729/normal_run_data_segment_1.csv",
+      "csv_sha256": "793ef32c5906ec163268e8db376029ab3b9eb24b0e36d1a25c34695290e1d4c1",
+      "csv_size_bytes": 101665624,
+      "verified_frames": 988871,
+      "all_decompressed_bytes_identical": true,
+      "gzip_source_unchanged": true
+    }
+  ],
+  "verified_frames": 14885142,
+  "csv_total_bytes": 1445806242,
+  "gzip_originals_retained": true,
+  "raw_files_not_modified": true,
+  "manifest_paths_updated": [
+    "data/manifests/interim_20261121T181217_078729.json",
+    "data/interim/interim_20261121T181217_078729/manifest.json"
+  ],
+  "original_manifest_backup": "data/manifests/interim_20261121T181217_078729_gzip_before_csv_decompress_20261121T190520_943070.json"
+}

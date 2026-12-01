@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "stage": "phase1",
+  "completed_at": "2026-11-21T21:58:56.666844+07:00",
+  "data_run_id": "phase1_20261121T214450_826627",
+  "data_manifest": "data/manifests/phase1_20261121T214450_826627.json",
+  "data_manifest_sha256": "3bd1adda90177267574c7c2f94756a10567b717c191963ad2f7234344fe2fb78",
+  "acceptance": {
+    "status": "passed",
+    "checks": {
+      "train_sequence_context_and_loader": true,
+      "validation_sequence_context_and_loader": true,
+      "test_sequence_context_and_loader": true,
+      "cross_split_frame_overlap_zero": true,
+      "cross_split_model_input_sequence_duplicates_zero": true,
+      "scaler_fit_train_only_independent_statistics_verified": true,
+      "client_frames_disjoint_and_train_union_exact": true,
+      "baseline_fl_sequence_pool_identical": true,
+      "client_export_features_and_labels_verified": true,
+      "all_inferred_attack_clusters_have_positive_sequence_endpoints": true,
+      "raw_inputs_unchanged": true
+    },
+    "feature_count": 24,
+    "sequence_shape": [
+      64,
+      24
+    ],
+    "max_numeric_train_mean_abs": 1.607764150917388e-08,
+    "max_numeric_train_variance_deviation": 6.30252179334434e-08
+  },
+  "independent_saved_manifest_and_artifact_verification": "passed in a fresh Python process",
+  "tests": {
+    "pipeline_suite_passed": 21,
+    "rebuild_orchestrator_suite_passed": 3,
+    "total_passed": 24
+  },
+  "pdf": {
+    "path": "docs/bao_cao_giai_doan_1.pdf",
+    "sha256": "3ee6f8d07cc07bbf2471d7dd2809fa2ded236df81988636eee9e2653e25c00db",
+    "pages": 5,
+    "all_pages_visually_reviewed": true,
+    "reference_count": 9
+  },
+  "requirements_document": {
+    "filename": "Nhom 6 2026 2027 SGOD.docx",
+    "sha256": "4138c581a71e6db09be4a1eee6a2917842316a105867379d76c01babb1e9691f"
+  },
+  "requirements_lock_sha256": "17c54eb8a1b9ec83d7850fdea9999a0c790cb6561e9700f055987c4ccbaa0f12",
+  "readme_sha256": "a5d039575dff5cccd65d2ba8f2a5abb57416967a88d63a2e7063375d9dba6da8",
+  "python_version": "3.12.14",
+  "deliverables": {
+    "literature_overview": true,
+    "clean_preprocessing_scripts": true,
+    "verified_train_validation_test": true,
+    "verified_simulated_fl_clients": true,
+    "reproducible_environment_and_commands": true
+  },
+  "phase2_model_training_done": false,
+  "phase3_blockchain_implemented": false
+}

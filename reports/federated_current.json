@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "run": "experiments/federated_full_20261122T081053_401388Z",
+  "acceptance": "experiments/federated_full_20261122T081053_401388Z/acceptance.json",
+  "completed_rounds": 10,
+  "mode": "full"
+}

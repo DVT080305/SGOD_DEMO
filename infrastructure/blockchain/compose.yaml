@@ -1,0 +1,427 @@
+{
+  "services": {
+    "validator1": {
+      "image": "${SGOD_BESU_IMAGE:?Run prepare first}",
+      "init": true,
+      "restart": "no",
+      "user": "1000:1000",
+      "cpus": 1,
+      "mem_limit": "1024m",
+      "pids_limit": 256,
+      "environment": {
+        "JAVA_OPTS": "-Xms128m -Xmx512m -XX:ActiveProcessorCount=2"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=128m,exec"
+      ],
+      "command": [
+        "--config-file=/config/node.toml"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "validator1_data",
+          "target": "/var/lib/besu"
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator1",
+          "target": "/config",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/genesis.json",
+          "target": "/genesis.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator1/static-nodes.json",
+          "target": "/var/lib/besu/static-nodes.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "secrets": [
+        {
+          "source": "validator1_key",
+          "target": "validator_key"
+        }
+      ],
+      "networks": {
+        "chain": {
+          "ipv4_address": "172.30.62.11"
+        }
+      }
+    },
+    "validator2": {
+      "image": "${SGOD_BESU_IMAGE:?Run prepare first}",
+      "init": true,
+      "restart": "no",
+      "user": "1000:1000",
+      "cpus": 1,
+      "mem_limit": "1024m",
+      "pids_limit": 256,
+      "environment": {
+        "JAVA_OPTS": "-Xms128m -Xmx512m -XX:ActiveProcessorCount=2"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=128m,exec"
+      ],
+      "command": [
+        "--config-file=/config/node.toml"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "validator2_data",
+          "target": "/var/lib/besu"
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator2",
+          "target": "/config",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/genesis.json",
+          "target": "/genesis.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator2/static-nodes.json",
+          "target": "/var/lib/besu/static-nodes.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "secrets": [
+        {
+          "source": "validator2_key",
+          "target": "validator_key"
+        }
+      ],
+      "networks": {
+        "chain": {
+          "ipv4_address": "172.30.62.12"
+        }
+      }
+    },
+    "validator3": {
+      "image": "${SGOD_BESU_IMAGE:?Run prepare first}",
+      "init": true,
+      "restart": "no",
+      "user": "1000:1000",
+      "cpus": 1,
+      "mem_limit": "1024m",
+      "pids_limit": 256,
+      "environment": {
+        "JAVA_OPTS": "-Xms128m -Xmx512m -XX:ActiveProcessorCount=2"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=128m,exec"
+      ],
+      "command": [
+        "--config-file=/config/node.toml"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "validator3_data",
+          "target": "/var/lib/besu"
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator3",
+          "target": "/config",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/genesis.json",
+          "target": "/genesis.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator3/static-nodes.json",
+          "target": "/var/lib/besu/static-nodes.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "secrets": [
+        {
+          "source": "validator3_key",
+          "target": "validator_key"
+        }
+      ],
+      "networks": {
+        "chain": {
+          "ipv4_address": "172.30.62.13"
+        }
+      }
+    },
+    "validator4": {
+      "image": "${SGOD_BESU_IMAGE:?Run prepare first}",
+      "init": true,
+      "restart": "no",
+      "user": "1000:1000",
+      "cpus": 1,
+      "mem_limit": "1024m",
+      "pids_limit": 256,
+      "environment": {
+        "JAVA_OPTS": "-Xms128m -Xmx512m -XX:ActiveProcessorCount=2"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=128m,exec"
+      ],
+      "command": [
+        "--config-file=/config/node.toml"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "validator4_data",
+          "target": "/var/lib/besu"
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator4",
+          "target": "/config",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/genesis.json",
+          "target": "/genesis.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes/validator4/static-nodes.json",
+          "target": "/var/lib/besu/static-nodes.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "secrets": [
+        {
+          "source": "validator4_key",
+          "target": "validator_key"
+        }
+      ],
+      "networks": {
+        "chain": {
+          "ipv4_address": "172.30.62.14"
+        }
+      }
+    },
+    "init_data": {
+      "image": "${SGOD_CHAIN_TOOLS_IMAGE:?Run prepare first}",
+      "profiles": [
+        "tools"
+      ],
+      "user": "0:0",
+      "network_mode": "none",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        "CHOWN",
+        "DAC_OVERRIDE"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "validator1_data",
+          "target": "/data/validator1"
+        },
+        {
+          "type": "volume",
+          "source": "validator2_data",
+          "target": "/data/validator2"
+        },
+        {
+          "type": "volume",
+          "source": "validator3_data",
+          "target": "/data/validator3"
+        },
+        {
+          "type": "volume",
+          "source": "validator4_data",
+          "target": "/data/validator4"
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/nodes",
+          "target": "/seed",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "command": [
+        "-c",
+        "import os,shutil\nfrom pathlib import Path\nfor i in range(1,5):\n    directory=Path('/data/validator'+str(i))\n    target=directory/'permissions_config.toml'\n    if not target.exists() or target.stat().st_size == 0:\n        shutil.copyfile(Path('/seed/validator'+str(i))/'permissions_config.toml', target)\n        target.chmod(0o640)\n        os.chown(target,1000,1000)\n    os.chown(directory,1000,1000)\nprint('Initialized validator-owned permission files in private data volumes.')\n"
+      ]
+    },
+    "tools": {
+      "image": "${SGOD_CHAIN_TOOLS_IMAGE:?Run prepare first}",
+      "profiles": [
+        "tools"
+      ],
+      "init": true,
+      "cpus": 1,
+      "mem_limit": "256m",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=32m"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/public.json",
+          "target": "/network/public.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/evidence",
+          "target": "/results",
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "secrets": [
+        {
+          "source": "client_1_key",
+          "target": "client_1_key"
+        },
+        {
+          "source": "denied_key",
+          "target": "denied_key"
+        }
+      ],
+      "networks": [
+        "chain"
+      ]
+    }
+  },
+  "networks": {
+    "chain": {
+      "internal": true,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.62.0/24"
+          }
+        ]
+      }
+    }
+  },
+  "volumes": {
+    "validator1_data": {},
+    "validator2_data": {},
+    "validator3_data": {},
+    "validator4_data": {}
+  },
+  "secrets": {
+    "validator1_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/secrets/validator1.key"
+    },
+    "validator2_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/secrets/validator2.key"
+    },
+    "validator3_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/secrets/validator3.key"
+    },
+    "validator4_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/secrets/validator4.key"
+    },
+    "client_1_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/secrets/client_1.key"
+    },
+    "denied_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR:?Run prepare first}/secrets/denied.key"
+    }
+  }
+}

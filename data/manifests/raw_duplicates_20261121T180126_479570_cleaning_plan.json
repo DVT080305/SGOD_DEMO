@@ -1,0 +1,230 @@
+{
+  "plan_id": "raw_duplicates_20261121T180126_479570",
+  "status": "verified_plan_only_not_applied",
+  "created_at": "2026-11-21T18:01:37.844428+07:00",
+  "raw_audit_summary": "C:\\Users\\DEL\\Desktop\\SGOD_data\\reports\\data_quality\\raw_audit_20261121T175316_449605\\summary.json",
+  "raw_audit_sha256": "fd4f745c43f90610cec8cb44f08f19e09bbad8978bac3eef11f012a5490ee4b8",
+  "raw_file_sha256": {
+    "DoS_dataset.csv": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+    "Fuzzy_dataset.csv": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+    "gear_dataset.csv": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+    "RPM_dataset.csv": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+    "normal_run_data.txt": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea"
+  },
+  "requirements_alignment": {
+    "path": "D:\\Documents\\Nhóm 6 2026 2027 SGOD.docx",
+    "sha256": "4138c581a71e6db09be4a1eee6a2917842316a105867379d76c01babb1e9691f",
+    "relevant_sections": [
+      "1. Tong quan va muc tieu de tai",
+      "2. Tang du lieu va Nut bien",
+      "3. Giai doan 1 va Giai doan 2"
+    ],
+    "explicit_requirements": [
+      "Preprocess CAN time series and extract features for local models.",
+      "Build a normalized input pipeline for deep learning.",
+      "Build a baseline IDS and a multi-node FL simulation."
+    ],
+    "engineering_choices_not_prescribed_by_document": [
+      "Consolidate exact duplicate recordings before dataset splitting.",
+      "Use five class IDs: Normal=0, DoS=1, Fuzzy=2, Gear=3, RPM=4.",
+      "Preserve source line numbers, recording IDs and raw-file hashes.",
+      "Do not impose the previous pipeline's 7.4-million-frame subset."
+    ]
+  },
+  "label_mapping": {
+    "Normal": 0,
+    "DoS": 1,
+    "Fuzzy": 2,
+    "Gear": 3,
+    "RPM": 4
+  },
+  "label_rule": "R -> Normal (0); T -> attack class associated with source file. Do not label every row in an attack file as an attack.",
+  "keep_regions": [
+    {
+      "recording_id": "DoS_dataset_segment_1",
+      "filename": "DoS_dataset.csv",
+      "attack_class_id_if_flag_T": 1,
+      "start_line_1based": 1,
+      "end_line_1based_inclusive": 2774703,
+      "first_timestamp": 1478198376.389427,
+      "last_timestamp": 1478200705.061203,
+      "normal_frames": 2187182,
+      "attack_frames": 587521,
+      "frame_count": 2774703
+    },
+    {
+      "recording_id": "DoS_dataset_segment_2",
+      "filename": "DoS_dataset.csv",
+      "attack_class_id_if_flag_T": 1,
+      "start_line_1based": 2774704,
+      "end_line_1based_inclusive": 3665771,
+      "first_timestamp": 1478200727.41947,
+      "last_timestamp": 1478201209.058944,
+      "normal_frames": 891068,
+      "attack_frames": 0,
+      "frame_count": 891068
+    },
+    {
+      "recording_id": "Fuzzy_dataset_segment_1",
+      "filename": "Fuzzy_dataset.csv",
+      "attack_class_id_if_flag_T": 2,
+      "start_line_1based": 1,
+      "end_line_1based_inclusive": 2947792,
+      "first_timestamp": 1478195721.903877,
+      "last_timestamp": 1478198187.937162,
+      "normal_frames": 2455945,
+      "attack_frames": 491847,
+      "frame_count": 2947792
+    },
+    {
+      "recording_id": "gear_dataset_segment_1",
+      "filename": "gear_dataset.csv",
+      "attack_class_id_if_flag_T": 3,
+      "start_line_1based": 1,
+      "end_line_1based_inclusive": 3552074,
+      "first_timestamp": 1478193190.056566,
+      "last_timestamp": 1478195139.293625,
+      "normal_frames": 2954822,
+      "attack_frames": 597252,
+      "frame_count": 3552074
+    },
+    {
+      "recording_id": "RPM_dataset_segment_1",
+      "filename": "RPM_dataset.csv",
+      "attack_class_id_if_flag_T": 4,
+      "start_line_1based": 1,
+      "end_line_1based_inclusive": 3730634,
+      "first_timestamp": 1478191030.045114,
+      "last_timestamp": 1478192982.484684,
+      "normal_frames": 3075737,
+      "attack_frames": 654897,
+      "frame_count": 3730634
+    },
+    {
+      "recording_id": "normal_run_data_segment_1",
+      "filename": "normal_run_data.txt",
+      "attack_class_id_if_flag_T": 0,
+      "start_line_1based": 1,
+      "end_line_1based_inclusive": 988871,
+      "first_timestamp": 1479121434.850202,
+      "last_timestamp": 1479121941.286773,
+      "normal_frames": 988871,
+      "attack_frames": 0,
+      "frame_count": 988871
+    }
+  ],
+  "duplicate_recording_groups": [
+    {
+      "verified_rows": 891068,
+      "all_rows_byte_identical_including_flags": true,
+      "verified_normal_frames": 891068,
+      "regions": [
+        {
+          "recording_id": "DoS_dataset_segment_2",
+          "filename": "DoS_dataset.csv",
+          "attack_class_id_if_flag_T": 1,
+          "start_line_1based": 2774704,
+          "end_line_1based_inclusive": 3665771,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        },
+        {
+          "recording_id": "Fuzzy_dataset_segment_2",
+          "filename": "Fuzzy_dataset.csv",
+          "attack_class_id_if_flag_T": 2,
+          "start_line_1based": 2947793,
+          "end_line_1based_inclusive": 3838860,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        },
+        {
+          "recording_id": "RPM_dataset_segment_2",
+          "filename": "RPM_dataset.csv",
+          "attack_class_id_if_flag_T": 4,
+          "start_line_1based": 3730635,
+          "end_line_1based_inclusive": 4621702,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        },
+        {
+          "recording_id": "gear_dataset_segment_2",
+          "filename": "gear_dataset.csv",
+          "attack_class_id_if_flag_T": 3,
+          "start_line_1based": 3552075,
+          "end_line_1based_inclusive": 4443142,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        }
+      ],
+      "canonical_recording_id": "DoS_dataset_segment_2",
+      "canonical_filename": "DoS_dataset.csv",
+      "redundant_recording_ids": [
+        "Fuzzy_dataset_segment_2",
+        "RPM_dataset_segment_2",
+        "gear_dataset_segment_2"
+      ],
+      "policy": "Keep one complete copy as a separate Normal recording; retain provenance of every alias."
+    }
+  ],
+  "exclude_from_derived_data_only": {
+    "redundant_recording_ids": [
+      "Fuzzy_dataset_segment_2",
+      "RPM_dataset_segment_2",
+      "gear_dataset_segment_2"
+    ],
+    "invalid_raw_rows": [
+      {
+        "filename": "normal_run_data.txt",
+        "line_1based": 988872,
+        "reason": "normal_text_format",
+        "text": "Timestamp: 1479121941.287013"
+      }
+    ]
+  },
+  "expected_counts": {
+    "valid_raw_frames_including_duplicates": 17558346,
+    "redundant_normal_copies": 2673204,
+    "invalid_physical_lines": 1,
+    "retained_frames": 14885142,
+    "retained_class_counts": {
+      "Normal": 12553625,
+      "DoS": 587521,
+      "Fuzzy": 491847,
+      "Gear": 597252,
+      "RPM": 654897
+    },
+    "all_attack_frames_preserved": true
+  },
+  "future_conversion_requirements": [
+    "Never rewrite the raw input files.",
+    "Each derived frame must retain source filename, one-based source line and recording ID.",
+    "Keep the canonical shared Normal recording separate from the DoS primary recording.",
+    "Convert CAN ID and payload from hexadecimal; preserve DLC and original R/T flag.",
+    "Represent absent payload bytes consistently and retain DLC to identify padding.",
+    "Do not connect sequences across recording boundaries, removed rows or future split boundaries.",
+    "Decide and verify the split before fitting any scaler; fit scaler on Train only."
+  ],
+  "not_done": [
+    "No intermediate or processed dataset created.",
+    "No Train/Validation/Test split or client partition selected.",
+    "No scaler fitted, features generated or model trained.",
+    "No detection of similar content with shifted timestamps.",
+    "Raw-file SHA-256 provenance does not implement the project's blockchain weight-verification requirement."
+  ]
+}

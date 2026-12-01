@@ -1,0 +1,1585 @@
+{
+  "analysis_id": "temporal_analysis_20261121T211844_201753",
+  "started_at": "2026-11-21T21:18:44.201753+07:00",
+  "finished_at": "2026-11-21T21:19:04.097239+07:00",
+  "elapsed_seconds": 19.895,
+  "python_version": "3.12.14",
+  "numpy_version": "2.3.5",
+  "pandas_version": "3.0.1",
+  "script_sha256": "e32d1cd2c0a981df1f35cce32fd5d701d1dbd4c730ff158f0689f1a9a8578c3d",
+  "input_manifest": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\manifests\\interim_20261121T181217_078729.json",
+  "input_manifest_sha256": "37011077fab148038ae8f3799da2f53aae00d0647801b8760a01abaff8299060",
+  "analyzed_frames": 14885142,
+  "class_counts": {
+    "Normal": 12553625,
+    "DoS": 587521,
+    "Fuzzy": 491847,
+    "Gear": 597252,
+    "RPM": 654897
+  },
+  "normal_fraction": 0.8433661566681728,
+  "parameters": {
+    "time_bin_seconds": 30.0,
+    "nominal_time_fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "attack_cluster_gap_seconds": 1.0,
+    "guard_seconds_each_side_of_boundary": 1.0,
+    "maximum_boundary_shift_fraction_of_recording_duration": 0.05,
+    "boundary_selection": "Nearest eligible Normal gap, using its midpoint if the nominal cut is not safely inside it.",
+    "status": "Engineering proposal; these values are not prescribed by the project document."
+  },
+  "recording_profiles": [
+    {
+      "recording_id": "DoS_dataset_segment_1",
+      "source_file": "DoS_dataset.csv",
+      "frame_count": 2774703,
+      "class_counts": {
+        "Normal": 2187182,
+        "DoS": 587521,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "first_timestamp": 1478198376.389427,
+      "last_timestamp": 1478200705.061203,
+      "duration_seconds": 2328.6717760562897,
+      "normal_fraction": 0.7882580586102368,
+      "first_attack_elapsed_seconds": 0.7957100868225098,
+      "last_attack_elapsed_seconds": 2275.0489621162415,
+      "first_attack_source_line": 1477,
+      "last_attack_source_line": 2675677,
+      "inferred_attack_cluster_count": 300,
+      "cluster_count_by_gap_seconds": {
+        "0.5": 300,
+        "1.0": 300,
+        "2.0": 300
+      },
+      "normalized_5percent_time_bins": [
+        {
+          "time_percent_start": 0,
+          "time_percent_end": 5,
+          "frame_count": 156058,
+          "Normal": 116767,
+          "DoS": 39291,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 5,
+          "time_percent_end": 10,
+          "frame_count": 118523,
+          "Normal": 95975,
+          "DoS": 22548,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 10,
+          "time_percent_end": 15,
+          "frame_count": 124751,
+          "Normal": 101333,
+          "DoS": 23418,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 15,
+          "time_percent_end": 20,
+          "frame_count": 116906,
+          "Normal": 95473,
+          "DoS": 21433,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 20,
+          "time_percent_end": 25,
+          "frame_count": 157071,
+          "Normal": 118466,
+          "DoS": 38605,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 25,
+          "time_percent_end": 30,
+          "frame_count": 156079,
+          "Normal": 116975,
+          "DoS": 39104,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 30,
+          "time_percent_end": 35,
+          "frame_count": 132432,
+          "Normal": 102373,
+          "DoS": 30059,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 35,
+          "time_percent_end": 40,
+          "frame_count": 128161,
+          "Normal": 102025,
+          "DoS": 26136,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 40,
+          "time_percent_end": 45,
+          "frame_count": 116742,
+          "Normal": 96113,
+          "DoS": 20629,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 45,
+          "time_percent_end": 50,
+          "frame_count": 124582,
+          "Normal": 98935,
+          "DoS": 25647,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 50,
+          "time_percent_end": 55,
+          "frame_count": 128032,
+          "Normal": 103869,
+          "DoS": 24163,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 55,
+          "time_percent_end": 60,
+          "frame_count": 189021,
+          "Normal": 134615,
+          "DoS": 54406,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 60,
+          "time_percent_end": 65,
+          "frame_count": 124754,
+          "Normal": 100775,
+          "DoS": 23979,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 65,
+          "time_percent_end": 70,
+          "frame_count": 133766,
+          "Normal": 107024,
+          "DoS": 26742,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 70,
+          "time_percent_end": 75,
+          "frame_count": 140690,
+          "Normal": 110238,
+          "DoS": 30452,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 75,
+          "time_percent_end": 80,
+          "frame_count": 141249,
+          "Normal": 108982,
+          "DoS": 32267,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 80,
+          "time_percent_end": 85,
+          "frame_count": 128428,
+          "Normal": 102750,
+          "DoS": 25678,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 85,
+          "time_percent_end": 90,
+          "frame_count": 156752,
+          "Normal": 115982,
+          "DoS": 40770,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 90,
+          "time_percent_end": 95,
+          "frame_count": 137386,
+          "Normal": 106755,
+          "DoS": 30631,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 95,
+          "time_percent_end": 100,
+          "frame_count": 163320,
+          "Normal": 151757,
+          "DoS": 11563,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        }
+      ]
+    },
+    {
+      "recording_id": "DoS_dataset_segment_2",
+      "source_file": "DoS_dataset.csv",
+      "frame_count": 891068,
+      "class_counts": {
+        "Normal": 891068,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "first_timestamp": 1478200727.41947,
+      "last_timestamp": 1478201209.058944,
+      "duration_seconds": 481.6394739151001,
+      "normal_fraction": 1.0,
+      "first_attack_elapsed_seconds": null,
+      "last_attack_elapsed_seconds": null,
+      "first_attack_source_line": null,
+      "last_attack_source_line": null,
+      "inferred_attack_cluster_count": 0,
+      "cluster_count_by_gap_seconds": {
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 0
+      },
+      "normalized_5percent_time_bins": [
+        {
+          "time_percent_start": 0,
+          "time_percent_end": 5,
+          "frame_count": 44616,
+          "Normal": 44616,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 5,
+          "time_percent_end": 10,
+          "frame_count": 44620,
+          "Normal": 44620,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 10,
+          "time_percent_end": 15,
+          "frame_count": 44611,
+          "Normal": 44611,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 15,
+          "time_percent_end": 20,
+          "frame_count": 44613,
+          "Normal": 44613,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 20,
+          "time_percent_end": 25,
+          "frame_count": 44622,
+          "Normal": 44622,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 25,
+          "time_percent_end": 30,
+          "frame_count": 44614,
+          "Normal": 44614,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 30,
+          "time_percent_end": 35,
+          "frame_count": 44613,
+          "Normal": 44613,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 35,
+          "time_percent_end": 40,
+          "frame_count": 44616,
+          "Normal": 44616,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 40,
+          "time_percent_end": 45,
+          "frame_count": 44619,
+          "Normal": 44619,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 45,
+          "time_percent_end": 50,
+          "frame_count": 44617,
+          "Normal": 44617,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 50,
+          "time_percent_end": 55,
+          "frame_count": 44616,
+          "Normal": 44616,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 55,
+          "time_percent_end": 60,
+          "frame_count": 44615,
+          "Normal": 44615,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 60,
+          "time_percent_end": 65,
+          "frame_count": 43881,
+          "Normal": 43881,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 65,
+          "time_percent_end": 70,
+          "frame_count": 44611,
+          "Normal": 44611,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 70,
+          "time_percent_end": 75,
+          "frame_count": 44625,
+          "Normal": 44625,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 75,
+          "time_percent_end": 80,
+          "frame_count": 44617,
+          "Normal": 44617,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 80,
+          "time_percent_end": 85,
+          "frame_count": 44610,
+          "Normal": 44610,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 85,
+          "time_percent_end": 90,
+          "frame_count": 44101,
+          "Normal": 44101,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 90,
+          "time_percent_end": 95,
+          "frame_count": 44613,
+          "Normal": 44613,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 95,
+          "time_percent_end": 100,
+          "frame_count": 44618,
+          "Normal": 44618,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        }
+      ]
+    },
+    {
+      "recording_id": "Fuzzy_dataset_segment_1",
+      "source_file": "Fuzzy_dataset.csv",
+      "frame_count": 2947792,
+      "class_counts": {
+        "Normal": 2455945,
+        "DoS": 0,
+        "Fuzzy": 491847,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "first_timestamp": 1478195721.903877,
+      "last_timestamp": 1478198187.937162,
+      "duration_seconds": 2466.0332849025726,
+      "normal_fraction": 0.83314731839967,
+      "first_attack_elapsed_seconds": 0.8712549209594727,
+      "last_attack_elapsed_seconds": 2455.4244759082794,
+      "first_attack_source_line": 1568,
+      "last_attack_source_line": 2930203,
+      "inferred_attack_cluster_count": 300,
+      "cluster_count_by_gap_seconds": {
+        "0.5": 302,
+        "1.0": 300,
+        "2.0": 300
+      },
+      "normalized_5percent_time_bins": [
+        {
+          "time_percent_start": 0,
+          "time_percent_end": 5,
+          "frame_count": 121622,
+          "Normal": 107174,
+          "DoS": 0,
+          "Fuzzy": 14448,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 5,
+          "time_percent_end": 10,
+          "frame_count": 179054,
+          "Normal": 144381,
+          "DoS": 0,
+          "Fuzzy": 34673,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 10,
+          "time_percent_end": 15,
+          "frame_count": 164207,
+          "Normal": 135013,
+          "DoS": 0,
+          "Fuzzy": 29194,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 15,
+          "time_percent_end": 20,
+          "frame_count": 173147,
+          "Normal": 140108,
+          "DoS": 0,
+          "Fuzzy": 33039,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 20,
+          "time_percent_end": 25,
+          "frame_count": 208970,
+          "Normal": 164677,
+          "DoS": 0,
+          "Fuzzy": 44293,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 25,
+          "time_percent_end": 30,
+          "frame_count": 194492,
+          "Normal": 155088,
+          "DoS": 0,
+          "Fuzzy": 39404,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 30,
+          "time_percent_end": 35,
+          "frame_count": 159992,
+          "Normal": 131345,
+          "DoS": 0,
+          "Fuzzy": 28647,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 35,
+          "time_percent_end": 40,
+          "frame_count": 192167,
+          "Normal": 151751,
+          "DoS": 0,
+          "Fuzzy": 40416,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 40,
+          "time_percent_end": 45,
+          "frame_count": 152564,
+          "Normal": 124685,
+          "DoS": 0,
+          "Fuzzy": 27879,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 45,
+          "time_percent_end": 50,
+          "frame_count": 143720,
+          "Normal": 119189,
+          "DoS": 0,
+          "Fuzzy": 24531,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 50,
+          "time_percent_end": 55,
+          "frame_count": 128744,
+          "Normal": 109570,
+          "DoS": 0,
+          "Fuzzy": 19174,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 55,
+          "time_percent_end": 60,
+          "frame_count": 108754,
+          "Normal": 96846,
+          "DoS": 0,
+          "Fuzzy": 11908,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 60,
+          "time_percent_end": 65,
+          "frame_count": 127952,
+          "Normal": 109823,
+          "DoS": 0,
+          "Fuzzy": 18129,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 65,
+          "time_percent_end": 70,
+          "frame_count": 127923,
+          "Normal": 110033,
+          "DoS": 0,
+          "Fuzzy": 17890,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 70,
+          "time_percent_end": 75,
+          "frame_count": 115758,
+          "Normal": 101977,
+          "DoS": 0,
+          "Fuzzy": 13781,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 75,
+          "time_percent_end": 80,
+          "frame_count": 128069,
+          "Normal": 109749,
+          "DoS": 0,
+          "Fuzzy": 18320,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 80,
+          "time_percent_end": 85,
+          "frame_count": 117382,
+          "Normal": 102365,
+          "DoS": 0,
+          "Fuzzy": 15017,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 85,
+          "time_percent_end": 90,
+          "frame_count": 111334,
+          "Normal": 97634,
+          "DoS": 0,
+          "Fuzzy": 13700,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 90,
+          "time_percent_end": 95,
+          "frame_count": 107361,
+          "Normal": 95554,
+          "DoS": 0,
+          "Fuzzy": 11807,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 95,
+          "time_percent_end": 100,
+          "frame_count": 184580,
+          "Normal": 148983,
+          "DoS": 0,
+          "Fuzzy": 35597,
+          "Gear": 0,
+          "RPM": 0
+        }
+      ]
+    },
+    {
+      "recording_id": "gear_dataset_segment_1",
+      "source_file": "gear_dataset.csv",
+      "frame_count": 3552074,
+      "class_counts": {
+        "Normal": 2954822,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 597252,
+        "RPM": 0
+      },
+      "first_timestamp": 1478193190.056566,
+      "last_timestamp": 1478195139.293625,
+      "duration_seconds": 1949.2370591163635,
+      "normal_fraction": 0.8318582326832155,
+      "first_attack_elapsed_seconds": 1.2116398811340332,
+      "last_attack_elapsed_seconds": 1936.6205360889435,
+      "first_attack_source_line": 2141,
+      "last_attack_source_line": 3528848,
+      "inferred_attack_cluster_count": 300,
+      "cluster_count_by_gap_seconds": {
+        "0.5": 300,
+        "1.0": 300,
+        "2.0": 300
+      },
+      "normalized_5percent_time_bins": [
+        {
+          "time_percent_start": 0,
+          "time_percent_end": 5,
+          "frame_count": 200971,
+          "Normal": 164066,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 36905,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 5,
+          "time_percent_end": 10,
+          "frame_count": 164673,
+          "Normal": 138374,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 26299,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 10,
+          "time_percent_end": 15,
+          "frame_count": 193392,
+          "Normal": 158771,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 34621,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 15,
+          "time_percent_end": 20,
+          "frame_count": 193201,
+          "Normal": 158454,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 34747,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 20,
+          "time_percent_end": 25,
+          "frame_count": 176892,
+          "Normal": 146803,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 30089,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 25,
+          "time_percent_end": 30,
+          "frame_count": 150658,
+          "Normal": 128197,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 22461,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 30,
+          "time_percent_end": 35,
+          "frame_count": 168723,
+          "Normal": 141494,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 27229,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 35,
+          "time_percent_end": 40,
+          "frame_count": 136717,
+          "Normal": 118425,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 18292,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 40,
+          "time_percent_end": 45,
+          "frame_count": 162406,
+          "Normal": 136556,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 25850,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 45,
+          "time_percent_end": 50,
+          "frame_count": 199770,
+          "Normal": 163207,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 36563,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 50,
+          "time_percent_end": 55,
+          "frame_count": 175028,
+          "Normal": 146219,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 28809,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 55,
+          "time_percent_end": 60,
+          "frame_count": 188823,
+          "Normal": 155651,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 33172,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 60,
+          "time_percent_end": 65,
+          "frame_count": 194244,
+          "Normal": 159506,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 34738,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 65,
+          "time_percent_end": 70,
+          "frame_count": 187288,
+          "Normal": 154217,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 33071,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 70,
+          "time_percent_end": 75,
+          "frame_count": 179704,
+          "Normal": 149009,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 30695,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 75,
+          "time_percent_end": 80,
+          "frame_count": 156160,
+          "Normal": 131960,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 24200,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 80,
+          "time_percent_end": 85,
+          "frame_count": 195599,
+          "Normal": 160206,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 35393,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 85,
+          "time_percent_end": 90,
+          "frame_count": 188564,
+          "Normal": 155349,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 33215,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 90,
+          "time_percent_end": 95,
+          "frame_count": 173862,
+          "Normal": 145233,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 28629,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 95,
+          "time_percent_end": 100,
+          "frame_count": 165399,
+          "Normal": 143125,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 22274,
+          "RPM": 0
+        }
+      ]
+    },
+    {
+      "recording_id": "RPM_dataset_segment_1",
+      "source_file": "RPM_dataset.csv",
+      "frame_count": 3730634,
+      "class_counts": {
+        "Normal": 3075737,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 654897
+      },
+      "first_timestamp": 1478191030.045114,
+      "last_timestamp": 1478192982.484684,
+      "duration_seconds": 1952.4395699501038,
+      "normal_fraction": 0.8244542348565954,
+      "first_attack_elapsed_seconds": 0.9216179847717285,
+      "last_attack_elapsed_seconds": 1940.790636062622,
+      "first_attack_source_line": 1709,
+      "last_attack_source_line": 3710708,
+      "inferred_attack_cluster_count": 300,
+      "cluster_count_by_gap_seconds": {
+        "0.5": 301,
+        "1.0": 300,
+        "2.0": 300
+      },
+      "normalized_5percent_time_bins": [
+        {
+          "time_percent_start": 0,
+          "time_percent_end": 5,
+          "frame_count": 200621,
+          "Normal": 163613,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 37008
+        },
+        {
+          "time_percent_start": 5,
+          "time_percent_end": 10,
+          "frame_count": 186831,
+          "Normal": 153754,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 33077
+        },
+        {
+          "time_percent_start": 10,
+          "time_percent_end": 15,
+          "frame_count": 170335,
+          "Normal": 142594,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 27741
+        },
+        {
+          "time_percent_start": 15,
+          "time_percent_end": 20,
+          "frame_count": 168776,
+          "Normal": 140928,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 27848
+        },
+        {
+          "time_percent_start": 20,
+          "time_percent_end": 25,
+          "frame_count": 163351,
+          "Normal": 137580,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 25771
+        },
+        {
+          "time_percent_start": 25,
+          "time_percent_end": 30,
+          "frame_count": 179910,
+          "Normal": 148781,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 31129
+        },
+        {
+          "time_percent_start": 30,
+          "time_percent_end": 35,
+          "frame_count": 169388,
+          "Normal": 141466,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 27922
+        },
+        {
+          "time_percent_start": 35,
+          "time_percent_end": 40,
+          "frame_count": 168295,
+          "Normal": 140764,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 27531
+        },
+        {
+          "time_percent_start": 40,
+          "time_percent_end": 45,
+          "frame_count": 194235,
+          "Normal": 159116,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 35119
+        },
+        {
+          "time_percent_start": 45,
+          "time_percent_end": 50,
+          "frame_count": 190430,
+          "Normal": 156627,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 33803
+        },
+        {
+          "time_percent_start": 50,
+          "time_percent_end": 55,
+          "frame_count": 197024,
+          "Normal": 161299,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 35725
+        },
+        {
+          "time_percent_start": 55,
+          "time_percent_end": 60,
+          "frame_count": 192669,
+          "Normal": 157894,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 34775
+        },
+        {
+          "time_percent_start": 60,
+          "time_percent_end": 65,
+          "frame_count": 193044,
+          "Normal": 158431,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 34613
+        },
+        {
+          "time_percent_start": 65,
+          "time_percent_end": 70,
+          "frame_count": 199068,
+          "Normal": 162539,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 36529
+        },
+        {
+          "time_percent_start": 70,
+          "time_percent_end": 75,
+          "frame_count": 197226,
+          "Normal": 161135,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 36091
+        },
+        {
+          "time_percent_start": 75,
+          "time_percent_end": 80,
+          "frame_count": 186447,
+          "Normal": 153233,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 33214
+        },
+        {
+          "time_percent_start": 80,
+          "time_percent_end": 85,
+          "frame_count": 214974,
+          "Normal": 173557,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 41417
+        },
+        {
+          "time_percent_start": 85,
+          "time_percent_end": 90,
+          "frame_count": 194266,
+          "Normal": 158780,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 35486
+        },
+        {
+          "time_percent_start": 90,
+          "time_percent_end": 95,
+          "frame_count": 184198,
+          "Normal": 151871,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 32327
+        },
+        {
+          "time_percent_start": 95,
+          "time_percent_end": 100,
+          "frame_count": 179546,
+          "Normal": 151775,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 27771
+        }
+      ]
+    },
+    {
+      "recording_id": "normal_run_data_segment_1",
+      "source_file": "normal_run_data.txt",
+      "frame_count": 988871,
+      "class_counts": {
+        "Normal": 988871,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "first_timestamp": 1479121434.850202,
+      "last_timestamp": 1479121941.286773,
+      "duration_seconds": 506.43657088279724,
+      "normal_fraction": 1.0,
+      "first_attack_elapsed_seconds": null,
+      "last_attack_elapsed_seconds": null,
+      "first_attack_source_line": null,
+      "last_attack_source_line": null,
+      "inferred_attack_cluster_count": 0,
+      "cluster_count_by_gap_seconds": {
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 0
+      },
+      "normalized_5percent_time_bins": [
+        {
+          "time_percent_start": 0,
+          "time_percent_end": 5,
+          "frame_count": 49451,
+          "Normal": 49451,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 5,
+          "time_percent_end": 10,
+          "frame_count": 49442,
+          "Normal": 49442,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 10,
+          "time_percent_end": 15,
+          "frame_count": 49439,
+          "Normal": 49439,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 15,
+          "time_percent_end": 20,
+          "frame_count": 49446,
+          "Normal": 49446,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 20,
+          "time_percent_end": 25,
+          "frame_count": 49444,
+          "Normal": 49444,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 25,
+          "time_percent_end": 30,
+          "frame_count": 49440,
+          "Normal": 49440,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 30,
+          "time_percent_end": 35,
+          "frame_count": 49447,
+          "Normal": 49447,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 35,
+          "time_percent_end": 40,
+          "frame_count": 49446,
+          "Normal": 49446,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 40,
+          "time_percent_end": 45,
+          "frame_count": 49443,
+          "Normal": 49443,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 45,
+          "time_percent_end": 50,
+          "frame_count": 49442,
+          "Normal": 49442,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 50,
+          "time_percent_end": 55,
+          "frame_count": 49442,
+          "Normal": 49442,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 55,
+          "time_percent_end": 60,
+          "frame_count": 49444,
+          "Normal": 49444,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 60,
+          "time_percent_end": 65,
+          "frame_count": 49444,
+          "Normal": 49444,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 65,
+          "time_percent_end": 70,
+          "frame_count": 49444,
+          "Normal": 49444,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 70,
+          "time_percent_end": 75,
+          "frame_count": 49443,
+          "Normal": 49443,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 75,
+          "time_percent_end": 80,
+          "frame_count": 49442,
+          "Normal": 49442,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 80,
+          "time_percent_end": 85,
+          "frame_count": 49444,
+          "Normal": 49444,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 85,
+          "time_percent_end": 90,
+          "frame_count": 49442,
+          "Normal": 49442,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 90,
+          "time_percent_end": 95,
+          "frame_count": 49445,
+          "Normal": 49445,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        },
+        {
+          "time_percent_start": 95,
+          "time_percent_end": 100,
+          "frame_count": 49441,
+          "Normal": 49441,
+          "DoS": 0,
+          "Fuzzy": 0,
+          "Gear": 0,
+          "RPM": 0
+        }
+      ]
+    }
+  ],
+  "candidate_comparisons": {
+    "unadjusted_chronological_no_guard": {
+      "splits": {
+        "train": {
+          "frame_count": 10473047,
+          "class_counts": {
+            "Normal": 8801825,
+            "DoS": 416160,
+            "Fuzzy": 383625,
+            "Gear": 422846,
+            "RPM": 448591
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.7035906677947714
+        },
+        "validation": {
+          "frame_count": 2183867,
+          "class_counts": {
+            "Normal": 1847342,
+            "DoS": 88397,
+            "Fuzzy": 47118,
+            "Gear": 90288,
+            "RPM": 110722
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.14671455603177988
+        },
+        "test": {
+          "frame_count": 2228228,
+          "class_counts": {
+            "Normal": 1904458,
+            "DoS": 82964,
+            "Fuzzy": 61104,
+            "Gear": 84118,
+            "RPM": 95584
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.14969477617344867
+        }
+      },
+      "excluded_frame_count": 0,
+      "excluded_class_counts": {
+        "Normal": 0,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 4,
+      "inferred_attack_cluster_counts": {
+        "train": 848,
+        "validation": 179,
+        "test": 169
+      },
+      "retained_frames": 14885142
+    },
+    "unadjusted_chronological_with_guard": {
+      "splits": {
+        "train": {
+          "frame_count": 10461665,
+          "class_counts": {
+            "Normal": 8790751,
+            "DoS": 416160,
+            "Fuzzy": 383610,
+            "Gear": 422667,
+            "RPM": 448477
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.7050910932456553
+        },
+        "validation": {
+          "frame_count": 2159706,
+          "class_counts": {
+            "Normal": 1825901,
+            "DoS": 88397,
+            "Fuzzy": 47118,
+            "Gear": 88720,
+            "RPM": 109570
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.14555899702668756
+        },
+        "test": {
+          "frame_count": 2215953,
+          "class_counts": {
+            "Normal": 1893750,
+            "DoS": 82964,
+            "Fuzzy": 61104,
+            "Gear": 83398,
+            "RPM": 94737
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.14934990972765708
+        }
+      },
+      "excluded_frame_count": 47818,
+      "excluded_class_counts": {
+        "Normal": 43223,
+        "DoS": 0,
+        "Fuzzy": 15,
+        "Gear": 2467,
+        "RPM": 2113
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 1,
+      "inferred_attack_cluster_counts": {
+        "train": 848,
+        "validation": 181,
+        "test": 170
+      },
+      "retained_frames": 14837324
+    },
+    "proposed_normal_gap_boundaries_with_guard": {
+      "splits": {
+        "train": {
+          "frame_count": 10456350,
+          "class_counts": {
+            "Normal": 8785421,
+            "DoS": 416160,
+            "Fuzzy": 383625,
+            "Gear": 422667,
+            "RPM": 448477
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.7045674807306638
+        },
+        "validation": {
+          "frame_count": 2169040,
+          "class_counts": {
+            "Normal": 1831648,
+            "DoS": 88397,
+            "Fuzzy": 47118,
+            "Gear": 91527,
+            "RPM": 110350
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.14615377721710146
+        },
+        "test": {
+          "frame_count": 2215417,
+          "class_counts": {
+            "Normal": 1892221,
+            "DoS": 82964,
+            "Fuzzy": 61104,
+            "Gear": 83058,
+            "RPM": 96070
+          },
+          "all_five_classes_present": true,
+          "fraction_of_retained_frames": 0.14927874205223476
+        }
+      },
+      "excluded_frame_count": 44335,
+      "excluded_class_counts": {
+        "Normal": 44335,
+        "DoS": 0,
+        "Fuzzy": 0,
+        "Gear": 0,
+        "RPM": 0
+      },
+      "inferred_attack_clusters_crossing_retained_splits": 0,
+      "inferred_attack_cluster_counts": {
+        "train": 848,
+        "validation": 182,
+        "test": 170
+      },
+      "retained_frames": 14840807
+    }
+  },
+  "recommendation": {
+    "candidate": "proposed_normal_gap_boundaries_with_guard",
+    "reason": "Chronological holdout with all classes, no inferred attack cluster shared across retained splits, and guards excluding only Normal frames.",
+    "status": "proposal_only_not_applied"
+  },
+  "limitations": [
+    "No input files or dataset manifests were modified and no split files were produced.",
+    "Cluster IDs are inferred from gaps between injected frames, not supplied physical intrusion IDs.",
+    "The proposed 1-second guard is provisional: feature lookback and sequence context must be specified and checked before applying the split.",
+    "Counts are frame counts; sequence counts will differ after context warmup and window selection.",
+    "Evaluation would hold out later time intervals within recordings, not unseen vehicles or independent collection sessions.",
+    "This analysis does not detect near-duplicate content with shifted timestamps.",
+    "Label information is used only for split design and avoiding cluster cuts; no model or test performance is used."
+  ]
+}

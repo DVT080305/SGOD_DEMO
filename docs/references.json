@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "HCRL Car-Hacking Dataset",
+    "url": "https://ocslab.hksecurity.net/Datasets/car-hacking-dataset/",
+    "role": "Nguồn dữ liệu, cấu trúc khung CAN và ý nghĩa R/T"
+  },
+  {
+    "id": 2,
+    "title": "McMahan et al. (2017) Communication-Efficient Learning of Deep Networks from Decentralized Data",
+    "url": "https://proceedings.mlr.press/v54/mcmahan17a.html",
+    "role": "Nền tảng Federated Learning và tổng hợp cập nhật mô hình"
+  },
+  {
+    "id": 3,
+    "title": "Flower Framework Get started with Flower",
+    "url": "https://flower.ai/docs/framework/tutorial-series-get-started-with-flower-pytorch.html",
+    "role": "Kiến trúc mô phỏng client/server và cập nhật tham số"
+  },
+  {
+    "id": 4,
+    "title": "NISTIR 8202 Blockchain Technology Overview (2018)",
+    "url": "https://www.nist.gov/publications/blockchain-technology-overview",
+    "role": "Sổ cái phân tán, hash và tính chống sửa đổi"
+  },
+  {
+    "id": 5,
+    "title": "NIST AI 100-2 E2025 Adversarial Machine Learning",
+    "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+    "role": "Phân biệt model poisoning với kiểm chứng tính toàn vẹn"
+  },
+  {
+    "id": 6,
+    "title": "scikit-learn Common pitfalls and recommended practices",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+    "role": "Tách tập trước khi học thống kê tiền xử lý"
+  },
+  {
+    "id": 7,
+    "title": "scikit-learn StandardScaler",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+    "role": "Chuẩn hóa bằng mean và phương sai Train, ddof bằng 0"
+  },
+  {
+    "id": 8,
+    "title": "PyTorch torch.utils.data",
+    "url": "https://docs.pytorch.org/docs/2.15/data.html",
+    "role": "Giao diện dataset và ghép batch cho giai đoạn huấn luyện"
+  },
+  {
+    "id": 9,
+    "title": "Song, Woo and Kim (2020) In-vehicle network intrusion detection using deep convolutional neural network",
+    "url": "https://doi.org/10.1016/j.vehcom.2019.100198",
+    "role": "Bài báo nguồn của dữ liệu và nghiên cứu IDS dựa trên DCNN"
+  }
+]

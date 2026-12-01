@@ -1,0 +1,305 @@
+{
+  "services": {
+    "server": {
+      "image": "${SGOD_IMAGE:?Prepare a run first}",
+      "build": {
+        "context": ".",
+        "dockerfile": "infrastructure/docker/Dockerfile"
+      },
+      "init": true,
+      "restart": "no",
+      "cpus": 2,
+      "mem_limit": "2560m",
+      "pids_limit": 256,
+      "environment": {
+        "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "FLWR_HOME": "/home/sgod/.flwr",
+        "FLWR_TELEMETRY_ENABLED": "0",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "networks": [
+        "federation"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/inputs/server.json",
+          "target": "/run_config/node.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_VALIDATION_DIR}",
+          "target": "/dataset",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_INITIAL_WEIGHTS}",
+          "target": "/initial/weights.pt",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/server",
+          "target": "/output",
+          "read_only": false,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from pathlib import Path; import socket; assert Path('/tmp/sgod_ready.json').is_file(); socket.create_connection(('127.0.0.1', 8000), timeout=2).close()"
+        ],
+        "interval": "5s",
+        "timeout": "4s",
+        "start_period": "30s",
+        "retries": 24
+      }
+    },
+    "client_1": {
+      "image": "${SGOD_IMAGE:?Prepare a run first}",
+      "build": {
+        "context": ".",
+        "dockerfile": "infrastructure/docker/Dockerfile"
+      },
+      "init": true,
+      "restart": "no",
+      "cpus": 2,
+      "mem_limit": "1536m",
+      "pids_limit": 256,
+      "environment": {
+        "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "FLWR_HOME": "/home/sgod/.flwr",
+        "FLWR_TELEMETRY_ENABLED": "0",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "networks": [
+        "federation"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/inputs/client_1.json",
+          "target": "/run_config/node.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CLIENT_1_DIR}",
+          "target": "/dataset",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/client_1",
+          "target": "/output",
+          "read_only": false,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from pathlib import Path; import socket; assert Path('/tmp/sgod_ready.json').is_file(); socket.create_connection(('127.0.0.1', 9094), timeout=2).close()"
+        ],
+        "interval": "5s",
+        "timeout": "4s",
+        "start_period": "30s",
+        "retries": 24
+      },
+      "depends_on": {
+        "server": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "client_2": {
+      "image": "${SGOD_IMAGE:?Prepare a run first}",
+      "build": {
+        "context": ".",
+        "dockerfile": "infrastructure/docker/Dockerfile"
+      },
+      "init": true,
+      "restart": "no",
+      "cpus": 2,
+      "mem_limit": "1536m",
+      "pids_limit": 256,
+      "environment": {
+        "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "FLWR_HOME": "/home/sgod/.flwr",
+        "FLWR_TELEMETRY_ENABLED": "0",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "networks": [
+        "federation"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/inputs/client_2.json",
+          "target": "/run_config/node.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CLIENT_2_DIR}",
+          "target": "/dataset",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/client_2",
+          "target": "/output",
+          "read_only": false,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from pathlib import Path; import socket; assert Path('/tmp/sgod_ready.json').is_file(); socket.create_connection(('127.0.0.1', 9094), timeout=2).close()"
+        ],
+        "interval": "5s",
+        "timeout": "4s",
+        "start_period": "30s",
+        "retries": 24
+      },
+      "depends_on": {
+        "server": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "client_3": {
+      "image": "${SGOD_IMAGE:?Prepare a run first}",
+      "build": {
+        "context": ".",
+        "dockerfile": "infrastructure/docker/Dockerfile"
+      },
+      "init": true,
+      "restart": "no",
+      "cpus": 2,
+      "mem_limit": "1536m",
+      "pids_limit": 256,
+      "environment": {
+        "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "FLWR_HOME": "/home/sgod/.flwr",
+        "FLWR_TELEMETRY_ENABLED": "0",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "networks": [
+        "federation"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/inputs/client_3.json",
+          "target": "/run_config/node.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CLIENT_3_DIR}",
+          "target": "/dataset",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_RUN_DIR}/client_3",
+          "target": "/output",
+          "read_only": false,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from pathlib import Path; import socket; assert Path('/tmp/sgod_ready.json').is_file(); socket.create_connection(('127.0.0.1', 9094), timeout=2).close()"
+        ],
+        "interval": "5s",
+        "timeout": "4s",
+        "start_period": "30s",
+        "retries": 24
+      },
+      "depends_on": {
+        "server": {
+          "condition": "service_healthy"
+        }
+      }
+    }
+  },
+  "networks": {
+    "federation": {
+      "internal": true
+    }
+  }
+}

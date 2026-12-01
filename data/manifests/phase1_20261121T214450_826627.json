@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "stage": "phase1",
+  "run_id": "phase1_20261121T214450_826627",
+  "created_at": "2026-11-21T21:44:50.826627+07:00",
+  "finished_at": "2026-11-21T21:46:25.220666+07:00",
+  "elapsed_seconds": 94.394,
+  "python_version": "3.12.14",
+  "numpy_version": "2.3.5",
+  "pandas_version": "3.0.1",
+  "config": {
+    "schema_version": 1,
+    "seed": 2026,
+    "input_manifest": "data/manifests/interim_20261121T181217_078729.json",
+    "split_proposal": "reports/data_quality/temporal_analysis_20261121T211844_201753/split_proposal.json",
+    "requirements_document": "D:/Documents/Nhóm 6 2026 2027 SGOD.docx",
+    "feature_lookback_ms": 100,
+    "window_size": 64,
+    "stride": 32,
+    "max_sequence_span_ms": 250,
+    "warmup_ms": 100,
+    "guard_seconds_each_side": 1,
+    "client_count": 3,
+    "train_block_seconds": 30,
+    "label_rule": "label of the final frame of the causal sequence",
+    "duplicate_policy": "fail_on_exact_cross_split_model_input_duplicates",
+    "minimum_sequences_per_class": 100,
+    "source_gap_seconds": 1,
+    "sequence_task": "classify_current_CAN_frame_from_past_and_current_frames",
+    "notes": "Engineering choices frozen before training; not inherited from the previous project context."
+  },
+  "config_path": "C:\\Users\\DEL\\Desktop\\SGOD_data\\configs\\phase1.json",
+  "config_sha256": "68b1b3d8b127d52ed091f6f5b844576a803989931db0098e90a1fdaf4461578d",
+  "input_manifest": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\manifests\\interim_20261121T181217_078729.json",
+  "input_manifest_sha256": "37011077fab148038ae8f3799da2f53aae00d0647801b8760a01abaff8299060",
+  "split_proposal": "C:\\Users\\DEL\\Desktop\\SGOD_data\\reports\\data_quality\\temporal_analysis_20261121T211844_201753\\split_proposal.json",
+  "split_proposal_sha256": "259e2330c3d5e957560e8f61fcfa34429a72a41906d53818cb32e3ca21d29e82",
+  "source_code_sha256": {
+    "phase1.py": "c96bed65e0a681df4dc7ca9519e0e1b482fb4f1605fdc945d09f4e87e523c351",
+    "features.py": "08418a69526f677dddad4ba378097bdbd94d4afae42a9d761809b35cbc189951",
+    "dataset.py": "3d2d7f13e2dcc87e70b587db16f756f178debe907893cfa88e2f6891abfa4f56"
+  },
+  "raw_file_sha256": {
+    "DoS_dataset.csv": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+    "Fuzzy_dataset.csv": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+    "gear_dataset.csv": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+    "RPM_dataset.csv": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+    "normal_run_data.txt": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea"
+  },
+  "feature_names": [
+    "can_id_bit_0",
+    "can_id_bit_1",
+    "can_id_bit_2",
+    "can_id_bit_3",
+    "can_id_bit_4",
+    "can_id_bit_5",
+    "can_id_bit_6",
+    "can_id_bit_7",
+    "can_id_bit_8",
+    "can_id_bit_9",
+    "can_id_bit_10",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "delta_t_ms_capped100",
+    "frame_count_100ms",
+    "same_id_count_100ms",
+    "same_id_delta_ms_capped100"
+  ],
+  "feature_count": 24,
+  "scaler_path": "data/scalers/phase1_20261121T214450_826627.json",
+  "scaler_sha256": "db3bdc287718a6fa54b7a9f115f992d80c04e83846e90be5994415d9f06e5856",
+  "source_file_codes_for_frame_uids": {
+    "DoS_dataset.csv": 0,
+    "Fuzzy_dataset.csv": 1,
+    "gear_dataset.csv": 2,
+    "RPM_dataset.csv": 3,
+    "normal_run_data.txt": 4
+  },
+  "frame_uid_formula": "(source_file_code << 32) | one_based_raw_source_line",
+  "splits": {
+    "train": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train",
+      "frame_count": 10456350,
+      "sequence_count": 323088,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 271601,
+        "DoS": 12681,
+        "Fuzzy": 11539,
+        "Gear": 13326,
+        "RPM": 13941
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/processed/phase1_20261121T214450_826627/train",
+      "frame_class_counts": {
+        "Normal": 8785421,
+        "DoS": 416160,
+        "Fuzzy": 383625,
+        "Gear": 422667,
+        "RPM": 448477
+      }
+    },
+    "validation": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "validation",
+      "frame_count": 2169040,
+      "sequence_count": 67160,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 56914,
+        "DoS": 2724,
+        "Fuzzy": 1240,
+        "Gear": 2865,
+        "RPM": 3417
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/processed/phase1_20261121T214450_826627/validation",
+      "frame_class_counts": {
+        "Normal": 1831648,
+        "DoS": 88397,
+        "Fuzzy": 47118,
+        "Gear": 91527,
+        "RPM": 110350
+      }
+    },
+    "test": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "test",
+      "frame_count": 2215417,
+      "sequence_count": 68624,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 58897,
+        "DoS": 2515,
+        "Fuzzy": 1586,
+        "Gear": 2636,
+        "RPM": 2990
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/processed/phase1_20261121T214450_826627/test",
+      "frame_class_counts": {
+        "Normal": 1892221,
+        "DoS": 82964,
+        "Fuzzy": 61104,
+        "Gear": 83058,
+        "RPM": 96070
+      }
+    }
+  },
+  "clients": {
+    "1": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train_client",
+      "frame_count": 3489826,
+      "sequence_count": 107800,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 90447,
+        "DoS": 4338,
+        "Fuzzy": 3963,
+        "Gear": 4426,
+        "RPM": 4626
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/clients/phase1_20261121T214450_826627/client_1",
+      "block_count": 77
+    },
+    "2": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train_client",
+      "frame_count": 3485634,
+      "sequence_count": 107685,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 90569,
+        "DoS": 4157,
+        "Fuzzy": 3757,
+        "Gear": 4503,
+        "RPM": 4699
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/clients/phase1_20261121T214450_826627/client_2",
+      "block_count": 76
+    },
+    "3": {
+      "schema_version": 1,
+      "status": "verified",
+      "scope": "train_client",
+      "frame_count": 3480890,
+      "sequence_count": 107603,
+      "window_size": 64,
+      "stride": 32,
+      "max_sequence_span_ms": 250,
+      "warmup_ms": 100,
+      "feature_names": [
+        "can_id_bit_0",
+        "can_id_bit_1",
+        "can_id_bit_2",
+        "can_id_bit_3",
+        "can_id_bit_4",
+        "can_id_bit_5",
+        "can_id_bit_6",
+        "can_id_bit_7",
+        "can_id_bit_8",
+        "can_id_bit_9",
+        "can_id_bit_10",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "delta_t_ms_capped100",
+        "frame_count_100ms",
+        "same_id_count_100ms",
+        "same_id_delta_ms_capped100"
+      ],
+      "label_mapping": {
+        "Normal": 0,
+        "DoS": 1,
+        "Fuzzy": 2,
+        "Gear": 3,
+        "RPM": 4
+      },
+      "label_rule": "label of the final frame of the causal sequence",
+      "sequence_class_counts": {
+        "Normal": 90585,
+        "DoS": 4186,
+        "Fuzzy": 3819,
+        "Gear": 4397,
+        "RPM": 4616
+      },
+      "arrays": {
+        "features": "X.npy",
+        "frame_labels": "y.npy",
+        "sequence_endpoints": "sequence_ends.npy"
+      },
+      "path": "data/clients/phase1_20261121T214450_826627/client_3",
+      "block_count": 76
+    }
+  },
+  "client_frame_class_counts": [
+    [
+      2932922,
+      139214,
+      129802,
+      139089,
+      148799
+    ],
+    [
+      2925714,
+      137566,
+      126830,
+      144026,
+      151498
+    ],
+    [
+      2926785,
+      139380,
+      126993,
+      139552,
+      148180
+    ]
+  ],
+  "attack_cluster_coverage": {
+    "train": {
+      "inferred_clusters": 848,
+      "covered_by_positive_endpoints": 848
+    },
+    "validation": {
+      "inferred_clusters": 182,
+      "covered_by_positive_endpoints": 182
+    },
+    "test": {
+      "inferred_clusters": 170,
+      "covered_by_positive_endpoints": 170
+    }
+  },
+  "excluded_boundary_frames": 44335,
+  "split_protocol": "chronological 70/15/15 by duration, boundaries adjusted into Normal gaps, 1-second purge on each side",
+  "client_protocol": "3 simulated clients; disjoint complete temporal blocks, train-label/size balancing; not distinct physical vehicles",
+  "baseline_fl_fairness": "Same global Train sequence IDs, local causal feature definitions and shared Train-only scaler",
+  "acceptance": {
+    "status": "passed",
+    "checks": {
+      "train_sequence_context_and_loader": true,
+      "validation_sequence_context_and_loader": true,
+      "test_sequence_context_and_loader": true,
+      "cross_split_frame_overlap_zero": true,
+      "cross_split_model_input_sequence_duplicates_zero": true,
+      "scaler_fit_train_only_independent_statistics_verified": true,
+      "client_frames_disjoint_and_train_union_exact": true,
+      "baseline_fl_sequence_pool_identical": true,
+      "client_export_features_and_labels_verified": true,
+      "all_inferred_attack_clusters_have_positive_sequence_endpoints": true,
+      "raw_inputs_unchanged": true
+    },
+    "feature_count": 24,
+    "sequence_shape": [
+      64,
+      24
+    ],
+    "max_numeric_train_mean_abs": 1.607764150917388e-08,
+    "max_numeric_train_variance_deviation": 6.30252179334434e-08
+  },
+  "limitations": [
+    "No IDS model, Flower training or blockchain system has been trained or implemented in phase 1.",
+    "Inference is current-frame classification from causal context, not whole-window any-attack detection.",
+    "Held-out intervals belong to the same collection recordings; no claim of generalization to unseen vehicles.",
+    "Cross-split exact normalized sequence hashes are checked; arbitrary time-shifted near-duplicates are not certified absent.",
+    "Dataset authenticity is recorded by local SHA-256; no official release checksum was supplied.",
+    "Federated preprocessing sufficient statistics are not a differential-privacy guarantee."
+  ],
+  "artifact_files": {
+    "data/processed/phase1_20261121T214450_826627/config.json": {
+      "sha256": "5bc4c9df587ded0daf1e3a6071ff7ca8a89c80fd0519c76215246cef1bc7bf7e",
+      "size_bytes": 904
+    },
+    "data/processed/phase1_20261121T214450_826627/feature_schema.json": {
+      "sha256": "59819971756a2c83a86b4a1be0603a934c0ced0ccc376daf4cdc451a32128932",
+      "size_bytes": 1080
+    },
+    "data/processed/phase1_20261121T214450_826627/split_blocks.json": {
+      "sha256": "77edc0c8cdd07c53afed3dbfc1d977631858db9730cd992eedf99cf8c816a42c",
+      "size_bytes": 199138
+    },
+    "data/processed/phase1_20261121T214450_826627/test/blocks.json": {
+      "sha256": "fddb8d938e1fbe62deaf2f5c59b07ec4198a26a10d904a23c12dd320d50ea23b",
+      "size_bytes": 4838
+    },
+    "data/processed/phase1_20261121T214450_826627/test/dataset.json": {
+      "sha256": "62bb4be9b7daf2ed8177d64c93ab194f637547254a85a63977e24b61918f3f72",
+      "size_bytes": 1162
+    },
+    "data/processed/phase1_20261121T214450_826627/test/frame_uids.npy": {
+      "sha256": "9c045fa562cb09ec46b940c26ca51637dc59abf5e56d792e1c90b279dda855f2",
+      "size_bytes": 17723464
+    },
+    "data/processed/phase1_20261121T214450_826627/test/sequence_ends.npy": {
+      "sha256": "7a8ee80046df7b503007178702fa8858309ab45b84d4a48024cdd76760ac56b1",
+      "size_bytes": 549120
+    },
+    "data/processed/phase1_20261121T214450_826627/test/sequence_hashes.npy": {
+      "sha256": "4e00b6241db716af3d00278edc44998b4c2638cf615a28c29452b3b7974bb54d",
+      "size_bytes": 2196096
+    },
+    "data/processed/phase1_20261121T214450_826627/test/timestamps_us.npy": {
+      "sha256": "b50468682a948d220288766479abf20368e750480eeaf82a4a41937babbf1a1d",
+      "size_bytes": 17723464
+    },
+    "data/processed/phase1_20261121T214450_826627/test/X.npy": {
+      "sha256": "1baa66b14e5e1358f14efe087d74aaab66f921bfcf1071138fe6bc7ee6ce8ca1",
+      "size_bytes": 212680160
+    },
+    "data/processed/phase1_20261121T214450_826627/test/X_raw.npy": {
+      "sha256": "76f0f41acf102dd515b28b9c78dc52874f6ca8c8a979e03590886bd3f617cf3a",
+      "size_bytes": 212680160
+    },
+    "data/processed/phase1_20261121T214450_826627/test/y.npy": {
+      "sha256": "e354f57df27b9d222910eae4440a53ec7238ad5cfa27d94ffc674d2da976fcdb",
+      "size_bytes": 17723464
+    },
+    "data/processed/phase1_20261121T214450_826627/train/blocks.json": {
+      "sha256": "fb3207520469dc160f836b02842071620b337f36031ee8939ebe7cd23a3e2bff",
+      "size_bytes": 526676
+    },
+    "data/processed/phase1_20261121T214450_826627/train/dataset.json": {
+      "sha256": "f5e322d5a8b30f26a79901d3e94b3f71aa8f3fa5fecdf91ddf462c980e531ffd",
+      "size_bytes": 1170
+    },
+    "data/processed/phase1_20261121T214450_826627/train/frame_uids.npy": {
+      "sha256": "cfb3eba3f79d0ee826f8fc1d2a9404d903e2363aad1f23f6c180efcf564ee5db",
+      "size_bytes": 83650928
+    },
+    "data/processed/phase1_20261121T214450_826627/train/sequence_ends.npy": {
+      "sha256": "2634f8ceff576245641f065c3cc2e3553d3478fb9be8506316a93c55e4ea9a9a",
+      "size_bytes": 2584832
+    },
+    "data/processed/phase1_20261121T214450_826627/train/sequence_hashes.npy": {
+      "sha256": "f7ed49bd9bd5f18ec881c36a3b618900248b472d8fdb1a02bfc09ba82431653a",
+      "size_bytes": 10338944
+    },
+    "data/processed/phase1_20261121T214450_826627/train/timestamps_us.npy": {
+      "sha256": "56f4abd5bfe0af767d9a385be12c9bd47954f28df789065014ca818665479da6",
+      "size_bytes": 83650928
+    },
+    "data/processed/phase1_20261121T214450_826627/train/X.npy": {
+      "sha256": "484151532d5277a376ceb319ccf3dfada24b8b634ee96eff81db7fcfb8268d14",
+      "size_bytes": 1003809728
+    },
+    "data/processed/phase1_20261121T214450_826627/train/X_raw.npy": {
+      "sha256": "41770284b05700e4aa2e2aadd908d778869d41b00986d24e7023e378a63dea45",
+      "size_bytes": 1003809728
+    },
+    "data/processed/phase1_20261121T214450_826627/train/y.npy": {
+      "sha256": "8f12e04d27c828674ec90a8fa5993b899068efe31ab2a356603ab808af92e4dd",
+      "size_bytes": 83650928
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/blocks.json": {
+      "sha256": "09840859baf348f1c04ee2846229124037b455ee238b6417dbd76bf0e4c77996",
+      "size_bytes": 4909
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/dataset.json": {
+      "sha256": "12cd09ed2aea130a5e8ce8d3f1b34803e529f87b7792b519b8ad8f1df161dcee",
+      "size_bytes": 1168
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/frame_uids.npy": {
+      "sha256": "2dd62691310815e08e078321ba47dbc75115b6d6ea263478a2bdf7749e5467e0",
+      "size_bytes": 17352448
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/sequence_ends.npy": {
+      "sha256": "6f4dca8a5d77841b9bc34e154ae9b358cbdd19a590436039a57d69157b3a1643",
+      "size_bytes": 537408
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/sequence_hashes.npy": {
+      "sha256": "321ccbb61934f3bb3a1213e0ad8d27ad2a20a0f4e7254d6aec1a727928eaccf1",
+      "size_bytes": 2149248
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/timestamps_us.npy": {
+      "sha256": "f61af5396ec3ed7068b6c9d92de7894f8ba9c7d1fa16986f5ad777b49dffff01",
+      "size_bytes": 17352448
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/X.npy": {
+      "sha256": "9b812e9acd349e091a5d274bfff26398b1a31df27af3de210754e1a33d02d6c3",
+      "size_bytes": 208227968
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/X_raw.npy": {
+      "sha256": "ad63b9e0ba103c4680b21935849cb91b6480cf4bd612c64d7432337b73fba3d2",
+      "size_bytes": 208227968
+    },
+    "data/processed/phase1_20261121T214450_826627/validation/y.npy": {
+      "sha256": "22a867412fa8c3cfbfe125e25e385ee6080ae6987000b884de6f377329053232",
+      "size_bytes": 17352448
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/blocks.json": {
+      "sha256": "355e7734f454c42a7f0b7918fe0ff7438a4df7e9a88eda671774569bb0b13673",
+      "size_bytes": 67969
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/dataset.json": {
+      "sha256": "ca9e5540411635e926c86e57959a5ccdcc9dce3911dbb131487ace33801c208a",
+      "size_bytes": 1171
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/frame_uids.npy": {
+      "sha256": "06c80b1416847b0c8771baf793deae96a0032e873a459acdf8903a347a0257c5",
+      "size_bytes": 27918736
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/global_sequence_ids.npy": {
+      "sha256": "8ad75b920161c1b48e6d9661c50449e5cd06760cd42796dd627930fe61757525",
+      "size_bytes": 862528
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/sequence_ends.npy": {
+      "sha256": "e6a1147bd1362587a627b268a753ecc14c2ad2b45249aa7271dca3dc8e42db14",
+      "size_bytes": 862528
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/timestamps_us.npy": {
+      "sha256": "396930b49954eae4a3b4ead7ea73d1588893c42c904b3cd64d447fada1d712a2",
+      "size_bytes": 27918736
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/X.npy": {
+      "sha256": "6e1abf6c2b72acfccafc62def4510c8efa73b9676abc1fecbc434f55a58b06ce",
+      "size_bytes": 335023424
+    },
+    "data/clients/phase1_20261121T214450_826627/client_1/y.npy": {
+      "sha256": "1ac7b96a6ccd15f550f0bf5ae09a078a474644012873854637f7301c40bc840b",
+      "size_bytes": 27918736
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/blocks.json": {
+      "sha256": "52fb564943f8abad490d6858a72b0d37176433dddf93890b81a32f197be4c42c",
+      "size_bytes": 67065
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/dataset.json": {
+      "sha256": "aa198a361ceea5bf9cce4603f5ba7677f70ee4ba1b49fbeae2516bb8c78b21ca",
+      "size_bytes": 1171
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/frame_uids.npy": {
+      "sha256": "9df630ccfd9eeb0e22e43021846a68a0637faaf6661e9dd7c976a1634e0f6776",
+      "size_bytes": 27885200
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/global_sequence_ids.npy": {
+      "sha256": "f1d62eef0d5a516b65688062899c30f916eaffba58f2ca73978bc245e01125b2",
+      "size_bytes": 861608
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/sequence_ends.npy": {
+      "sha256": "70ed1b15c0ef24d45b2c98102cfdd9871a89ff24e55da5e54ea7f418992c36fa",
+      "size_bytes": 861608
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/timestamps_us.npy": {
+      "sha256": "c84d2ff3eba521e3135b35e55bd206ff8796127045143a8aafdf4414a00efd71",
+      "size_bytes": 27885200
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/X.npy": {
+      "sha256": "5baad264ae9239cc67701eefaf685e9c2d12df871e74c990d40cd0dd7158a151",
+      "size_bytes": 334620992
+    },
+    "data/clients/phase1_20261121T214450_826627/client_2/y.npy": {
+      "sha256": "f2215dec66ff41fa62f33b10f4399d8a1fd149a59aa5f0be23f4b3ec07ffa804",
+      "size_bytes": 27885200
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/blocks.json": {
+      "sha256": "83a38294cff6de4285623deeec6952a5f8db63d0a56cb4cac3fe6c41913bf7fb",
+      "size_bytes": 67015
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/dataset.json": {
+      "sha256": "5d4d0b84d2b836265ccab6ce3963c00c943f7bc297830a4e451b934571c28370",
+      "size_bytes": 1171
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/frame_uids.npy": {
+      "sha256": "4040bac4eca7fe57ee4cdd09a863e9465d215e0c526fe7fe1e7145505742f047",
+      "size_bytes": 27847248
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/global_sequence_ids.npy": {
+      "sha256": "d01896d5f58173bceb68f187a51c0fe4b0bae992706c55909805c305db5a7359",
+      "size_bytes": 860952
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/sequence_ends.npy": {
+      "sha256": "d54975833f50dfd31d0adf0a1c09b653b991cbc2ab8e9666cffbd9beb6c25a07",
+      "size_bytes": 860952
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/timestamps_us.npy": {
+      "sha256": "0bb927ebbdaa760f5dc14b7919ce28d17cf342247c46ecce6a7eacc6317505e0",
+      "size_bytes": 27847248
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/X.npy": {
+      "sha256": "cd6f2b3d2a84944e455f9fd6b2cc68c4ddae326f4b561a26d70a2bd7da634f85",
+      "size_bytes": 334165568
+    },
+    "data/clients/phase1_20261121T214450_826627/client_3/y.npy": {
+      "sha256": "041f670a2347d62a7beedc82655a4546734154da6baa00c9313d7e71e13da205",
+      "size_bytes": 27847248
+    }
+  }
+}

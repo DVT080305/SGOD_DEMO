@@ -1,0 +1,54 @@
+{
+  "run_id": "raw_audit_20261121T175316_449605",
+  "started_at": "2026-11-21T17:53:16.449605+07:00",
+  "finished_at": "2026-11-21T17:55:55.051023+07:00",
+  "python_version": "3.12.14",
+  "script_sha256": "89c6d7020c51b83bb6eba5fccc7c85bc298d7c43d5c45c6d2e6fb146fa50f58b",
+  "raw_files": [
+    {
+      "filename": "DoS_dataset.csv",
+      "size_bytes": 190058708,
+      "sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "physical_lines": 3665771,
+      "valid_records": 3665771,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "Fuzzy_dataset.csv",
+      "size_bytes": 198520767,
+      "sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "physical_lines": 3838860,
+      "valid_records": 3838860,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "gear_dataset.csv",
+      "size_bytes": 230320414,
+      "sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "physical_lines": 4443142,
+      "valid_records": 4443142,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "RPM_dataset.csv",
+      "size_bytes": 239581936,
+      "sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "physical_lines": 4621702,
+      "valid_records": 4621702,
+      "invalid_records": 0,
+      "unchanged_during_audit": true
+    },
+    {
+      "filename": "normal_run_data.txt",
+      "size_bytes": 87371776,
+      "sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "physical_lines": 988872,
+      "valid_records": 988871,
+      "invalid_records": 1,
+      "unchanged_during_audit": true
+    }
+  ]
+}

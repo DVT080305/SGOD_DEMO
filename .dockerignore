@@ -1,0 +1,11 @@
+**
+!src/
+!src/sgod/
+!src/sgod/**/
+!src/sgod/**/*.py
+!pyproject.toml
+!requirements*.txt
+!infrastructure/
+!infrastructure/docker/
+!infrastructure/docker/Dockerfile
+**/__pycache__/

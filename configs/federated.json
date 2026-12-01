@@ -1,0 +1,14 @@
+{
+  "phase1_pointer": "data/manifests/phase1_current.json",
+  "baseline_run": "auto",
+  "seed": 2026,
+  "batch_size": 128,
+  "threads": 2,
+  "rounds": 10,
+  "local_epochs": 1,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "connection_timeout_seconds": 180,
+  "round_timeout_seconds": 1800,
+  "image": "sgod-fl:0.1.0"
+}

@@ -1,0 +1,118 @@
+{
+  "run_id": "raw_duplicates_20261121T180126_479570",
+  "started_at": "2026-11-21T18:01:26.479570+07:00",
+  "finished_at": "2026-11-21T18:01:37.845393+07:00",
+  "elapsed_seconds": 11.365,
+  "python_version": "3.12.14",
+  "script_sha256": "b9679ec0f9ad59a8d685d962fdd9418b3873c3f84ac03d97dc42fe3d613ecaf5",
+  "raw_hashes_match_previous_full_audit": true,
+  "raw_hashes_verified_again_after_comparison": true,
+  "duplicate_recording_groups": [
+    {
+      "verified_rows": 891068,
+      "all_rows_byte_identical_including_flags": true,
+      "verified_normal_frames": 891068,
+      "regions": [
+        {
+          "recording_id": "DoS_dataset_segment_2",
+          "filename": "DoS_dataset.csv",
+          "attack_class_id_if_flag_T": 1,
+          "start_line_1based": 2774704,
+          "end_line_1based_inclusive": 3665771,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        },
+        {
+          "recording_id": "Fuzzy_dataset_segment_2",
+          "filename": "Fuzzy_dataset.csv",
+          "attack_class_id_if_flag_T": 2,
+          "start_line_1based": 2947793,
+          "end_line_1based_inclusive": 3838860,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        },
+        {
+          "recording_id": "RPM_dataset_segment_2",
+          "filename": "RPM_dataset.csv",
+          "attack_class_id_if_flag_T": 4,
+          "start_line_1based": 3730635,
+          "end_line_1based_inclusive": 4621702,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        },
+        {
+          "recording_id": "gear_dataset_segment_2",
+          "filename": "gear_dataset.csv",
+          "attack_class_id_if_flag_T": 3,
+          "start_line_1based": 3552075,
+          "end_line_1based_inclusive": 4443142,
+          "first_timestamp": 1478200727.41947,
+          "last_timestamp": 1478201209.058944,
+          "normal_frames": 891068,
+          "attack_frames": 0,
+          "frame_count": 891068,
+          "raw_region_sha256": "262ef366bb19f322fa1fa415e5360d5b33cf242462841b1f2ad1faf464541fec"
+        }
+      ],
+      "canonical_recording_id": "DoS_dataset_segment_2",
+      "canonical_filename": "DoS_dataset.csv",
+      "redundant_recording_ids": [
+        "Fuzzy_dataset_segment_2",
+        "RPM_dataset_segment_2",
+        "gear_dataset_segment_2"
+      ],
+      "policy": "Keep one complete copy as a separate Normal recording; retain provenance of every alias."
+    }
+  ],
+  "remaining_recording_timestamp_ranges_overlap": [],
+  "exact_frame_duplicate_scope": "Identity includes absolute timestamp. Strictly increasing timestamps within each audited file, byte-identical shared regions, and disjoint retained timestamp ranges exclude other exact frame duplicates under this definition.",
+  "cleaning_plan_path": "C:\\Users\\DEL\\Desktop\\SGOD_data\\data\\manifests\\raw_duplicates_20261121T180126_479570_cleaning_plan.json",
+  "expected_counts": {
+    "valid_raw_frames_including_duplicates": 17558346,
+    "redundant_normal_copies": 2673204,
+    "invalid_physical_lines": 1,
+    "retained_frames": 14885142,
+    "retained_class_counts": {
+      "Normal": 12553625,
+      "DoS": 587521,
+      "Fuzzy": 491847,
+      "Gear": 597252,
+      "RPM": 654897
+    },
+    "all_attack_frames_preserved": true
+  },
+  "requirements_alignment": {
+    "path": "D:\\Documents\\Nhóm 6 2026 2027 SGOD.docx",
+    "sha256": "4138c581a71e6db09be4a1eee6a2917842316a105867379d76c01babb1e9691f",
+    "relevant_sections": [
+      "1. Tong quan va muc tieu de tai",
+      "2. Tang du lieu va Nut bien",
+      "3. Giai doan 1 va Giai doan 2"
+    ],
+    "explicit_requirements": [
+      "Preprocess CAN time series and extract features for local models.",
+      "Build a normalized input pipeline for deep learning.",
+      "Build a baseline IDS and a multi-node FL simulation."
+    ],
+    "engineering_choices_not_prescribed_by_document": [
+      "Consolidate exact duplicate recordings before dataset splitting.",
+      "Use five class IDs: Normal=0, DoS=1, Fuzzy=2, Gear=3, RPM=4.",
+      "Preserve source line numbers, recording IDs and raw-file hashes.",
+      "Do not impose the previous pipeline's 7.4-million-frame subset."
+    ]
+  },
+  "raw_files_unchanged": true,
+  "plan_applied": false
+}

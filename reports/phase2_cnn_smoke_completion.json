@@ -1,0 +1,29 @@
+{
+  "stage": "phase2_cnn_initial",
+  "status": "passed",
+  "completed_at": "2026-11-21T23:47:28.764345+07:00",
+  "project_root": "C:\\Users\\DEL\\Desktop\\SGOD_data",
+  "regression_tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 33,
+    "failed": 0
+  },
+  "dependency_check": "pip check passed",
+  "smoke_run": "experiments/baseline_smoke_20261121T164605_200092Z",
+  "acceptance": {
+    "status": "passed",
+    "mode": "smoke",
+    "weights_updated": true,
+    "finite_loss_and_gradients": true,
+    "evaluation_kept_weights_unchanged": true,
+    "checkpoint_reload_reproduced_validation": true,
+    "phase1_manifest_unchanged": true,
+    "test_arrays_read": false,
+    "completed_epochs": 1,
+    "train_batches": 3,
+    "validation_batches_per_pass": 2,
+    "validation_passes": 2,
+    "best_epoch": 1
+  },
+  "limitation": "Diagnostic subset only; no full training, real Test evaluation or Docker/FL run."
+}

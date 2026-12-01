@@ -1,0 +1,65 @@
+{
+  "filename": "RPM_dataset.csv",
+  "attack_class": "RPM",
+  "size_bytes": 239581936,
+  "sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+  "normalized_records_with_flags_sha256": "0c427b3ec2a4eb3296804016d373d03d05b8e7995c20e370d806ddc631042d98",
+  "unchanged_during_audit": true,
+  "physical_lines": 4621702,
+  "valid_records": 4621702,
+  "invalid_records": 0,
+  "invalid_reasons": {},
+  "invalid_examples": [],
+  "flag_counts": {
+    "R": 3966805,
+    "T": 654897
+  },
+  "dlc_counts": {
+    "2": 41476,
+    "8": 4580226
+  },
+  "distinct_can_ids": 26,
+  "can_id_min": 2,
+  "can_id_max": 1680,
+  "attack_can_id_top10": [
+    {
+      "can_id_hex": "0316",
+      "frames": 654897
+    }
+  ],
+  "first_timestamp": 1478191030.045114,
+  "last_timestamp": 1478201209.058944,
+  "equal_consecutive_timestamps": 0,
+  "negative_timestamp_jumps": 0,
+  "time_gaps_over_1s": 1,
+  "time_gap_examples": [
+    {
+      "previous_line_1based": 3730634,
+      "line_1based": 3730635,
+      "previous_timestamp": 1478192982.484684,
+      "timestamp": 1478200727.41947,
+      "delta_seconds": 7744.934786081314
+    }
+  ],
+  "segments_using_1s_gap": [
+    {
+      "start_line_1based": 1,
+      "end_line_1based_inclusive": 3730634,
+      "first_timestamp": 1478191030.045114,
+      "last_timestamp": 1478192982.484684,
+      "normal_frames": 3075737,
+      "attack_frames": 654897
+    },
+    {
+      "start_line_1based": 3730635,
+      "end_line_1based_inclusive": 4621702,
+      "first_timestamp": 1478200727.41947,
+      "last_timestamp": 1478201209.058944,
+      "normal_frames": 891068,
+      "attack_frames": 0
+    }
+  ],
+  "tail_valid_contiguous_rows": 4096,
+  "tail_records_without_flags_sha256": "9a5986aa77784b8976ee9ceed161b195498f5d712049e89cf5ac1f814da46f62",
+  "elapsed_seconds": 41.541
+}

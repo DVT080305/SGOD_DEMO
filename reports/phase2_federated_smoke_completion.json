@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "stage": "phase2_docker_federated_one_round",
+  "completed_at": "2026-11-22T08:45:28.299103+07:00",
+  "run": "experiments/federated_smoke_20261122T013913_167661Z",
+  "completed_rounds": 1,
+  "regression_tests_passed": 48,
+  "regression_test_log_sha256": "90e27a3dc44aa6f3d395ff8ddd2f991e2c5e5788428fde73a5f7e1b4b265ff86",
+  "image_id": "sha256:690c79fd6ecaae66097cefe46120c27059841230924b36f50d9723e094f5df52",
+  "flower_runtime_status": "finished:completed",
+  "client_sequence_counts": {
+    "1": 107800,
+    "2": 107685,
+    "3": 107603
+  },
+  "total_train_sequences": 323088,
+  "validation_samples": 67160,
+  "validation_accuracy": 0.9956968433591423,
+  "validation_macro_f1": 0.9818245521560964,
+  "per_class": {
+    "Normal": {
+      "precision": 0.9997175988845156,
+      "recall": 0.9952032891731384,
+      "f1": 0.9974553363094452,
+      "support": 56914
+    },
+    "DoS": {
+      "precision": 0.996697247706422,
+      "recall": 0.9970631424375918,
+      "f1": 0.9968801614975225,
+      "support": 2724
+    },
+    "Fuzzy": {
+      "precision": 0.8714689265536724,
+      "recall": 0.9951612903225806,
+      "f1": 0.9292168674698795,
+      "support": 1240
+    },
+    "Gear": {
+      "precision": 0.9721656483367278,
+      "recall": 0.999650959860384,
+      "f1": 0.9857167441060058,
+      "support": 2865
+    },
+    "RPM": {
+      "precision": 1.0,
+      "recall": 0.9997073456248171,
+      "f1": 0.9998536513976292,
+      "support": 3417
+    }
+  },
+  "server_app_wall_seconds": 154.4675835559999,
+  "client_training_seconds": {
+    "1": 69.63193416000013,
+    "2": 74.94264091299988,
+    "3": 78.62498132099995
+  },
+  "tensor_payload_bytes_up": 390588,
+  "tensor_payload_bytes_down": 390588,
+  "flower_reported_network_traffic": {
+    "inbound-bytes": 413224,
+    "outbound-bytes": 416408,
+    "total-bytes": 829632
+  },
+  "network_measurement_note": "Flower application-level accounting; not TCP/IP wire bandwidth.",
+  "verified": {
+    "mount_isolation": true,
+    "all_three_client_updates": true,
+    "fedavg_weighting": true,
+    "same_initial_weights_as_baseline": true,
+    "checkpoint_reload": true,
+    "phase1_manifest_unchanged": true,
+    "source_unchanged_since_preparation": true
+  },
+  "runtime_fix": "Central CNN evaluation runs in a child process so Flower heartbeat/control processing remains responsive.",
+  "server_memory_limit_mib": 2560,
+  "client_memory_limit_mib": 1536,
+  "server_memory_peak_bytes": 1046208512,
+  "test_arrays_read": false,
+  "containers_state": "stopped; retained for Docker Desktop inspection",
+  "limitation": "One integration round only; not a completed 10-round FL performance comparison.",
+  "earlier_diagnostic_runs": [
+    "experiments/federated_smoke_20261122T011905_230523Z",
+    "experiments/federated_smoke_20261122T013204_299442Z"
+  ]
+}

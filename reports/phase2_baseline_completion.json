@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "stage": "phase2_cnn_baseline_full",
+  "completed_at": "2026-11-22T00:00:33.982198+07:00",
+  "run": "experiments/baseline_full_20261121T165015_486368Z",
+  "device": "cpu",
+  "train_sequences": 323088,
+  "validation_sequences": 67160,
+  "completed_epochs": 10,
+  "best_epoch": 7,
+  "stop_reason": "maximum_epochs",
+  "epoch_training_seconds_sum": 539.5425588998478,
+  "epoch_validation_seconds_sum": 41.08631450001849,
+  "accuracy": 0.9998511018463371,
+  "macro_precision": 0.9993845851802234,
+  "macro_recall": 0.9996045877393177,
+  "macro_f1": 0.9994945228823713,
+  "per_class": {
+    "Normal": {
+      "precision": 0.9999297160528535,
+      "recall": 0.999894577784025,
+      "f1": 0.9999121466097377,
+      "support": 56914
+    },
+    "DoS": {
+      "precision": 1.0,
+      "recall": 0.999632892804699,
+      "f1": 0.9998164127042408,
+      "support": 2724
+    },
+    "Fuzzy": {
+      "precision": 0.9983883964544722,
+      "recall": 0.9991935483870967,
+      "f1": 0.9987908101571947,
+      "support": 1240
+    },
+    "Gear": {
+      "precision": 0.9986048133937914,
+      "recall": 0.9993019197207679,
+      "f1": 0.9989532449406838,
+      "support": 2865
+    },
+    "RPM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3417
+    }
+  },
+  "misclassified_sequences": 10,
+  "largest_confusions": [
+    {
+      "count": 4,
+      "true": "Normal",
+      "predicted": "Gear"
+    },
+    {
+      "count": 2,
+      "true": "Normal",
+      "predicted": "Fuzzy"
+    },
+    {
+      "count": 2,
+      "true": "Gear",
+      "predicted": "Normal"
+    },
+    {
+      "count": 1,
+      "true": "Fuzzy",
+      "predicted": "Normal"
+    },
+    {
+      "count": 1,
+      "true": "DoS",
+      "predicted": "Normal"
+    }
+  ],
+  "binary_any_attack": {
+    "note": "Aggregate multiclass predictions: any attack versus Normal; includes wrong attack types as detected.",
+    "true_positives": 10242,
+    "false_negatives": 4,
+    "false_positives": 6,
+    "attack_recall": 0.999609603747804,
+    "normal_false_positive_rate": 0.0001054222159749798
+  },
+  "majority_normal_reference": {
+    "accuracy": 0.8474389517569982,
+    "macro_f1": 0.1834840498412238
+  },
+  "checkpoint": "experiments/baseline_full_20261121T165015_486368Z/best.pt",
+  "checkpoint_sha256": "464a562ad8540e5eefcbf51ed4b7474440654cfa751f939528159e82a8ebcb44",
+  "training_source_and_config_unchanged": true,
+  "phase1_manifest_unchanged": true,
+  "checkpoint_reload_reproduced_validation": true,
+  "test_arrays_read": false,
+  "figure_directory": "reports/figures/baseline_full_20261121T165015_486368Z",
+  "report_script_sha256": "ef76d7e6abc7f4976eab7d21d0038bb2cc03c9e376de31e724f75f05de821dff",
+  "matplotlib_version": "3.11.2",
+  "interpretation": "Single-seed temporal Validation on this dataset; model selection used Validation. No claim of independent Test performance or deployment generalization. Training metrics are measured online during optimization."
+}

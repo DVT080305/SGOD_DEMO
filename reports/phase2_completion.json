@@ -1,0 +1,45 @@
+{
+  "stage": "phase2_training",
+  "status": "complete",
+  "completed_at": "2026-11-22T15:31:28.487112+07:00",
+  "scope": "CNN baseline and three-client Docker FedAvg trained and compared on Validation.",
+  "baseline_run": "experiments/baseline_full_20261121T165015_486368Z",
+  "federated_run": "experiments/federated_full_20261122T081053_401388Z",
+  "baseline_epochs": 10,
+  "federated_rounds": 10,
+  "clients": 3,
+  "local_epochs_per_round": 1,
+  "processed_train_sequences_in_final_fl_run": 3230880,
+  "validation_sequences": 67160,
+  "best_baseline_epoch": 7,
+  "best_federated_round": 9,
+  "baseline": {
+    "accuracy": 0.9998511018463371,
+    "macro_f1": 0.9994945228823713,
+    "macro_precision": 0.9993845851802234,
+    "macro_recall": 0.9996045877393177
+  },
+  "federated": {
+    "accuracy": 0.9997468731387731,
+    "macro_f1": 0.9991488005257716,
+    "macro_precision": 0.9988063239750152,
+    "macro_recall": 0.9994921203387366
+  },
+  "macro_f1_difference_percentage_points": -0.0345722356599687,
+  "regression_tests_passed": 48,
+  "all_round_hash_chains_verified": true,
+  "client_epoch_samples_and_finite_gradients_verified": true,
+  "checkpoint_reload_verified": true,
+  "source_and_phase1_manifest_unchanged": true,
+  "test_arrays_read": false,
+  "comparison": "reports/phase2_training_comparison.json",
+  "inference_benchmark": "experiments/federated_full_20261122T081053_401388Z/cpu_inference_benchmark.json",
+  "figures": "reports/figures/federated_full_20261122T081053_401388Z",
+  "checkpoints": {
+    "baseline": "experiments/baseline_full_20261121T165015_486368Z/best.pt",
+    "federated": "experiments/federated_full_20261122T081053_401388Z/server/best.pt"
+  },
+  "optimizer_policy": "Baseline keeps AdamW state between epochs; FL resets AdamW on clients each round.",
+  "next_stage": "Permissioned blockchain model-update verification; not implemented.",
+  "limitation": "One seed and this dataset's temporal Validation; final independent Test remains reserved."
+}
