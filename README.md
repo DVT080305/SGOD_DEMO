@@ -176,3 +176,65 @@ Chạy kiểm thử trên Windows:
 Các báo cáo trước đây: [so sánh baseline và FL](reports/phase2_training_comparison.json), [nghiệm thu giai đoạn 2](reports/phase2_completion.json). Các chỉ số trong đó là Validation của thí nghiệm cũ; Test vẫn dành cho đánh giá cuối.
 
 Mã nguồn và luồng chi tiết của giai đoạn 2: [docs/phase2_training.md](docs/phase2_training.md).
+
+
+### Vẽ biểu đồ kết quả Federated Learning
+
+Sau khi chạy FL thành công, có thể tạo các biểu đồ trực quan từ kết quả huấn luyện và đánh giá Validation mà không cần train lại mô hình.
+
+Sử dụng script `scripts/plot_federated_results.py`:
+
+```powershell
+# Ví dụ: vẽ biểu đồ từ một lần chạy Full
+$SgodRun = "experiments/federated_full_20261207T133027_161458Z"
+
+.\.venv\Scripts\python.exe scripts/plot_federated_results.py --run $SgodRun
+```
+
+Thay đường dẫn `$SgodRun` bằng thư mục run thực tế muốn xem. Có thể sử dụng cả kết quả Smoke và Full.
+
+Script đọc dữ liệu từ hai file trong thư mục run:
+
+- `server/history.json`: lịch sử Accuracy, Macro F1 và Loss qua từng round.
+- `server/validation_metrics.json`: kết quả đánh giá Validation, Confusion Matrix và các chỉ số theo từng lớp.
+
+Các biểu đồ được tạo:
+
+| File | Nội dung |
+|---|---|
+| `01_validation_performance.png` | Accuracy và Macro F1 theo từng round |
+| `02_validation_loss.png` | Validation Loss theo từng round |
+| `03_confusion_matrix.png` | Confusion Matrix dạng heatmap, chuẩn hóa theo phần trăm |
+| `04_per_class_metrics.png` | Precision, Recall và F1-score theo từng lớp |
+| `05_overall_metrics.png` | Các chỉ số tổng thể: Accuracy, Macro Precision, Macro Recall, Macro F1 và Weighted F1 |
+
+Kết quả được lưu trong thư mục `plots/` thuộc run tương ứng:
+
+```text
+experiments/
+└── federated_full_<timestamp>/
+    ├── server/
+    │   ├── history.json
+    │   └── validation_metrics.json
+    └── plots/
+        ├── 01_validation_performance.png
+        ├── 02_validation_loss.png
+        ├── 03_confusion_matrix.png
+        ├── 04_per_class_metrics.png
+        └── 05_overall_metrics.png
+```
+
+Mở thư mục biểu đồ trên Windows:
+
+```powershell
+Invoke-Item "$SgodRun\plots"
+```
+
+**Lưu ý:**
+
+- Script chỉ đọc kết quả đã lưu và tạo hình ảnh, không thực hiện huấn luyện hoặc khởi động Docker.
+- Có thể chạy lại script trên cùng một run để tạo lại các biểu đồ.
+- Các chỉ số được lấy từ Validation, không phải Test dataset độc lập.
+- Smoke chỉ có một round nên không thể hiện đầy đủ xu hướng hội tụ của mô hình. Nên dùng kết quả Full cho phần phân tích quá trình huấn luyện chính.
+- `plot_federated_results.py` bổ sung biểu đồ chi tiết riêng cho FL; không thay thế `report_federated.py`, vốn phục vụ so sánh Baseline với FL và xuất báo cáo.
+
