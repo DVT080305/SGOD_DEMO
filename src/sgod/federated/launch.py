@@ -23,6 +23,26 @@ def source_hashes(root):
     return {p.relative_to(root).as_posix(): sha256(p) for p in paths if p.is_file()}
 
 
+def _resolve_chain_env(root):
+    chain_cfg_path = root / "configs/blockchain.json"
+    chain_enabled = False
+    if chain_cfg_path.is_file():
+        chain_cfg = read_json(chain_cfg_path)
+        chain_enabled = bool(chain_cfg.get("enabled", False))
+
+    env_dir = os.environ.get("SGOD_CHAIN_RUN_DIR")
+    if env_dir:
+        chain_dir = Path(env_dir).resolve()
+    else:
+        candidates = sorted((root / "experiments").glob("blockchain_network_*"))
+        chain_dir = candidates[-1].resolve() if candidates else (
+            root / "experiments/blockchain_network_20261214T081804_326507Z"
+        )
+
+    default_net = chain_dir.name.lower().replace("blockchain_network_", "sgod-chain-") + "_chain"
+    chain_network = os.environ.get("SGOD_CHAIN_NETWORK", default_net)
+    return chain_enabled, chain_dir.as_posix(), chain_network
+
 def prepare(root, config_path, mode="smoke"):
     root = Path(root).resolve()
     config = read_json(config_path)
@@ -105,23 +125,34 @@ def prepare(root, config_path, mode="smoke"):
     for role, node in inputs.items():
         (directory/role).mkdir()
         write_json(directory/"inputs"/(role+".json"), node)
+
+    chain_enabled, chain_dir, chain_network = _resolve_chain_env(root)
     project = "sgod-"+run_id.replace("_","-").lower()
-    environment = dict(SGOD_IMAGE=config["image"], SGOD_RUN_DIR=directory.as_posix(),
-                       SGOD_VALIDATION_DIR=local_directories["server"],
-                       SGOD_INITIAL_WEIGHTS=initial_path.as_posix(),
-                       **{f"SGOD_CLIENT_{cid}_DIR":local_directories[f"client_{cid}"] for cid in range(1,4)})
+    environment = dict(
+        SGOD_IMAGE=config["image"],
+        SGOD_RUN_DIR=directory.as_posix(),
+        SGOD_VALIDATION_DIR=local_directories["server"],
+        SGOD_INITIAL_WEIGHTS=initial_path.as_posix(),
+        SGOD_CHAIN_RUN_DIR=chain_dir,
+        SGOD_CHAIN_NETWORK=chain_network,
+        **{f"SGOD_CLIENT_{cid}_DIR":local_directories[f"client_{cid}"] for cid in range(1,4)},
+    )
     (directory/"compose.env").write_text(
         "\n".join(f'{key}="{value}"' for key,value in environment.items())+"\n", encoding="utf-8")
-    write_json(directory/"run.json", dict(config=shared, project_name=project,
+    write_json(directory/"run.json", dict(
+        config=shared, project_name=project,
         environment=environment, source_sha256=source_hashes(root),
         phase1_manifest_sha256=pointer["manifest_sha256"], baseline_run=config["baseline_run"],
-        local_data_mounts=local_directories, initial_weights_path=initial_path.relative_to(root).as_posix()))
+        local_data_mounts=local_directories, initial_weights_path=initial_path.relative_to(root).as_posix(),
+        blockchain_enabled=chain_enabled,
+    ))
     print(f"Prepared: {directory}", flush=True)
     return directory
 
 
 def check_mounts(inspections, run):
     expected = run["local_data_mounts"]
+    chain_enabled = bool(run.get("blockchain_enabled", False))
     if len(inspections) != 4:
         raise ValueError("Expected four SGOD containers")
     roles = set()
@@ -132,10 +163,20 @@ def check_mounts(inspections, run):
         roles.add(role)
         mounts = {item["Destination"]:item for item in inspection["Mounts"]}
         wanted = {"/dataset", "/run_config/node.json", "/output"}
+        if chain_enabled:
+            wanted.update({
+                "/workspace/configs/blockchain.json",
+                "/workspace/configs/ModelUpdateRegistry.abi.json",
+            })
         if role == "server":
             wanted.add("/initial/weights.pt")
+            if chain_enabled:
+                wanted.add("/secrets/server.key")
+        elif chain_enabled:
+            wanted.add("/secrets/client.key")
+
         if set(mounts) != wanted:
-            raise ValueError("Unexpected container mounts")
+            raise ValueError(f"Unexpected container mounts for {role}: got {sorted(mounts)}, wanted {sorted(wanted)}")
         if mounts["/dataset"]["RW"] or mounts["/run_config/node.json"]["RW"]:
             raise ValueError("Dataset and node config must be read-only")
         # Docker Desktop may report Windows binds as /run/desktop/mnt/host/c/... .
@@ -145,6 +186,12 @@ def check_mounts(inspections, run):
             raise ValueError("Dataset is mounted into the wrong role")
         if "/initial/weights.pt" in mounts and mounts["/initial/weights.pt"]["RW"]:
             raise ValueError("Initial weights must be read-only")
+        if chain_enabled:
+            for ro_target in ("/workspace/configs/blockchain.json",
+                              "/workspace/configs/ModelUpdateRegistry.abi.json",
+                              "/secrets/server.key", "/secrets/client.key"):
+                if ro_target in mounts and mounts[ro_target]["RW"]:
+                    raise ValueError(f"{ro_target} must be read-only")
     return True
 
 
@@ -185,7 +232,8 @@ def run_docker(root, directory, keep_running=False):
         check_mounts(inspections, run)
         write_json(directory/"mount_acceptance.json", dict(
             status="passed", four_containers=True, role_data_read_only=True,
-            only_own_client_train_mounted=True, test_not_mounted=True))
+            only_own_client_train_mounted=True, test_not_mounted=True,
+            blockchain_mounts_verified=bool(run.get("blockchain_enabled", False))))
         command(compose+["exec","-T","server","flwr","run","/app","sgod-local","--stream"],
                 "training", timeout=run["config"]["rounds"]*run["config"]["round_timeout_seconds"]+300)
         if not (directory/"server/acceptance.json").is_file():

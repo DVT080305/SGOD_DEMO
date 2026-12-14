@@ -1,0 +1,10 @@
+
+# Mac Intel - local host dependencies
+numpy==1.26.4
+pandas==3.0.1
+torch==2.2.2
+
+# Reporting and plotting
+reportlab==4.4.9
+Pillow==13.0.0
+matplotlib==3.11.2

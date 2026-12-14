@@ -14,3 +14,4 @@ COPY --chown=sgod:sgod src ./src
 COPY --chown=sgod:sgod pyproject.toml ./
 USER sgod
 ENTRYPOINT ["python", "-m", "sgod.federated.entrypoint"]
+RUN pip install --no-cache-dir web3 eth-account

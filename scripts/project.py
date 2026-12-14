@@ -26,15 +26,35 @@ def script(name, *arguments):
         raise ValueError("Project environment missing. Run: python scripts/project.py setup")
     call([python, ROOT/"scripts"/name, *arguments])
 
+
 def setup():
     if sys.version_info[:2] != (3, 12):
         raise ValueError("Use Python 3.12 to run setup")
+
     python = environment_python()
+
     if not python.is_file():
         call([sys.executable, "-m", "venv", ROOT/".venv"])
-    call([python, "-m", "pip", "install", "-r", ROOT/"requirements-federated.txt",
-          "-r", ROOT/"requirements-report.txt", "-r", ROOT/"requirements-plots.txt"])
+
+    if sys.platform == "darwin":
+        requirements = "requirements-macos.txt"
+    else:
+        requirements = "requirements-federated.txt"
+
+    call([
+        python, "-m", "pip", "install",
+        "-r", ROOT/requirements
+    ])
+
+    if sys.platform != "darwin":
+        call([
+            python, "-m", "pip", "install",
+            "-r", ROOT/"requirements-report.txt",
+            "-r", ROOT/"requirements-plots.txt"
+        ])
+
     call([python, "-m", "pip", "check"])
+
 
 def data_ready():
     try:
