@@ -13,6 +13,7 @@
       "pids_limit": 256,
       "environment": {
         "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "SGOD_SERVER_KEY_PATH": "/secrets/server.key",
         "FLWR_HOME": "/home/sgod/.flwr",
         "FLWR_TELEMETRY_ENABLED": "0",
         "OPENBLAS_NUM_THREADS": "1"
@@ -24,7 +25,8 @@
         "ALL"
       ],
       "networks": [
-        "federation"
+        "federation",
+        "chain_net"
       ],
       "volumes": [
         {
@@ -32,36 +34,49 @@
           "source": "${SGOD_RUN_DIR}/inputs/server.json",
           "target": "/run_config/node.json",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_VALIDATION_DIR}",
           "target": "/dataset",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_INITIAL_WEIGHTS}",
           "target": "/initial/weights.pt",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_RUN_DIR}/server",
           "target": "/output",
           "read_only": false,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/blockchain.json",
+          "target": "/workspace/configs/blockchain.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/ModelUpdateRegistry.abi.json",
+          "target": "/workspace/configs/ModelUpdateRegistry.abi.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR}/secrets/server.key",
+          "target": "/secrets/server.key",
+          "read_only": true,
+          "bind": { "create_host_path": false }
         }
       ],
       "healthcheck": {
@@ -90,6 +105,7 @@
       "pids_limit": 256,
       "environment": {
         "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "SGOD_CLIENT_KEY_PATH": "/secrets/client.key",
         "FLWR_HOME": "/home/sgod/.flwr",
         "FLWR_TELEMETRY_ENABLED": "0",
         "OPENBLAS_NUM_THREADS": "1"
@@ -101,7 +117,8 @@
         "ALL"
       ],
       "networks": [
-        "federation"
+        "federation",
+        "chain_net"
       ],
       "volumes": [
         {
@@ -109,27 +126,42 @@
           "source": "${SGOD_RUN_DIR}/inputs/client_1.json",
           "target": "/run_config/node.json",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_CLIENT_1_DIR}",
           "target": "/dataset",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_RUN_DIR}/client_1",
           "target": "/output",
           "read_only": false,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/blockchain.json",
+          "target": "/workspace/configs/blockchain.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/ModelUpdateRegistry.abi.json",
+          "target": "/workspace/configs/ModelUpdateRegistry.abi.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR}/secrets/client_1.key",
+          "target": "/secrets/client.key",
+          "read_only": true,
+          "bind": { "create_host_path": false }
         }
       ],
       "healthcheck": {
@@ -163,6 +195,7 @@
       "pids_limit": 256,
       "environment": {
         "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "SGOD_CLIENT_KEY_PATH": "/secrets/client.key",
         "FLWR_HOME": "/home/sgod/.flwr",
         "FLWR_TELEMETRY_ENABLED": "0",
         "OPENBLAS_NUM_THREADS": "1"
@@ -174,7 +207,8 @@
         "ALL"
       ],
       "networks": [
-        "federation"
+        "federation",
+        "chain_net"
       ],
       "volumes": [
         {
@@ -182,27 +216,42 @@
           "source": "${SGOD_RUN_DIR}/inputs/client_2.json",
           "target": "/run_config/node.json",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_CLIENT_2_DIR}",
           "target": "/dataset",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_RUN_DIR}/client_2",
           "target": "/output",
           "read_only": false,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/blockchain.json",
+          "target": "/workspace/configs/blockchain.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/ModelUpdateRegistry.abi.json",
+          "target": "/workspace/configs/ModelUpdateRegistry.abi.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR}/secrets/client_2.key",
+          "target": "/secrets/client.key",
+          "read_only": true,
+          "bind": { "create_host_path": false }
         }
       ],
       "healthcheck": {
@@ -236,6 +285,7 @@
       "pids_limit": 256,
       "environment": {
         "SGOD_NODE_CONFIG": "/run_config/node.json",
+        "SGOD_CLIENT_KEY_PATH": "/secrets/client.key",
         "FLWR_HOME": "/home/sgod/.flwr",
         "FLWR_TELEMETRY_ENABLED": "0",
         "OPENBLAS_NUM_THREADS": "1"
@@ -247,7 +297,8 @@
         "ALL"
       ],
       "networks": [
-        "federation"
+        "federation",
+        "chain_net"
       ],
       "volumes": [
         {
@@ -255,27 +306,42 @@
           "source": "${SGOD_RUN_DIR}/inputs/client_3.json",
           "target": "/run_config/node.json",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_CLIENT_3_DIR}",
           "target": "/dataset",
           "read_only": true,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
         },
         {
           "type": "bind",
           "source": "${SGOD_RUN_DIR}/client_3",
           "target": "/output",
           "read_only": false,
-          "bind": {
-            "create_host_path": false
-          }
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/blockchain.json",
+          "target": "/workspace/configs/blockchain.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "./configs/ModelUpdateRegistry.abi.json",
+          "target": "/workspace/configs/ModelUpdateRegistry.abi.json",
+          "read_only": true,
+          "bind": { "create_host_path": false }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR}/secrets/client_3.key",
+          "target": "/secrets/client.key",
+          "read_only": true,
+          "bind": { "create_host_path": false }
         }
       ],
       "healthcheck": {
@@ -300,6 +366,10 @@
   "networks": {
     "federation": {
       "internal": true
+    },
+    "chain_net": {
+      "external": true,
+      "name": "${SGOD_CHAIN_NETWORK:?Set SGOD_CHAIN_NETWORK}"
     }
   }
 }

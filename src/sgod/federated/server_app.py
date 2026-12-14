@@ -14,7 +14,7 @@ import flwr
 from flwr.app import ArrayRecord, ConfigRecord, MetricRecord
 from flwr.serverapp import ServerApp
 from sgod.models.cnn_1d import CANConv1D
-from sgod.training.engine import seed_everything, make_loader, run_epoch
+from sgod.training.engine import seed_everything
 from sgod.training.baseline import snapshot, same_state, save_confusion
 from sgod.federated.common import (local_context, sha256, state_digest, validate_state,
                                    write_json, read_json)
@@ -55,7 +55,7 @@ def execute(grid, output):
     if state_digest(initial) != config["initial_state_sha256"]:
         raise ValueError("Initial state is not the baseline initialization")
     model.load_state_dict(initial, strict=True)
-    weights = torch.tensor(config["class_weights"], dtype=torch.float32)
+
     def evaluate_state(state):
         # The runtime keeps sending heartbeats while the child performs CPU work.
         with tempfile.TemporaryDirectory(prefix="sgod_eval_") as temporary:
@@ -69,7 +69,70 @@ def execute(grid, output):
             if completed.returncode:
                 raise RuntimeError(f"CNN evaluation process exited with {completed.returncode}; see evaluation_jobs.log")
             return read_json(job/"metrics.json")
-    strategy = StrictFedAvg(config["client_sequence_counts"], config["connection_timeout_seconds"])
+
+    chain_gateway = None
+    update_verifier = None
+    chain_cfg_path = (
+        Path("/workspace/configs/blockchain.json")
+        if Path("/workspace/configs/blockchain.json").exists()
+        else Path("configs/blockchain.json")
+    )
+    if chain_cfg_path.exists():
+        chain_cfg = read_json(chain_cfg_path)
+        if chain_cfg.get("enabled"):
+            from sgod.blockchain.gateway import BlockchainGateway, load_private_key
+            from sgod.blockchain.protocol import compute_run_key, compute_schema_hash
+            from sgod.blockchain.verifier import UpdateVerifier
+
+            abi_path = (
+                Path("/workspace") / chain_cfg["abi_path"]
+                if Path("/workspace").exists()
+                else Path(chain_cfg["abi_path"])
+            )
+            server_key = load_private_key(Path(os.environ.get("SGOD_SERVER_KEY_PATH", "/secrets/server.key")))
+            chain_gateway = BlockchainGateway(
+                rpc_url=chain_cfg["rpc_url"],
+                chain_id=chain_cfg["chain_id"],
+                contract_address=chain_cfg["contract_address"],
+                abi_path=abi_path,
+                private_key=server_key,
+            )
+            run_key = compute_run_key(config["run_id"])
+            schema_hash_hex = compute_schema_hash(model).hex()
+            expected_clients = {
+                1: chain_cfg["accounts"]["client_1"],
+                2: chain_cfg["accounts"]["client_2"],
+                3: chain_cfg["accounts"]["client_3"],
+            }
+            expected_counts = {
+                1: int(config["client_sequence_counts"]["1"]),
+                2: int(config["client_sequence_counts"]["2"]),
+                3: int(config["client_sequence_counts"]["3"]),
+            }
+            chain_gateway.create_run(
+                run_key=run_key,
+                client_addresses=[expected_clients[1], expected_clients[2], expected_clients[3]],
+                expected_examples=[expected_counts[1], expected_counts[2], expected_counts[3]],
+                total_rounds=config["rounds"],
+                initial_hash=bytes.fromhex(state_digest(initial)),
+                schema_hash=bytes.fromhex(schema_hash_hex),
+                manifest_hash=bytes.fromhex(config["phase1_sha256"]),
+            )
+            update_verifier = UpdateVerifier(
+                gateway=chain_gateway,
+                run_key=run_key,
+                expected_clients=expected_clients,
+                expected_counts=expected_counts,
+                expected_schema_hash_hex=schema_hash_hex,
+            )
+
+    strategy = StrictFedAvg(
+        config["client_sequence_counts"],
+        config["connection_timeout_seconds"],
+        chain_gateway=chain_gateway,
+        update_verifier=update_verifier,
+        run_id=config["run_id"],
+    )
     history, best_score, best_round = [], -1.0, 0
     started = time.perf_counter()
     write_json(output/"runtime.json", dict(
