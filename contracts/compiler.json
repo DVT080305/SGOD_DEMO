@@ -1,0 +1,5 @@
+{
+  "compiler_version": "0.8.30",
+  "evm_version": "shanghai",
+  "optimizer_runs": 200
+}

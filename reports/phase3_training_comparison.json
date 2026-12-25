@@ -1,0 +1,32 @@
+[
+  {
+    "experiment": "control_full",
+    "run": "experiments/federated_full_20261220T070815_672652Z",
+    "rounds": 10,
+    "best_round": 9,
+    "samples": 67160,
+    "accuracy": 0.9996724240619417,
+    "macro_precision": 0.9984600407961919,
+    "macro_recall": 0.9993830676747499,
+    "macro_f1": 0.9989203664008268,
+    "loss": 0.0012954178923754295,
+    "wall_seconds": 774.2563939729998,
+    "tensor_upload_bytes": 3905880,
+    "tensor_download_bytes": 3905880
+  },
+  {
+    "experiment": "honest_full",
+    "run": "experiments/federated_full_20261220T072152_271099Z",
+    "rounds": 10,
+    "best_round": 9,
+    "samples": 67160,
+    "accuracy": 0.9997617629541393,
+    "macro_precision": 0.9990472657736674,
+    "macro_recall": 0.9994041521179449,
+    "macro_f1": 0.9992252200533368,
+    "loss": 0.0011867946037235225,
+    "wall_seconds": 916.5884115489998,
+    "tensor_upload_bytes": 3905880,
+    "tensor_download_bytes": 3905880
+  }
+]

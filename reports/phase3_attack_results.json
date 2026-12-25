@@ -1,0 +1,47 @@
+[
+  {
+    "scenario": "tamper_after_commit",
+    "outcome": "rejected_before_fedavg",
+    "cancellation_confirmed": true,
+    "failed_round": 1,
+    "error": "Immutable blockchain commitment differs from received update",
+    "validation_macro_f1": null,
+    "run": "experiments/federated_smoke_20261220T074233_462570Z"
+  },
+  {
+    "scenario": "replay",
+    "outcome": "rejected_before_fedavg",
+    "cancellation_confirmed": true,
+    "failed_round": 2,
+    "error": "Stale round or incorrect input model",
+    "validation_macro_f1": null,
+    "run": "experiments/federated_smoke_20261220T074523_311413Z"
+  },
+  {
+    "scenario": "forged_signature",
+    "outcome": "rejected_before_fedavg",
+    "cancellation_confirmed": true,
+    "failed_round": 1,
+    "error": "Client signature identity mismatch",
+    "validation_macro_f1": null,
+    "run": "experiments/federated_smoke_20261220T074931_845865Z"
+  },
+  {
+    "scenario": "missing_commit",
+    "outcome": "rejected_before_fedavg",
+    "cancellation_confirmed": true,
+    "failed_round": 1,
+    "error": "Client commitment is missing or unreadable: Blockchain RPC: {'code': 3, 'message': 'Execution reverted', 'data': '0xb7827b33'}",
+    "validation_macro_f1": null,
+    "run": "experiments/federated_smoke_20261220T075220_597158Z"
+  },
+  {
+    "scenario": "poison_before_commit",
+    "outcome": "accepted_known_limitation",
+    "cancellation_confirmed": false,
+    "failed_round": null,
+    "error": null,
+    "validation_macro_f1": 0.19569212282939005,
+    "run": "experiments/federated_smoke_20261220T075523_637664Z"
+  }
+]

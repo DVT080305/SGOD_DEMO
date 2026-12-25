@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "phase": 3,
+  "generated_utc": "20261220T075853_116912Z",
+  "runs": {
+    "control_full": "experiments/federated_full_20261220T070815_672652Z",
+    "honest_full": "experiments/federated_full_20261220T072152_271099Z",
+    "honest_smoke": "experiments/federated_smoke_20261220T073851_350552Z",
+    "tamper_after_commit": "experiments/federated_smoke_20261220T074233_462570Z",
+    "replay": "experiments/federated_smoke_20261220T074523_311413Z",
+    "forged_signature": "experiments/federated_smoke_20261220T074931_845865Z",
+    "missing_commit": "experiments/federated_smoke_20261220T075220_597158Z",
+    "poison_before_commit": "experiments/federated_smoke_20261220T075523_637664Z"
+  },
+  "comparison": [
+    {
+      "experiment": "control_full",
+      "run": "experiments/federated_full_20261220T070815_672652Z",
+      "rounds": 10,
+      "best_round": 9,
+      "samples": 67160,
+      "accuracy": 0.9996724240619417,
+      "macro_precision": 0.9984600407961919,
+      "macro_recall": 0.9993830676747499,
+      "macro_f1": 0.9989203664008268,
+      "loss": 0.0012954178923754295,
+      "wall_seconds": 774.2563939729998,
+      "tensor_upload_bytes": 3905880,
+      "tensor_download_bytes": 3905880
+    },
+    {
+      "experiment": "honest_full",
+      "run": "experiments/federated_full_20261220T072152_271099Z",
+      "rounds": 10,
+      "best_round": 9,
+      "samples": 67160,
+      "accuracy": 0.9997617629541393,
+      "macro_precision": 0.9990472657736674,
+      "macro_recall": 0.9994041521179449,
+      "macro_f1": 0.9992252200533368,
+      "loss": 0.0011867946037235225,
+      "wall_seconds": 916.5884115489998,
+      "tensor_upload_bytes": 3905880,
+      "tensor_download_bytes": 3905880
+    }
+  ],
+  "attacks": [
+    {
+      "scenario": "tamper_after_commit",
+      "outcome": "rejected_before_fedavg",
+      "cancellation_confirmed": true,
+      "failed_round": 1,
+      "error": "Immutable blockchain commitment differs from received update",
+      "validation_macro_f1": null,
+      "run": "experiments/federated_smoke_20261220T074233_462570Z"
+    },
+    {
+      "scenario": "replay",
+      "outcome": "rejected_before_fedavg",
+      "cancellation_confirmed": true,
+      "failed_round": 2,
+      "error": "Stale round or incorrect input model",
+      "validation_macro_f1": null,
+      "run": "experiments/federated_smoke_20261220T074523_311413Z"
+    },
+    {
+      "scenario": "forged_signature",
+      "outcome": "rejected_before_fedavg",
+      "cancellation_confirmed": true,
+      "failed_round": 1,
+      "error": "Client signature identity mismatch",
+      "validation_macro_f1": null,
+      "run": "experiments/federated_smoke_20261220T074931_845865Z"
+    },
+    {
+      "scenario": "missing_commit",
+      "outcome": "rejected_before_fedavg",
+      "cancellation_confirmed": true,
+      "failed_round": 1,
+      "error": "Client commitment is missing or unreadable: Blockchain RPC: {'code': 3, 'message': 'Execution reverted', 'data': '0xb7827b33'}",
+      "validation_macro_f1": null,
+      "run": "experiments/federated_smoke_20261220T075220_597158Z"
+    },
+    {
+      "scenario": "poison_before_commit",
+      "outcome": "accepted_known_limitation",
+      "cancellation_confirmed": false,
+      "failed_round": null,
+      "error": null,
+      "validation_macro_f1": 0.19569212282939005,
+      "run": "experiments/federated_smoke_20261220T075523_637664Z"
+    }
+  ],
+  "training_sequences_per_round": 323088,
+  "validation_sequences": 67160,
+  "test_arrays_read": false,
+  "identical_initialization_and_training_budget": true,
+  "chain_validators": 4,
+  "integrity_checks_before_fedavg": true,
+  "all_successful_rounds_finalized_on_chain": true,
+  "wall_time_overhead_percent_single_pair": 18.383060015254248,
+  "blockchain_transactions": {
+    "training_count": 50,
+    "setup_count": 2,
+    "training_raw_signed_bytes": 13059,
+    "confirmation_seconds_median": 1.3003847370000585,
+    "confirmation_seconds_p95": 2.0686480846498623
+  },
+  "poisoning": {
+    "honest_macro_f1": 0.9817531867440193,
+    "poisoned_macro_f1": 0.19569212282939005,
+    "accepted_by_integrity_policy": true,
+    "client_delta_scale": 100
+  },
+  "limitations": [
+    "Hashes and signatures do not detect an authorized client poisoning weights before commitment.",
+    "The server is trusted to execute the verifier and FedAvg; the contract does not recompute model aggregation.",
+    "One paired timing run on shared local Docker hardware is not a statistically established overhead estimate.",
+    "Payload byte counts exclude transport, gossip, blocks and protocol overhead; they are not wire bandwidth.",
+    "Four local validators demonstrate QBFT integration, not independent physical fault domains.",
+    "Internal Docker Flower traffic is insecure transport; production deployment needs authenticated TLS.",
+    "Metrics are Validation only; untouched Test and comprehensive generalization belong to phase 4."
+  ],
+  "figures": "reports/figures/phase3_20261220T075853_116912Z",
+  "time_measurement_scope": "Server wall timer includes initial Validation, all training rounds, ledger verification/finalization, Validation and checkpoint reload; excludes image build, container/network startup and contract deployment.",
+  "global_state_hashes_identical_by_round": false,
+  "contract_regression_checks_passed": 100,
+  "final_verification": {
+    "artifact_audit": "reports/phase3_artifact_audit.json",
+    "python_tests_passed": 76,
+    "checkpoint_state_hashes_match_chain": true,
+    "no_checkpoint_for_cancelled_rounds": true,
+    "source_and_artifact_checksums_verified": true,
+    "phase1_manifest_unchanged": true,
+    "all_experiment_containers_stopped": true
+  }
+}

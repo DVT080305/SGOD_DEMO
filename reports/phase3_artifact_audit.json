@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "experiments": [
+    {
+      "experiment": "control_full",
+      "status": "passed",
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": false,
+      "checkpoint_hashes_match_history": true
+    },
+    {
+      "experiment": "honest_full",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    },
+    {
+      "experiment": "honest_smoke",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    },
+    {
+      "experiment": "tamper_after_commit",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    },
+    {
+      "experiment": "replay",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    },
+    {
+      "experiment": "forged_signature",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    },
+    {
+      "experiment": "missing_commit",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    },
+    {
+      "experiment": "poison_before_commit",
+      "status": "passed",
+      "checkpoint_hashes_match_history_and_chain": true,
+      "no_checkpoint_for_cancelled_round": true,
+      "current_source_matches_frozen_run": true,
+      "chain_check_applicable": true
+    }
+  ],
+  "python_tests_passed": 76,
+  "python_test_sources_match_current": true,
+  "artifact_checksums_verified": 247,
+  "phase1_manifest_unchanged": true,
+  "all_experiment_containers_stopped": true
+}

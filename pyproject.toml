@@ -7,7 +7,7 @@ name = "sgod-federated"
 version = "0.1.0"
 description = "SGOD CAN CNN with three-client FedAvg"
 requires-python = ">=3.12,<3.13"
-dependencies = ["flwr==1.44.0", "numpy==2.3.5", "torch==2.15.0+cpu"]
+dependencies = ["flwr==1.44.0", "eth-account==0.14.0", "numpy==2.3.5", "torch==2.15.0+cpu"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sgod"]

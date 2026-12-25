@@ -1,0 +1,220 @@
+test_repeated_abort_preserves_confirmed_cancellation (test_blockchain_fl.AbortTests.test_repeated_abort_preserves_confirmed_cancellation) ... ok
+test_failed_finalization_never_publishes_round_audit (test_blockchain_fl.AggregationGateTests.test_failed_finalization_never_publishes_round_audit) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+[92mINFO [0m:      aggregate_train: Received 3 results and 0 failures
+ok
+test_invalid_commitment_never_calls_aggregator (test_blockchain_fl.AggregationGateTests.test_invalid_commitment_never_calls_aggregator) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_ledger_unavailable_never_calls_aggregator (test_blockchain_fl.AggregationGateTests.test_ledger_unavailable_never_calls_aggregator) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_missing_reply_cancels_before_aggregation (test_blockchain_fl.AggregationGateTests.test_missing_reply_cancels_before_aggregation) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_three_verifications_precede_aggregation_and_finalization (test_blockchain_fl.AggregationGateTests.test_three_verifications_precede_aggregation_and_finalization) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+[92mINFO [0m:      aggregate_train: Received 3 results and 0 failures
+ok
+test_all_replay_domains_are_bound (test_blockchain_fl.SignatureTests.test_all_replay_domains_are_bound) ... ok
+test_identity_substitution_rejected (test_blockchain_fl.SignatureTests.test_identity_substitution_rejected) ... ok
+test_schema_binds_features_order_dtype_and_shape (test_blockchain_fl.SignatureTests.test_schema_binds_features_order_dtype_and_shape) ... ok
+test_valid_proof (test_blockchain_fl.SignatureTests.test_valid_proof) ... ok
+test_existing_different_csv_is_never_overwritten (test_csv_decompression.CSVDecompressionTests.test_existing_different_csv_is_never_overwritten) ... CONVERTED dos_primary: 2 frames
+CONVERTED shared_normal: 1 frames
+CONVERTED fuzzy_primary: 2 frames
+CONVERTED normal_primary: 1 frames
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+MANIFEST C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_m04zq9cy\data\manifests\conflicting_csv.json
+REPORT C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_m04zq9cy\reports\data_quality\conflicting_csv.json
+ok
+test_modified_gzip_is_rejected_before_csv_creation (test_csv_decompression.CSVDecompressionTests.test_modified_gzip_is_rejected_before_csv_creation) ... CONVERTED dos_primary: 2 frames
+CONVERTED shared_normal: 1 frames
+CONVERTED fuzzy_primary: 2 frames
+CONVERTED normal_primary: 1 frames
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+MANIFEST C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_gabt_6sq\data\manifests\changed_gzip.json
+REPORT C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_gabt_6sq\reports\data_quality\changed_gzip.json
+ok
+test_plain_csv_matches_gzip_and_existing_verifier (test_csv_decompression.CSVDecompressionTests.test_plain_csv_matches_gzip_and_existing_verifier) ... CONVERTED dos_primary: 2 frames
+CONVERTED shared_normal: 1 frames
+CONVERTED fuzzy_primary: 2 frames
+CONVERTED normal_primary: 1 frames
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+MANIFEST C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_7yuloe3a\data\manifests\plain_fixture.json
+REPORT C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_7yuloe3a\reports\data_quality\plain_fixture.json
+CSV VERIFIED dos_primary.csv: 2 frames, 245 bytes
+CSV VERIFIED shared_normal.csv: 1 frames, 188 bytes
+CSV VERIFIED fuzzy_primary.csv: 2 frames, 258 bytes
+CSV VERIFIED normal_primary.csv: 1 frames, 194 bytes
+REPORT C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_7yuloe3a\reports\data_quality\csv_decompress_20261220T142242_529699.json
+CSV_TOTAL_BYTES 885
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+ok
+test_duplicate_client_id_aborts (test_federated.AggregationTests.test_duplicate_client_id_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_error_reply_aborts (test_federated.AggregationTests.test_error_reply_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_forged_sample_count_aborts (test_federated.AggregationTests.test_forged_sample_count_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_incorrect_global_input_aborts (test_federated.AggregationTests.test_incorrect_global_input_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_missing_client_aborts (test_federated.AggregationTests.test_missing_client_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_nan_update_aborts (test_federated.AggregationTests.test_nan_update_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_stale_round_aborts (test_federated.AggregationTests.test_stale_round_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_unchanged_update_aborts (test_federated.AggregationTests.test_unchanged_update_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_unexpected_fourth_node_aborts_before_dispatch (test_federated.AggregationTests.test_unexpected_fourth_node_aborts_before_dispatch) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_wait_for_missing_nodes_is_bounded (test_federated.AggregationTests.test_wait_for_missing_nodes_is_bounded) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_weighted_fedavg_is_not_uniform_average (test_federated.AggregationTests.test_weighted_fedavg_is_not_uniform_average) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+[92mINFO [0m:      aggregate_train: Received 3 results and 0 failures
+ok
+test_wrong_model_shape_aborts (test_federated.AggregationTests.test_wrong_model_shape_aborts) ... [93mWARNING [0m:   fraction_evaluate is set to 0.0. Federated evaluation will be skipped.
+[92mINFO [0m:      configure_train: Sampled 3 nodes (out of 3)
+ok
+test_child_evaluation_matches_direct_engine (test_federated.EvaluationProcessTests.test_child_evaluation_matches_direct_engine) ... ok
+test_local_dataset_hash_and_label_counts_are_verified (test_federated.RoleDataTests.test_local_dataset_hash_and_label_counts_are_verified) ... ok
+test_model_hash_is_order_independent_and_schema_checked (test_federated.RoleDataTests.test_model_hash_is_order_independent_and_schema_checked) ... ok
+test_failed_run_is_rejected (test_fl_charts.ChartTests.test_failed_run_is_rejected) ... ok
+test_incomplete_rounds_are_rejected (test_fl_charts.ChartTests.test_incomplete_rounds_are_rejected) ... ok
+test_outputs_png_for_accepted_full_run (test_fl_charts.ChartTests.test_outputs_png_for_accepted_full_run) ... FL Validation charts: C:\Users\DEL\AppData\Local\Temp\tmpej_dk5pp\reports\figures\federated_full_example
+ok
+test_changed_raw_rejected_before_creating_dataset (test_interim_conversion.ConversionTests.test_changed_raw_rejected_before_creating_dataset) ... ok
+test_end_to_end_counts_values_and_provenance (test_interim_conversion.ConversionTests.test_end_to_end_counts_values_and_provenance) ... CONVERTED dos_primary: 2 frames
+CONVERTED shared_normal: 1 frames
+CONVERTED fuzzy_primary: 2 frames
+CONVERTED normal_primary: 1 frames
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+MANIFEST C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_svjl6bp9\data\manifests\fixture_run.json
+REPORT C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_svjl6bp9\reports\data_quality\fixture_run.json
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+ok
+test_existing_run_is_preserved (test_interim_conversion.ConversionTests.test_existing_run_is_preserved) ... ok
+test_overlapping_plan_rejected (test_interim_conversion.ConversionTests.test_overlapping_plan_rejected) ... ok
+test_row_provenance_corruption_detected_even_with_updated_file_hash (test_interim_conversion.ConversionTests.test_row_provenance_corruption_detected_even_with_updated_file_hash) ... CONVERTED dos_primary: 2 frames
+CONVERTED shared_normal: 1 frames
+CONVERTED fuzzy_primary: 2 frames
+CONVERTED normal_primary: 1 frames
+VERIFIED dos_primary: 2 frames against raw
+VERIFIED shared_normal: 1 frames against raw
+VERIFIED fuzzy_primary: 2 frames against raw
+VERIFIED normal_primary: 1 frames against raw
+MANIFEST C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_hkzgraoa\data\manifests\tamper_fixture.json
+REPORT C:\Users\DEL\AppData\Local\Temp\sgod_interim_test_hkzgraoa\reports\data_quality\tamper_fixture.json
+ok
+test_normal_format_and_labels (test_interim_conversion.ParserTests.test_normal_format_and_labels) ... ok
+test_reject_malformed_records (test_interim_conversion.ParserTests.test_reject_malformed_records) ... ok
+test_variable_dlc_and_padding (test_interim_conversion.ParserTests.test_variable_dlc_and_padding) ... ok
+test_counts_delta_bits_and_prefix_causality (test_phase1.FeatureTests.test_counts_delta_bits_and_prefix_causality) ... ok
+test_mergeable_scaler_matches_direct_train_statistics (test_phase1.FeatureTests.test_mergeable_scaler_matches_direct_train_statistics) ... ok
+test_sequence_context_warmup_and_long_gap_filter (test_phase1.FeatureTests.test_sequence_context_warmup_and_long_gap_filter) ... ok
+test_temporal_block_assignment_is_deterministic_and_balanced (test_phase1.FeatureTests.test_temporal_block_assignment_is_deterministic_and_balanced) ... ok
+test_complete_synthetic_pipeline_and_verifier (test_phase1.FullPipelineTest.test_complete_synthetic_pipeline_and_verifier) ... FEATURES recording_0: causal local contexts prepared
+FEATURES recording_1: causal local contexts prepared
+FEATURES recording_2: causal local contexts prepared
+FEATURES recording_3: causal local contexts prepared
+FEATURES recording_4: causal local contexts prepared
+SEQUENCES train: 2,030; class counts [1654, 94, 94, 94, 94]
+SEQUENCES validation: 290; class counts [166, 31, 31, 31, 31]
+SEQUENCES test: 370; class counts [246, 31, 31, 31, 31]
+CLIENT 1: 24,000 frames; 722 exact Train-pool sequences
+CLIENT 2: 22,500 frames; 675 exact Train-pool sequences
+CLIENT 3: 21,000 frames; 633 exact Train-pool sequences
+PHASE1_MANIFEST C:\Users\DEL\AppData\Local\Temp\sgod_phase1_test_13q9gz2v\data\processed\synthetic_phase1\manifest.json
+PHASE1_REPORT C:\Users\DEL\AppData\Local\Temp\sgod_phase1_test_13q9gz2v\reports\data_quality\synthetic_phase1\dataset_summary.json
+ok
+test_different_image_is_rejected (test_phase3_report.EvidenceTests.test_different_image_is_rejected) ... ok
+test_different_sources_are_rejected (test_phase3_report.EvidenceTests.test_different_sources_are_rejected) ... ok
+test_different_training_budget_is_rejected (test_phase3_report.EvidenceTests.test_different_training_budget_is_rejected) ... ok
+test_incomplete_attack_suite_is_rejected (test_phase3_report.EvidenceTests.test_incomplete_attack_suite_is_rejected) ... ok
+test_changed_model_is_rejected (test_portable_runs.PortableRunTests.test_changed_model_is_rejected) ... ok
+test_corrupt_manifest_is_rejected (test_portable_runs.PortableRunTests.test_corrupt_manifest_is_rejected) ... ok
+test_fresh_clone_reports_exact_missing_raw_files (test_portable_runs.PortableRunTests.test_fresh_clone_reports_exact_missing_raw_files) ... ok
+test_incompatible_newer_baseline_is_skipped (test_portable_runs.PortableRunTests.test_incompatible_newer_baseline_is_skipped) ... ok
+test_local_artifacts_missing_trigger_rebuild (test_portable_runs.PortableRunTests.test_local_artifacts_missing_trigger_rebuild) ... ok
+test_missing_baseline_trains_once_then_selects (test_portable_runs.PortableRunTests.test_missing_baseline_trains_once_then_selects) ... A compatible full baseline is required; training it before FL.
+ok
+test_missing_initial_weights_is_rejected (test_portable_runs.PortableRunTests.test_missing_initial_weights_is_rejected) ... ok
+test_other_dataset_is_rejected (test_portable_runs.PortableRunTests.test_other_dataset_is_rejected) ... ok
+test_pointer_hash_and_relocation (test_portable_runs.PortableRunTests.test_pointer_hash_and_relocation) ... ok
+test_prepare_only_never_trains_missing_baseline (test_portable_runs.PortableRunTests.test_prepare_only_never_trains_missing_baseline) ... ok
+test_unverified_data_cannot_be_published (test_portable_runs.PortableRunTests.test_unverified_data_cannot_be_published) ... ok
+test_collects_markers_but_not_other_output (test_rebuild_phase1.RebuildTests.test_collects_markers_but_not_other_output) ... progress
+MANIFEST C:/some path/manifest.json
+REPORT C:/report.json
+ok
+test_missing_or_external_marker_is_rejected (test_rebuild_phase1.RebuildTests.test_missing_or_external_marker_is_rejected) ... ok
+test_nonzero_exit_aborts_pipeline (test_rebuild_phase1.RebuildTests.test_nonzero_exit_aborts_pipeline) ... failed
+ok
+test_all_normal_recording_and_exact_source_line_boundaries (test_temporal_analysis.TemporalAnalysisTests.test_all_normal_recording_and_exact_source_line_boundaries) ... ok
+test_declared_maximum_shift_is_enforced (test_temporal_analysis.TemporalAnalysisTests.test_declared_maximum_shift_is_enforced) ... ok
+test_full_analysis_writes_only_reports_and_reconciles_five_classes (test_temporal_analysis.TemporalAnalysisTests.test_full_analysis_writes_only_reports_and_reconciles_five_classes) ... ANALYZED rec_0: 1,001 frames, 0 inferred attack clusters
+ANALYZED rec_1: 1,001 frames, 5 inferred attack clusters
+ANALYZED rec_2: 1,001 frames, 5 inferred attack clusters
+ANALYZED rec_3: 1,001 frames, 5 inferred attack clusters
+ANALYZED rec_4: 1,001 frames, 5 inferred attack clusters
+SUMMARY C:\Users\DEL\AppData\Local\Temp\sgod_temporal_test_ik8t84u8\reports\data_quality\temporal_analysis_20261220T142308_343471\summary.json
+PROPOSAL C:\Users\DEL\AppData\Local\Temp\sgod_temporal_test_ik8t84u8\reports\data_quality\temporal_analysis_20261220T142308_343471\split_proposal.json
+PROPOSED_COUNTS {"splits": {"train": {"frame_count": 3770, "class_counts": {"Normal": 3438, "DoS": 83, "Fuzzy": 83, "Gear": 83, "RPM": 83}, "all_five_classes_present": true, "fraction_of_retained_frames": 0.7845993756503642}, "validation": {"frame_count": 550, "class_counts": {"Normal": 466, "DoS": 21, "Fuzzy": 21, "Gear": 21, "RPM": 21}, "all_five_classes_present": true, "fraction_of_retained_frames": 0.11446409989594172}, "test": {"frame_count": 485, "class_counts": {"Normal": 401, "DoS": 21, "Fuzzy": 21, "Gear": 21, "RPM": 21}, "all_five_classes_present": true, "fraction_of_retained_frames": 0.10093652445369407}}, "excluded_frame_count": 200, "excluded_class_counts": {"Normal": 200, "DoS": 0, "Fuzzy": 0, "Gear": 0, "RPM": 0}, "inferred_attack_clusters_crossing_retained_splits": 0, "inferred_attack_cluster_counts": {"train": 12, "validation": 4, "test": 4}, "retained_frames": 4805}
+ok
+test_nonmonotonic_timestamps_and_wrong_class_counts_are_rejected (test_temporal_analysis.TemporalAnalysisTests.test_nonmonotonic_timestamps_and_wrong_class_counts_are_rejected) ... ok
+test_safe_pair_avoids_attack_clusters_and_preserves_attack_frames (test_temporal_analysis.TemporalAnalysisTests.test_safe_pair_avoids_attack_clusters_and_preserves_attack_frames) ... ok
+test_causal_convolution_does_not_see_future (test_training.CNNTests.test_causal_convolution_does_not_see_future) ... ok
+test_confusion_matrix_fixed_labels_and_zero_division (test_training.CNNTests.test_confusion_matrix_fixed_labels_and_zero_division) ... ok
+test_finite_gradient_and_optimizer_update (test_training.CNNTests.test_finite_gradient_and_optimizer_update) ... ok
+test_shapes_and_reject_transposed_input (test_training.CNNTests.test_shapes_and_reject_transposed_input) ... ok
+test_weighted_loss_aggregates_sample_weights_across_batches (test_training.CNNTests.test_weighted_loss_aggregates_sample_weights_across_batches) ... ok
+test_weights_only_depend_on_positive_train_counts (test_training.CNNTests.test_weights_only_depend_on_positive_train_counts) ... ok
+test_full_mode_uses_all_train_validation_samples (test_training.IntegrationTests.test_full_mode_uses_all_train_validation_samples) ... Verifying Train/Validation artifacts...
+Epoch 1: train=20 / 5 batches; validation=20 / 5 batches; macro F1=0.061905
+Epoch 2: train=20 / 5 batches; validation=20 / 5 batches; macro F1=0.061905
+Run completed: C:\Users\DEL\AppData\Local\Temp\sgod_cnn_test_rp7yrbyt\experiments\baseline_full_20261220T072308_863095Z
+ok
+test_smoke_reproducible_checkpoint_and_no_test_access (test_training.IntegrationTests.test_smoke_reproducible_checkpoint_and_no_test_access) ... Verifying Train/Validation artifacts...
+Epoch 1: train=10 / 3 batches; validation=5 / 2 batches; macro F1=0.000000
+Run completed: C:\Users\DEL\AppData\Local\Temp\sgod_cnn_test_slkwjz3c\experiments\baseline_smoke_20261220T072309_233257Z
+Verifying Train/Validation artifacts...
+Epoch 1: train=10 / 3 batches; validation=5 / 2 batches; macro F1=0.000000
+Run completed: C:\Users\DEL\AppData\Local\Temp\sgod_cnn_test_slkwjz3c\experiments\baseline_smoke_20261220T072309_389687Z
+ok
+test_tampered_artifact_rejected_before_training (test_training.IntegrationTests.test_tampered_artifact_rejected_before_training) ... Verifying Train/Validation artifacts...
+ok
+
+----------------------------------------------------------------------
+Ran 76 tests in 28.232s
+
+OK

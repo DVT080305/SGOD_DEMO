@@ -129,6 +129,15 @@ docker compose --project-name $SgodProject --env-file "$SgodRunDir/compose.env" 
 
 Các validator blockchain được điều khiển riêng bằng nhóm lệnh blockchain bên dưới; chúng chưa tham gia huấn luyện FL.
 
+Sau khi một lần `full` được nghiệm thu, chương trình tự tạo hai biểu đồ mới từ tập Validation trong `reports/figures/<ten_run>/`:
+
+- `federated_training.png`: loss và Macro F1 theo từng vòng.
+- `federated_confusion_matrix.png`: ma trận nhầm lẫn của mô hình FL được chọn.
+
+Chế độ `smoke` chỉ kiểm tra một vòng và không tự tạo biểu đồ. Nếu tạo ảnh gặp lỗi sau khi train đã thành công, console báo lỗi và hướng dẫn lệnh chạy lại; kết quả huấn luyện vẫn nằm trong `experiments/<ten_run>/`.
+
+Nếu muốn so sánh thêm với baseline, dùng `scripts/report_federated.py --run experiments/<ten_run>`. Báo cáo so sánh chỉ chạy khi các điều kiện công bằng được đáp ứng, bao gồm cùng số lượt học; baseline có thể dừng sớm. Biểu đồ FL tự động không phụ thuộc điều kiện này.
+
 ## Blockchain chạy độc lập
 
 ```powershell
@@ -176,3 +185,15 @@ Chạy kiểm thử trên Windows:
 Các báo cáo trước đây: [so sánh baseline và FL](reports/phase2_training_comparison.json), [nghiệm thu giai đoạn 2](reports/phase2_completion.json). Các chỉ số trong đó là Validation của thí nghiệm cũ; Test vẫn dành cho đánh giá cuối.
 
 Mã nguồn và luồng chi tiết của giai đoạn 2: [docs/phase2_training.md](docs/phase2_training.md).
+
+## Giai đoạn 3: FL + blockchain
+
+Hướng dẫn cấu trúc, luồng chạy, lệnh Docker tự động và kết quả: [docs/PHASE3.md](docs/PHASE3.md).
+
+```powershell
+.venv\Scripts\python.exe scripts/run_phase3.py --prepare-network --mode smoke
+.venv\Scripts\python.exe scripts/run_phase3.py --suite
+```
+
+Suite tạo kết quả mới trong `experiments/`, xuất báo cáo `reports/phase3_completion.json` và biểu đồ trong `reports/figures/phase3_<thời điểm>/`. Các phiên trung thực chạy đủ 10 vòng với 1 server + 3 client; Besu chạy thêm 4 validator. Khóa được tạo tự động và chỉ mount vào đúng vai trò.
+Kết quả giai đoạn 3: [Báo cáo kiểm thử tích hợp](reports/phase3_integration_report.md), [số liệu JSON](reports/phase3_completion.json), [bảng so sánh CSV](reports/phase3_training_comparison.csv). Đường dẫn bộ biểu đồ mới nằm trong trường `figures` của JSON. Báo cáo nêu rõ giới hạn: hash/chữ ký hợp lệ không tự phát hiện model bị đầu độc trước khi client cam kết.

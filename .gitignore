@@ -42,3 +42,6 @@ Thumbs.db
 /data/manifests/phase1_current.json
 /reports/blockchain_current.json
 /configs/phase1_rebuild_*.json
+
+# Local phase-3 suite resume pointers
+/reports/phase3_runs*.json

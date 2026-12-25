@@ -38,29 +38,29 @@
   ],
   "payload_description": "SGOD phase 3 step 2 blockchain connectivity probe",
   "payload_sha256": "8e906ac63aa393660a3615550b06231116ebbd19f3460809cb5dadef8a2d6dde",
-  "transaction_hash": "0xef994efc264b630f50c386e4cc2c8bb0e442baa09a5af8f3f14e524f3f700274",
-  "transaction_block_number": 5,
-  "transaction_block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
-  "confirmation_seconds": 2.220164781999756,
+  "transaction_hash": "0x18058e96fc675b859b50e3d906335c384b83a4fbcf649b34c4c277059e847e63",
+  "transaction_block_number": 34,
+  "transaction_block_hash": "0xb6f38a22a2d3eb6ada0647614b47b210ac1b6721c2fcf24b4e7f7ee2bac72a41",
+  "confirmation_seconds": 2.043030857999952,
   "replication": [
     {
       "url": "http://validator1:8545",
-      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "block_hash": "0xb6f38a22a2d3eb6ada0647614b47b210ac1b6721c2fcf24b4e7f7ee2bac72a41",
       "stored_hash_verified": true
     },
     {
       "url": "http://validator2:8545",
-      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "block_hash": "0xb6f38a22a2d3eb6ada0647614b47b210ac1b6721c2fcf24b4e7f7ee2bac72a41",
       "stored_hash_verified": true
     },
     {
       "url": "http://validator3:8545",
-      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "block_hash": "0xb6f38a22a2d3eb6ada0647614b47b210ac1b6721c2fcf24b4e7f7ee2bac72a41",
       "stored_hash_verified": true
     },
     {
       "url": "http://validator4:8545",
-      "block_hash": "0x9455b4d24cab00f3774f0d1795bbf3cb4512a3f7ef453b976218040001ffab73",
+      "block_hash": "0xb6f38a22a2d3eb6ada0647614b47b210ac1b6721c2fcf24b4e7f7ee2bac72a41",
       "stored_hash_verified": true
     }
   ],
@@ -87,7 +87,7 @@
     }
   ],
   "block_production_verified": true,
-  "elapsed_seconds": 29.69033357299986,
+  "elapsed_seconds": 5.054635742000016,
   "scope": "Real hash transaction only; no model contract, poisoning defense or FL integration.",
   "phase2_files_unchanged": true
 }

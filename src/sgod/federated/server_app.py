@@ -69,7 +69,11 @@ def execute(grid, output):
             if completed.returncode:
                 raise RuntimeError(f"CNN evaluation process exited with {completed.returncode}; see evaluation_jobs.log")
             return read_json(job/"metrics.json")
-    strategy = StrictFedAvg(config["client_sequence_counts"], config["connection_timeout_seconds"])
+    ledger = None
+    if config.get("blockchain"):
+        from sgod.blockchain.coordinator import Coordinator
+        ledger = Coordinator(config, output, initial)
+    strategy = StrictFedAvg(config["client_sequence_counts"], config["connection_timeout_seconds"], ledger)
     history, best_score, best_round = [], -1.0, 0
     started = time.perf_counter()
     write_json(output/"runtime.json", dict(
@@ -110,11 +114,16 @@ def execute(grid, output):
         return MetricRecord({"loss":metrics["loss"], "accuracy":metrics["accuracy"],
                              "macro-f1":metrics["macro_f1"]})
 
-    result = strategy.start(
-        grid=grid, initial_arrays=ArrayRecord(initial), num_rounds=config["rounds"],
-        timeout=config["round_timeout_seconds"],
-        train_config=ConfigRecord({"run-id":config["run_id"]}),
-        evaluate_fn=global_evaluate)
+    try:
+        result = strategy.start(
+            grid=grid, initial_arrays=ArrayRecord(initial), num_rounds=config["rounds"],
+            timeout=config["round_timeout_seconds"],
+            train_config=ConfigRecord({"run-id":config["run_id"]}),
+            evaluate_fn=global_evaluate)
+    except BaseException as error:
+        if ledger:
+            ledger.abort(error)
+        raise
     if len(strategy.round_audits) != config["rounds"] or not best_round:
         raise ValueError("Not all requested rounds completed")
     checkpoint = torch.load(output/"best.pt", map_location="cpu", weights_only=True)

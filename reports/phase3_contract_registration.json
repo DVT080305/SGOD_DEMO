@@ -1,0 +1,31 @@
+{
+  "stage": "phase3_step3a_run_registration",
+  "compilation": "passed",
+  "compiler": {
+    "compiler_version": "0.8.30",
+    "evm_version": "shanghai",
+    "optimizer_runs": 200
+  },
+  "source_sha256": "f31a9ea5ca7e461bfda8ed8043a57421b67f6bd933c9ab40f054c2c56247723c",
+  "artifact": "experiments/contract_compile_20261216T040217_364715Z/ModelUpdateRegistry.json",
+  "functions": [
+    "PROTOCOL_VERSION",
+    "admin",
+    "allowedServers",
+    "cancelRound",
+    "cancellationReason",
+    "commitUpdate",
+    "committedUpdateCount",
+    "createRun",
+    "finalizeRound",
+    "getClientId",
+    "getRound",
+    "getRun",
+    "getUpdate",
+    "lastOpenedRound",
+    "openRound",
+    "setServerAllowed"
+  ],
+  "deployment_tested": false,
+  "transaction_permissions_tested": false
+}

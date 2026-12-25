@@ -8,7 +8,7 @@ from sgod.federated.common import state_digest, tensor_bytes, validate_state
 
 
 class StrictFedAvg(FedAvg):
-    def __init__(self, expected_counts, connection_timeout=180):
+    def __init__(self, expected_counts, connection_timeout=180, ledger=None):
         super().__init__(fraction_train=1.0, fraction_evaluate=0.0,
                          min_train_nodes=3, min_evaluate_nodes=0, min_available_nodes=3,
                          train_metrics_aggr_fn=self.aggregate_metrics)
@@ -16,6 +16,7 @@ class StrictFedAvg(FedAvg):
         if set(self.expected_counts) != {1,2,3} or min(self.expected_counts.values()) < 1:
             raise ValueError("Exactly clients 1, 2, 3 with positive sample counts are required")
         self.connection_timeout = connection_timeout
+        self.ledger = ledger
         self.round_audits = {}
 
     @staticmethod
@@ -40,15 +41,25 @@ class StrictFedAvg(FedAvg):
         self.input_state = arrays.to_torch_state_dict()
         self.input_hash = state_digest(self.input_state)
         self.round_started = time.perf_counter()
+        if self.ledger:
+            self.ledger.open_round(server_round, self.input_hash)
         return messages
 
     def aggregate_train(self, server_round, replies):
+        try:
+            return self._aggregate_checked(server_round, replies)
+        except BaseException as error:
+            if self.ledger:
+                self.ledger.abort(error)
+            raise
+
+    def _aggregate_checked(self, server_round, replies):
         replies = list(replies)
         if len(replies) != 3 or any(reply.has_error() for reply in replies):
             raise ValueError("Round aborted: three successful replies are required")
         if {reply.metadata.src_node_id for reply in replies} != self.dispatched_nodes:
             raise ValueError("Round reply node identities do not match dispatch")
-        seen, updates, clients = set(), [], []
+        seen, updates, clients, proofs = set(), [], [], []
         for reply in replies:
             audit, metrics = reply.content["audit"], reply.content["metrics"]
             client_id = audit["client-id"]
@@ -67,10 +78,17 @@ class StrictFedAvg(FedAvg):
             output_hash = state_digest(state)
             if output_hash != audit["output-hash"] or output_hash == self.input_hash:
                 raise ValueError("Client update hash mismatch or unchanged weights")
+            if self.ledger:
+                proofs.append(self.ledger.verify(server_round, reply.metadata.src_node_id,
+                    self.input_hash, output_hash, count, client_id, audit))
             updates.append((count, state))
             clients.append(dict(client_id=client_id, sequences=count,
                                 input_state_sha256=self.input_hash, output_state_sha256=output_hash,
                                 tensor_payload_bytes=tensor_bytes(state), metrics=dict(metrics)))
+        if self.ledger:
+            self.ledger.aggregation_started = True
+        # A stable client order avoids reply-arrival-dependent floating-point summation.
+        replies.sort(key=lambda reply:reply.content["audit"]["client-id"])
         arrays, metrics = super().aggregate_train(server_round, replies)
         if arrays is None:
             raise ValueError("Flower returned no aggregated model")
@@ -82,6 +100,8 @@ class StrictFedAvg(FedAvg):
             expected = sum(state[name].double()*(count/total) for count,state in updates)
             if not torch.allclose(value.double(), expected, rtol=1e-5, atol=1e-6):
                 raise ValueError(f"FedAvg verification failed for {name}")
+        if self.ledger:
+            self.ledger.finalize(server_round, state_digest(result))
         self.round_audits[server_round] = dict(
             round=server_round, clients=sorted(clients,key=lambda item:item["client_id"]),
             total_sequences=total, aggregation_verified=True,
@@ -90,4 +110,7 @@ class StrictFedAvg(FedAvg):
             download_tensor_payload_bytes=3*tensor_bytes(self.input_state),
             upload_tensor_payload_bytes=sum(tensor_bytes(state) for _,state in updates),
             byte_measurement_scope="model tensor payload only; excludes Flower/HTTP/TCP overhead")
+        if self.ledger:
+            self.round_audits[server_round]["blockchain"] = dict(
+                updates=proofs, verified_before_fedavg=True, global_hash_finalized=True)
         return arrays, metrics

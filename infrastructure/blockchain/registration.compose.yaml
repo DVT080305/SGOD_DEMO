@@ -1,0 +1,99 @@
+{
+  "services": {
+    "registration": {
+      "image": "${SGOD_CHAIN_TOOLS_IMAGE:?Prepare blockchain first}",
+      "profiles": [
+        "tools"
+      ],
+      "init": true,
+      "cpus": 1,
+      "mem_limit": "256m",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "tmpfs": [
+        "/tmp:size=32m"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR}/public.json",
+          "target": "/network/public.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CONTRACT_SCRIPT:?Use test_contract_registration.py}",
+          "target": "/tools/registration_probe.py",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CONTRACT_ARTIFACT:?Compile contract first}",
+          "target": "/contract/artifact.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${SGOD_CHAIN_RUN_DIR}/evidence",
+          "target": "/results",
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "secrets": [
+        {
+          "source": "registration_admin_key",
+          "target": "admin_key"
+        },
+        {
+          "source": "registration_server_key",
+          "target": "server_key"
+        },
+        {
+          "source": "client_1_key",
+          "target": "client_1_key"
+        },
+        {
+          "source": "registration_client_2_key",
+          "target": "client_2_key"
+        },
+        {
+          "source": "registration_client_3_key",
+          "target": "client_3_key"
+        }
+      ],
+      "networks": [
+        "chain"
+      ]
+    }
+  },
+  "secrets": {
+    "registration_admin_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR}/secrets/admin.key"
+    },
+    "registration_server_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR}/secrets/server.key"
+    },
+    "registration_client_2_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR}/secrets/client_2.key"
+    },
+    "registration_client_3_key": {
+      "file": "${SGOD_CHAIN_RUN_DIR}/secrets/client_3.key"
+    }
+  }
+}

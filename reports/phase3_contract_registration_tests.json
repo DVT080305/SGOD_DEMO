@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "stage": "phase3_step3b_registration_transactions",
+  "chain_id": 20261126,
+  "contract_address": "0x16deA000a7593431Dba018Bb9ec10Bf6248b972A",
+  "run_key": "0x2cc17ba2b5cd8c0d4f85469ae5d403464959d29cc226d506281d2c6f0ad4c9d6",
+  "checks": [
+    {
+      "name": "deploy_contract",
+      "status": "passed",
+      "expected_success": true,
+      "transaction_hash": "0x8df48fa4e7eb530eb44430fabdd33baa3da69770d916d2d9dcaefbd06e734e99",
+      "block_number": 5,
+      "gas_used": 756513,
+      "confirmation_seconds": 2.3519424230000254
+    },
+    {
+      "name": "server_registers_run",
+      "status": "passed",
+      "expected_success": true,
+      "transaction_hash": "0x8a0cd805cd411f89a46abe03c92d4ac0a8206eceb71602fd94daa9cdaa939807",
+      "block_number": 6,
+      "gas_used": 278579,
+      "confirmation_seconds": 2.091381250999973
+    },
+    {
+      "name": "duplicate_run_rejected",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0xaeb74f7a14836f691318d517b6c86166f84ef92e585cf460f75ea9550697d64f",
+      "block_number": 7,
+      "gas_used": 29625,
+      "confirmation_seconds": 2.0428251799999657
+    },
+    {
+      "name": "client_cannot_create_run",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0xb16d04badcc9a8e96d5dd009a652e1335e2cd4547766f34368d5e0eb4af50610",
+      "block_number": 9,
+      "gas_used": 27401,
+      "confirmation_seconds": 2.1093226300000083
+    },
+    {
+      "name": "client_cannot_grant_server_permission",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0xa40ec192efb7f70f6c631dc609ab4b284b8fdd37dff7f18c298b94740b9b3c46",
+      "block_number": 10,
+      "gas_used": 22013,
+      "confirmation_seconds": 2.029389535000007
+    },
+    {
+      "name": "duplicate_clients_rejected",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0x71b5ea2d6dc9825c9c86b0a98ce3fcf7a90f23952c58ba91d362b8a4f7137ac9",
+      "block_number": 11,
+      "gas_used": 31384,
+      "confirmation_seconds": 2.034276738000017
+    },
+    {
+      "name": "zero_samples_rejected",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0xcdcc9c135e160136f1ee1aea282c56c32c062a4baa8066abc683358ec608991a",
+      "block_number": 12,
+      "gas_used": 30480,
+      "confirmation_seconds": 2.092877415000032
+    },
+    {
+      "name": "zero_rounds_rejected",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0x0c2ea4742017bf22e16e5752d91ca0c707a5e8e775069f54377eef13bb797db3",
+      "block_number": 13,
+      "gas_used": 29834,
+      "confirmation_seconds": 2.034914282999978
+    },
+    {
+      "name": "admin_revokes_server",
+      "status": "passed",
+      "expected_success": true,
+      "transaction_hash": "0xcc32e0e7726dcac4d169efc27dd5b0f16d6e4ce82884aea39e3b246ea46353ed",
+      "block_number": 14,
+      "gas_used": 23762,
+      "confirmation_seconds": 2.0347613719999913
+    },
+    {
+      "name": "revoked_server_cannot_create_run",
+      "status": "passed",
+      "expected_success": false,
+      "transaction_hash": "0x1431600a81c299c0db82418400383b9b07211c632543e9e45544b30a75fb434e",
+      "block_number": 15,
+      "gas_used": 27401,
+      "confirmation_seconds": 2.041363201999957
+    },
+    {
+      "name": "admin_restores_server",
+      "status": "passed",
+      "expected_success": true,
+      "transaction_hash": "0xaf2d4bf447cf0b3b95e0b7b864676f2ef9df7c19959499b7cd66ab801019578b",
+      "block_number": 16,
+      "gas_used": 45674,
+      "confirmation_seconds": 2.028383195999993
+    },
+    {
+      "name": "restored_server_registers_new_run",
+      "status": "passed",
+      "expected_success": true,
+      "transaction_hash": "0x714283e6f652797c1acec6a9e31d69ffc8f98282b2853cca7a71f9695f6e44f1",
+      "block_number": 17,
+      "gas_used": 278579,
+      "confirmation_seconds": 2.0307649990000414
+    }
+  ],
+  "checks_passed": 12,
+  "replicated_on_validators": 4,
+  "stored_run_unchanged": true,
+  "client_ids_verified": true,
+  "scope": "Synthetic run registration only; no CNN, model-update commitments or Flower integration.",
+  "network_run": "experiments/blockchain_network_20261215T151144_774956Z",
+  "contract_source_sha256": "84ce78a2c5ee644bd701e35ff0d7440d9267c9cca6b27f1ad537bd436e02d1ec",
+  "artifact_sha256": "337bfb1fd84c547a6bf9a8952ac2fb89a521b3913c05fb9618266638cf352946",
+  "compiler": {
+    "compiler_version": "0.8.30",
+    "evm_version": "shanghai",
+    "optimizer_runs": 200
+  }
+}

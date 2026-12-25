@@ -1,0 +1,6 @@
+﻿scenario,outcome,cancellation_confirmed,failed_round,error,validation_macro_f1,run
+tamper_after_commit,rejected_before_fedavg,True,1,Immutable blockchain commitment differs from received update,,experiments/federated_smoke_20261220T074233_462570Z
+replay,rejected_before_fedavg,True,2,Stale round or incorrect input model,,experiments/federated_smoke_20261220T074523_311413Z
+forged_signature,rejected_before_fedavg,True,1,Client signature identity mismatch,,experiments/federated_smoke_20261220T074931_845865Z
+missing_commit,rejected_before_fedavg,True,1,"Client commitment is missing or unreadable: Blockchain RPC: {'code': 3, 'message': 'Execution reverted', 'data': '0xb7827b33'}",,experiments/federated_smoke_20261220T075220_597158Z
+poison_before_commit,accepted_known_limitation,False,,,0.19569212282939005,experiments/federated_smoke_20261220T075523_637664Z
