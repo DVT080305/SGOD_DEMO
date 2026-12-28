@@ -20,6 +20,117 @@ def transaction_rows(directory):
             rows.append(dict(json.loads(line),role=file.parent.name))
     return rows
 
+def raw_dataset_files(phase1_manifest, audit_directory):
+    raw_hashes = phase1_manifest.get("raw_file_sha256")
+    if not isinstance(raw_hashes, dict) or not raw_hashes:
+        raise ValueError("Phase-1 manifest is missing raw file hashes")
+    for path in sorted(audit_directory.glob("raw_audit_*.json")):
+        audit = read_json(path)
+        files = audit.get("raw_files", [])
+        audited_hashes = {item.get("filename"):item.get("sha256") for item in files}
+        if audited_hashes != raw_hashes:
+            continue
+        if any(not item.get("unchanged_during_audit") or type(item.get("size_bytes")) is not int
+               or item["size_bytes"] < 0 for item in files):
+            raise ValueError("Raw data audit is incomplete or reports changed files")
+        return files
+    raise ValueError("No raw data audit matches the phase-1 manifest hashes")
+
+def bandwidth_metrics(upload_bytes, download_bytes, rounds, raw_bytes):
+    values = (upload_bytes,download_bytes,rounds,raw_bytes)
+    if any(type(value) is not int or value < 0 for value in values) or rounds == 0 or raw_bytes == 0:
+        raise ValueError("Bandwidth evidence must contain positive rounds and raw data size")
+    if upload_bytes % rounds or download_bytes % rounds:
+        raise ValueError("Tensor payload totals do not divide evenly across completed rounds")
+    model_total = upload_bytes+download_bytes
+    return dict(
+        raw_dataset_bytes=raw_bytes,
+        upload_tensor_payload_bytes_per_round=upload_bytes//rounds,
+        download_tensor_payload_bytes_per_round=download_bytes//rounds,
+        upload_tensor_payload_bytes_full_run=upload_bytes,
+        download_tensor_payload_bytes_full_run=download_bytes,
+        bidirectional_tensor_payload_bytes_full_run=model_total,
+        raw_to_model_upload_ratio=raw_bytes/upload_bytes if upload_bytes else None,
+        raw_to_model_bidirectional_ratio=raw_bytes/model_total if model_total else None,
+        upload_reduction_percent_vs_raw_once=(1-upload_bytes/raw_bytes)*100,
+        bidirectional_reduction_percent_vs_raw_once=(1-model_total/raw_bytes)*100)
+
+def export_bandwidth(results_path, figures=None):
+    results = read_json(results_path)
+    honest_run = (ROOT/results["honest_full"]).resolve()
+    if not honest_run.is_relative_to(ROOT/"experiments"):
+        raise ValueError("Bandwidth evidence must be inside experiments")
+    run = read_json(honest_run/"run.json")
+    acceptance = read_json(honest_run/"acceptance.json")
+    config = run.get("config",{})
+    if (acceptance.get("status") != "passed" or config.get("mode") != "full" or
+        config.get("blockchain") is not True or acceptance.get("blockchain_integrity_verified") is not True):
+        raise ValueError("Bandwidth report requires an accepted full FL + blockchain run")
+    rounds = acceptance.get("completed_rounds")
+    if type(rounds) is not int or rounds < 1 or config.get("rounds") != rounds:
+        raise ValueError("Accepted run has no completed rounds")
+    manifest_path = Path(run["config"]["phase1_manifest"])
+    if not manifest_path.is_absolute():
+        manifest_path = ROOT/manifest_path
+    manifest_path = manifest_path.resolve()
+    if not manifest_path.is_relative_to(ROOT/"data"/"processed") or not manifest_path.is_file():
+        raise ValueError("Phase-1 manifest is missing or outside data/processed")
+    if sha256(manifest_path) != run.get("phase1_manifest_sha256"):
+        raise ValueError("Phase-1 manifest hash differs from the accepted run")
+    phase1_manifest = read_json(manifest_path)
+    raw_files = raw_dataset_files(phase1_manifest,ROOT/"data"/"manifests")
+    raw_bytes = sum(item["size_bytes"] for item in raw_files)
+    metrics = bandwidth_metrics(
+        acceptance["tensor_payload_bytes_up"],acceptance["tensor_payload_bytes_down"],rounds,raw_bytes)
+    rows = [
+        dict(metric="raw_dataset_once",bytes=raw_bytes,mib=raw_bytes/(1024**2),
+             scope="All audited raw source files, one hypothetical centralized upload"),
+        dict(metric="model_upload_per_round",bytes=metrics["upload_tensor_payload_bytes_per_round"],
+             mib=metrics["upload_tensor_payload_bytes_per_round"]/(1024**2),
+             scope="All three client tensor uploads to server, one round"),
+        dict(metric="model_download_per_round",bytes=metrics["download_tensor_payload_bytes_per_round"],
+             mib=metrics["download_tensor_payload_bytes_per_round"]/(1024**2),
+             scope="Global tensor broadcast to all three clients, one round"),
+        dict(metric="model_upload_full_run",bytes=metrics["upload_tensor_payload_bytes_full_run"],
+             mib=metrics["upload_tensor_payload_bytes_full_run"]/(1024**2),
+             scope=f"All client tensor uploads, {rounds} rounds"),
+        dict(metric="model_bidirectional_full_run",bytes=metrics["bidirectional_tensor_payload_bytes_full_run"],
+             mib=metrics["bidirectional_tensor_payload_bytes_full_run"]/(1024**2),
+             scope=f"All client uploads and global broadcasts, {rounds} rounds")]
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
+    if figures is None:
+        figures = ROOT/"reports/figures"/("phase3_bandwidth_"+stamp)
+    figures.mkdir(parents=True,exist_ok=True)
+    fig,ax = plt.subplots(figsize=(9,4.6),layout="constrained")
+    labels = ["Raw data\nonce","FL upload\nper round","FL download\nper round",
+              f"FL upload\n{rounds} rounds",f"FL both ways\n{rounds} rounds"]
+    bars = ax.bar(labels,[row["bytes"] for row in rows],color=["#7b8c9e","#2b8cbe","#74a9cf","#2b8cbe","#045a8d"])
+    ax.set(ylabel="Payload volume (bytes, log scale)",yscale="log",
+           title="Raw dataset vs federated model communication")
+    ax.grid(axis="y",alpha=.2)
+    for bar,row in zip(bars,rows):
+        ax.annotate(f"{row['mib']:.3f} MiB",(bar.get_x()+bar.get_width()/2,bar.get_height()),
+                    xytext=(0,4),textcoords="offset points",ha="center",va="bottom",fontsize=8)
+    for ext in ("png","svg"):
+        fig.savefig(figures/("communication_payload_comparison."+ext),dpi=180)
+    plt.close(fig)
+    result = dict(status="passed",phase=3,run=results["honest_full"],rounds=rounds,table=rows,
+        raw_dataset_files=[dict(filename=item["filename"],size_bytes=item["size_bytes"],sha256=item["sha256"])
+                           for item in raw_files],
+        metrics=metrics,measurement_scope={
+            "raw_data":"Sum of original raw file sizes from an audit whose hashes match the phase-1 manifest; modeled as a one-time centralized upload.",
+            "federated":"Recorded model tensor payload bytes from accepted server evidence; excludes Flower, serialization, TCP/IP, TLS and Docker overhead.",
+            "network":"No packet capture or interface-byte counter was used; these are payload-volume comparisons, not measured wire bandwidth.",
+            "blockchain":"Blockchain transaction bytes are reported separately and are not added to model tensor payload."},
+        figures=figures.relative_to(ROOT).as_posix())
+    reportdir = ROOT/"reports"
+    with (reportdir/"phase3_bandwidth_comparison.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(stream,fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    write_json(reportdir/"phase3_bandwidth_comparison.json",result)
+    return result
+
 def export(results_path):
     results = read_json(results_path)
     required = ("control_full","honest_full","honest_smoke","tamper_after_commit","replay",
@@ -72,6 +183,7 @@ def export(results_path):
         for ext in ("png","svg"):
             fig.savefig(figures/(name+"."+ext),dpi=180)
         plt.close(fig)
+    bandwidth = export_bandwidth(results_path,figures)
     fig,axes = plt.subplots(1,2,figsize=(12,4.4),layout="constrained")
     for label,title in (("control_full","FL without blockchain"),("honest_full","FL + blockchain")):
         history = histories[label]
@@ -145,6 +257,7 @@ def export(results_path):
         identical_initialization_and_training_budget=True,chain_validators=4,
         integrity_checks_before_fedavg=True,all_successful_rounds_finalized_on_chain=True,
         wall_time_overhead_percent_single_pair=overhead,
+        bandwidth=bandwidth,
         blockchain_transactions=dict(training_count=len(training_txs),setup_count=len(transactions)-len(training_txs),
             training_raw_signed_bytes=sum(row["raw_transaction_bytes"] for row in training_txs),
             confirmation_seconds_median=float(np.median([r["confirmation_seconds"] for r in training_txs])),
@@ -152,7 +265,8 @@ def export(results_path):
         poisoning=dict(honest_macro_f1=metrics["honest_smoke"]["macro_f1"],
                        poisoned_macro_f1=metrics["poison_before_commit"]["macro_f1"],
                        accepted_by_integrity_policy=True,client_delta_scale=100),
-        limitations=["Hashes and signatures do not detect an authorized client poisoning weights before commitment.",
+        limitations=["Hashes and signatures verify the integrity and attribution of a committed update, not whether its weights are benign; an authorized client can poison weights before commitment.",
+            "Robust aggregation (such as Krum or trimmed mean) and a trusted per-update validation gate are future work; three clients are insufficient evidence of Byzantine robustness.",
             "The server is trusted to execute the verifier and FedAvg; the contract does not recompute model aggregation.",
             "One paired timing run on shared local Docker hardware is not a statistically established overhead estimate.",
             "Payload byte counts exclude transport, gossip, blocks and protocol overhead; they are not wire bandwidth.",
@@ -226,7 +340,11 @@ Hash global trùng khớp giữa hai phiên ở mọi vòng: **{summary['global_
 
 Bốn tình huống vi phạm toàn vẹn/độ mới/danh tính phải bị từ chối trước tổng hợp và không tạo checkpoint cho vòng lỗi. Với `tamper_after_commit`, client đã tự tính lại hash và ký phản hồi hợp lệ, nhưng hash vẫn không khớp cam kết bất biến trên chain. Với replay, vòng 1 vẫn hợp lệ; vòng 2 bị hủy.
 
-`poison_before_commit` là **giới hạn được kiểm chứng**: client nhân delta model 100 lần trước khi cam kết, sau đó ký và ghi đúng hash. Cơ chế toàn vẹn vẫn chấp nhận. Macro F1 một vòng trung thực: **{100*summary['poisoning']['honest_macro_f1']:.4f}%**; một vòng bị đầu độc: **{100*summary['poisoning']['poisoned_macro_f1']:.4f}%**. Không được diễn giải kết quả này là blockchain đã ngăn mọi Model Poisoning. Cần cơ chế đánh giá chất lượng cập nhật/robust aggregation riêng nếu mở rộng mục tiêu đó.
+`poison_before_commit` là **giới hạn được kiểm chứng**: client nhân delta model 100 lần trước khi cam kết, sau đó ký và ghi đúng hash. Blockchain và chữ ký xác minh danh tính, tính toàn vẹn và khả năng đối chiếu của hash/nhật ký; chúng không đánh giá trọng số có lành tính hay không. Cập nhật bị đầu độc từ đầu nhưng được cam kết đúng hash vẫn có thể được chấp nhận. Macro F1 một vòng trung thực: **{100*summary['poisoning']['honest_macro_f1']:.4f}%**; một vòng bị đầu độc: **{100*summary['poisoning']['poisoned_macro_f1']:.4f}%**. Đây không phải bằng chứng rằng blockchain ngăn được Model Poisoning.
+
+### Hướng phát triển cho giai đoạn 4
+
+Đánh giá Krum hoặc Trimmed Mean với số client và giả định Byzantine phù hợp; cấu hình hiện tại chỉ có 3 client nên chưa chứng minh được khả năng chịu client độc hại. Thử thêm validation gate do server kiểm soát để chấm điểm từng cập nhật trước FedAvg, không dựa riêng vào metric client tự báo cáo; cần đánh giá cả backdoor, false positive/negative và rủi ro rò rỉ dữ liệu.
 
 ## Chi phí quan sát
 
@@ -234,9 +352,17 @@ Chênh lệch wall time của một cặp chạy: **{overhead:+.2f}%**. Timer se
 
 Có {len(training_txs)} giao dịch huấn luyện và {len(transactions)-len(training_txs)} giao dịch setup. Thời gian xác nhận median {summary['blockchain_transactions']['confirmation_seconds_median']:.3f}s, p95 {summary['blockchain_transactions']['confirmation_seconds_p95']:.3f}s. Tổng byte giao dịch huấn luyện đã ký: {summary['blockchain_transactions']['training_raw_signed_bytes']:,}. Số byte này và tensor payload trong CSV không bao gồm gossip, block hoặc overhead giao thức; không phải băng thông dây mạng thực tế.
 
+### Dung lượng payload FL so với dữ liệu thô
+
+| Phép đo | Byte | MiB | Phạm vi |
+|---|---:|---:|---|
+{chr(10).join(f"| {row['metric']} | {row['bytes']:,} | {row['mib']:.3f} | {row['scope']} |" for row in bandwidth['table'])}
+
+Dữ liệu thô là tổng kích thước năm file nguồn, giả định được gửi tập trung một lần; FL là payload tensor đã ghi nhận trong {accepts['honest_full']['completed_rounds']} vòng. Tải lên, tải xuống và tổng hai chiều được tách riêng trong [bảng CSV](phase3_bandwidth_comparison.csv) và [JSON](phase3_bandwidth_comparison.json). Đây không phải đo băng thông trên dây; biểu đồ PNG/SVG nằm trong `{bandwidth['figures']}`.
+
 ## Giới hạn và phần còn lại
 
-Server được tin cậy thực thi module kiểm tra và phép FedAvg; contract không tính CNN hoặc kiểm chứng trực tiếp phép tổng hợp. Bốn validator cùng máy không phải bốn miền lỗi vật lý. Flower dùng transport không TLS trong mạng Docker nội bộ. Test độc lập, đánh giá toàn diện nhiều seed/nhiều dạng poisoning, băng thông thực tế và tổng kết dự án thuộc giai đoạn 4.
+Server được tin cậy thực thi module kiểm tra và phép FedAvg; contract không tính CNN hoặc kiểm chứng trực tiếp phép tổng hợp. Bốn validator cùng máy không phải bốn miền lỗi vật lý. Flower dùng transport không TLS trong mạng Docker nội bộ. Test độc lập, đánh giá toàn diện nhiều seed/nhiều dạng poisoning, thử robust aggregation và validation gate, băng thông thực tế và tổng kết dự án thuộc giai đoạn 4.
 
 ## Bằng chứng và chạy lại
 
@@ -257,5 +383,11 @@ Server được tin cậy thực thi module kiểm tra và phép FedAvg; contrac
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results",default="reports/phase3_runs.json")
+    parser.add_argument("--bandwidth-only",action="store_true",
+                        help="Export only the raw-data vs FL tensor-payload comparison")
     args = parser.parse_args()
-    export(Path(args.results) if Path(args.results).is_absolute() else ROOT/args.results)
+    results_path = Path(args.results) if Path(args.results).is_absolute() else ROOT/args.results
+    if args.bandwidth_only:
+        print(json.dumps(export_bandwidth(results_path),indent=2))
+    else:
+        export(results_path)

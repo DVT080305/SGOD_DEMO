@@ -63,3 +63,29 @@ class EvidenceTests(unittest.TestCase):
         path.write_text(json.dumps(accepted))
         with self.assertRaisesRegex(ValueError,"identical training images"):
             report.export(self.results_path)
+
+    def test_bandwidth_metrics_separate_directions_and_rounds(self):
+        metrics = report.bandwidth_metrics(1000,1200,10,10000)
+        self.assertEqual(metrics["upload_tensor_payload_bytes_per_round"],100)
+        self.assertEqual(metrics["download_tensor_payload_bytes_per_round"],120)
+        self.assertEqual(metrics["bidirectional_tensor_payload_bytes_full_run"],2200)
+        self.assertEqual(metrics["upload_reduction_percent_vs_raw_once"],90)
+
+    def test_bandwidth_metrics_reject_incomplete_evidence(self):
+        with self.assertRaisesRegex(ValueError,"divide evenly"):
+            report.bandwidth_metrics(1001,1200,10,10000)
+        with self.assertRaisesRegex(ValueError,"positive rounds"):
+            report.bandwidth_metrics(1000,1200,0,10000)
+
+    def test_raw_dataset_sizes_require_matching_unchanged_audit(self):
+        audit_dir = report.ROOT/"manifests"
+        audit_dir.mkdir()
+        manifest = {"raw_file_sha256":{"a.csv":"hash-a"}}
+        (audit_dir/"raw_audit_test.json").write_text(json.dumps({"raw_files":[
+            {"filename":"a.csv","size_bytes":12,"sha256":"hash-a","unchanged_during_audit":True}]}))
+        files = report.raw_dataset_files(manifest,audit_dir)
+        self.assertEqual(files[0]["size_bytes"],12)
+        (audit_dir/"raw_audit_test.json").write_text(json.dumps({"raw_files":[
+            {"filename":"a.csv","size_bytes":12,"sha256":"hash-a","unchanged_during_audit":False}]}))
+        with self.assertRaisesRegex(ValueError,"changed files"):
+            report.raw_dataset_files(manifest,audit_dir)
