@@ -1,6 +1,50 @@
 # SGOD IDS
 
-Dự án phát hiện xâm nhập CAN dùng CNN 1D và Federated Learning với Flower: một server và ba client trên Docker. Phần blockchain hiện có mạng Besu bốn validator và bài kiểm thử hash mẫu; smart contract và tích hợp blockchain vào FL chưa được triển khai.
+Dự án phát hiện xâm nhập CAN dùng CNN 1D và Federated Learning với Flower: một server và ba client trên Docker. Blockchain dùng mạng Besu bốn validator; giai đoạn 3 tích hợp kiểm chứng hash và chữ ký cập nhật vào luồng FL qua smart contract.
+
+## Lệnh nhanh theo giai đoạn
+
+Chạy các lệnh từ thư mục gốc trong PowerShell. Trước tiên cài môi trường, đặt đủ năm file dữ liệu gốc vào `data/raw/` (hoặc dùng bộ dữ liệu đã chuẩn bị đúng cấu trúc), rồi bật Docker Desktop. Các lệnh FL cần dữ liệu và baseline phù hợp; blockchain độc lập không cần chạy FL trước.
+
+### Chuẩn bị dữ liệu và baseline
+
+```powershell
+python scripts/project.py setup
+python scripts/project.py data
+python scripts/project.py baseline --mode smoke
+python scripts/project.py baseline --mode full
+```
+
+### Giai đoạn 2: Federated Learning
+
+Chạy thử một vòng trước; khi đạt yêu cầu mới chạy đủ 10 vòng:
+
+```powershell
+python scripts/project.py train --mode smoke
+python scripts/project.py train --mode full
+```
+
+### Blockchain độc lập
+
+Tạo mạng một lần, sau đó dùng `up` để bật lại mạng đã chuẩn bị. `verify` kiểm tra mạng; `down` dừng node mà vẫn giữ dữ liệu và khóa cục bộ.
+
+```powershell
+python scripts/project.py blockchain prepare
+python scripts/project.py blockchain up
+python scripts/project.py blockchain verify
+python scripts/project.py blockchain down
+```
+
+### Giai đoạn 3: Federated Learning kết hợp blockchain
+
+Sau khi đã có baseline full đạt yêu cầu, lệnh đầu chuẩn bị mạng và chạy thử một vòng; suite chạy các phiên đối chứng, phiên FL + blockchain và kịch bản kiểm chứng:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_phase3.py --prepare-network --mode smoke
+.\.venv\Scripts\python.exe scripts/run_phase3.py --suite
+```
+
+Xem [hướng dẫn giai đoạn 3](docs/PHASE3.md) để biết các lệnh chạy riêng một phiên, chạy đối chứng FL không blockchain, tạo báo cáo và xử lý suite bị gián đoạn. Blockchain ở giai đoạn 2 là mạng độc lập; chạy `blockchain up` không tự tích hợp mạng đó vào FL.
 
 ## Chạy sau khi clone
 
