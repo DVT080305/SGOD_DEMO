@@ -73,7 +73,8 @@ def execute(grid, output):
     if config.get("blockchain"):
         from sgod.blockchain.coordinator import Coordinator
         ledger = Coordinator(config, output, initial)
-    strategy = StrictFedAvg(config["client_sequence_counts"], config["connection_timeout_seconds"], ledger)
+    strategy = StrictFedAvg(config["client_sequence_counts"], config["connection_timeout_seconds"], ledger,
+                            config.get("update_norm_ratio"), output)
     history, best_score, best_round = [], -1.0, 0
     started = time.perf_counter()
     write_json(output/"runtime.json", dict(

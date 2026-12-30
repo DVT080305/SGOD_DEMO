@@ -60,6 +60,19 @@ Lệnh đầu xây mạng và thử một vòng. Lệnh `--suite` chạy hai phi
 
 ## Kịch bản kiểm chứng
 
+### Thử nghiệm phát hiện cập nhật có độ lớn bất thường
+
+Có thể bật bộ kiểm tra thử nghiệm cho từng phiên FL + blockchain bằng ngưỡng tỷ lệ so với trung vị độ lớn cập nhật L2 của ba client:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_phase3.py --mode smoke --update-norm-ratio 10
+.\.venv\Scripts\python.exe scripts/run_phase3.py --mode smoke --attack poison_before_commit --update-norm-ratio 10 --no-build
+```
+
+Lệnh thứ nhất chạy ba client bình thường; lệnh thứ hai dùng client giả lập nhân delta 100 lần. Mỗi vòng ghi `server/update_guard_round_001.json` (theo số vòng), gồm L2 của từng client, trung vị, ngưỡng và danh sách bị đánh dấu. Nếu bất kỳ client vượt ngưỡng, server dừng trước FedAvg và yêu cầu hủy vòng trên chain; trạng thái hủy thực tế được ghi trong `server/integrity_failure.json`. Nếu blockchain không xác nhận được hủy, lỗi và trạng thái chưa xác nhận vẫn được ghi lại.
+
+Bộ kiểm tra mặc định tắt để giữ khả năng tái hiện các thí nghiệm cũ; `--update-norm-ratio` chỉ áp dụng cho lần chạy riêng, không áp dụng cho `--suite` cũ. Giá trị 10 là ngưỡng thử nghiệm, không phải ngưỡng đã tối ưu. Ba client là quá ít để suy ra phân phối đáng tin cậy; dữ liệu không đồng nhất có thể gây báo động nhầm. Một client độc hại với delta nhỏ, tấn công có mục tiêu/backdoor, hoặc nhiều client phối hợp vẫn có thể vượt qua. Cần kiểm thử nhiều seed, phân phối dữ liệu và mức tấn công trước khi đánh giá khả năng phòng thủ; không dùng tập Test để chọn ngưỡng.
+
 - `tamper_after_commit`: sửa tensor sau khi đã ghi hash; client vẫn tự tính lại hash và ký phản hồi mới. Phải bị từ chối vì khác bản ghi chain.
 - `replay`: trả lại cập nhật vòng 1 ở vòng 2. Phải bị từ chối vì cũ vòng/đầu vào.
 - `forged_signature`: chữ ký đúng định dạng nhưng do khóa khác tạo. Phải bị từ chối vì sai danh tính.

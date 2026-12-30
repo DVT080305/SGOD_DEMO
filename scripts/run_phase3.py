@@ -27,13 +27,15 @@ def expanded(path, env):
     return json.loads(re.sub(r"\$\{([A-Z0-9_]+)(?::[^}]*)?\}",
                             lambda match:env[match[1]],path.read_text(encoding="utf-8-sig")))
 
-def execute(network_dir, mode="smoke", attack=None, control=False, build=True):
+def execute(network_dir, mode="smoke", attack=None, control=False, build=True, update_norm_ratio=None):
     directory = prepare(ROOT,ROOT/"configs/federated.json",mode)
     run = read_json(directory/"run.json")
     cfg = run["config"]
     if attack:
         cfg["rounds"] = 2 if attack=="replay" else 1
     cfg.update(blockchain=not control,experiment_kind="control" if control else attack or "honest")
+    if update_norm_ratio is not None:
+        cfg["update_norm_ratio"] = update_norm_ratio
     if attack:
         cfg["attack"] = dict(kind=attack,client_id=1,round=2 if attack=="replay" else 1)
     initial = torch.load(ROOT/run["initial_weights_path"],map_location="cpu",weights_only=True)
@@ -152,7 +154,7 @@ def execute(network_dir, mode="smoke", attack=None, control=False, build=True):
         if not control:
             command(compose+["run","--rm","--no-deps","--entrypoint","python","server",
                              "-m","sgod.blockchain.verify_run"],"verify_chain",180)
-        rejected = attack in ATTACKS[:-1]
+        rejected = attack in ATTACKS[:-1] or (attack == "poison_before_commit" and update_norm_ratio is not None)
         history = read_json(directory/"server/history.json")
         if rejected:
             failure = read_json(directory/"server/integrity_failure.json")
@@ -165,7 +167,8 @@ def execute(network_dir, mode="smoke", attack=None, control=False, build=True):
                 raise ValueError("Attack did not fail closed before aggregation")
             expected_error = {"tamper_after_commit":"Immutable blockchain commitment",
                 "replay":"Stale round", "forged_signature":"Client signature identity mismatch",
-                "missing_commit":"Client commitment is missing"}[attack]
+                "missing_commit":"Client commitment is missing",
+                "poison_before_commit":"Suspicious update norm"}[attack]
             if expected_error not in failure["error"]:
                 raise ValueError("Rejected for an unexpected reason: "+failure["error"])
             if attack=="missing_commit" and ledger["rounds"][-1]["committed_count"]!=2:
@@ -218,10 +221,18 @@ def main():
     parser.add_argument("--network-run")
     parser.add_argument("--no-build",action="store_true")
     parser.add_argument("--suite",action="store_true",help="Full comparison plus all five attack scenarios")
+    parser.add_argument("--update-norm-ratio", type=float, default=None,
+                        help="Enable experimental peer-median update norm guard (ratio > 1)")
     parser.add_argument("--results",default="reports/phase3_runs.json",help="Resume an already accepted suite")
     args = parser.parse_args()
     if args.control and args.attack:
         parser.error("Attack scenarios require blockchain")
+    if args.update_norm_ratio is not None:
+        import math
+        if not math.isfinite(args.update_norm_ratio) or args.update_norm_ratio <= 1:
+            parser.error("--update-norm-ratio must be finite and greater than 1")
+        if args.suite:
+            parser.error("--update-norm-ratio is supported for individual runs, not the legacy suite")
     network_dir = None
     if not args.control or args.suite:
         if args.prepare_network:
@@ -232,7 +243,7 @@ def main():
                 not (ROOT/read_json(compilation)["artifact"]).is_file()):
             subprocess.run([sys.executable,str(ROOT/"scripts/compile_contract.py")],cwd=ROOT,check=True)
     if not args.suite:
-        execute(network_dir,args.mode,args.attack,args.control,not args.no_build)
+        execute(network_dir,args.mode,args.attack,args.control,not args.no_build,args.update_norm_ratio)
         return
     results_path = ROOT/args.results
     results = read_json(results_path) if results_path.exists() else {}

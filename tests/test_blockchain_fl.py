@@ -99,6 +99,35 @@ class AggregationGateTests(unittest.TestCase):
             aggregate.assert_not_called()
         self.assertEqual(self.events,["abort"])
 
+    def test_guard_accepts_comparable_updates(self):
+        self.strategy.update_norm_ratio = 10
+        self.strategy.aggregate_train(1, self.helper.replies())
+        evidence = self.strategy.round_audits[1]["update_guard"]
+        self.assertEqual(evidence["status"], "passed")
+        self.assertEqual(evidence["rejected_clients"], [])
+        self.assertEqual(self.events, ["verify", "verify", "verify", "finalize"])
+
+    def test_guard_rejects_large_committed_update_before_fedavg(self):
+        from flwr.app import ArrayRecord
+        from sgod.federated.common import state_digest, read_json
+        import tempfile
+        self.strategy.update_norm_ratio = 10
+        with tempfile.TemporaryDirectory() as directory:
+            self.strategy.guard_output = Path(directory)
+            def poison(cid, payload):
+                if cid == 1:
+                    state = {"weight": torch.tensor([1000.0])}
+                    payload["arrays"] = ArrayRecord(state)
+                    payload["audit"]["output-hash"] = state_digest(state)
+            with patch.object(FedAvg, "aggregate_train") as aggregate:
+                with self.assertRaisesRegex(ValueError, "Suspicious update norm"):
+                    self.strategy.aggregate_train(1, self.helper.replies(poison))
+                aggregate.assert_not_called()
+            evidence = read_json(Path(directory)/"update_guard_round_001.json")
+            self.assertEqual(evidence["rejected_clients"], [1])
+            self.assertEqual(self.events, ["verify", "verify", "verify", "abort"])
+            self.assertFalse(self.ledger.aggregation_started)
+
 class AbortTests(unittest.TestCase):
     def test_repeated_abort_preserves_confirmed_cancellation(self):
         import tempfile

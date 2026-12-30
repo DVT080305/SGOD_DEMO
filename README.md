@@ -2,6 +2,21 @@
 
 Dự án phát hiện xâm nhập CAN dùng CNN 1D và Federated Learning với Flower: một server và ba client trên Docker. Blockchain dùng mạng Besu bốn validator; giai đoạn 3 tích hợp kiểm chứng hash và chữ ký cập nhật vào luồng FL qua smart contract.
 
+## Giao diện theo dõi cục bộ
+
+Cài thêm Streamlit trong môi trường dự án và mở dashboard trên máy hiện tại:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dashboard.txt
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1
+```
+
+Mở địa chỉ localhost do Streamlit in ra. Trang Tổng quan, Bảo mật và Lịch sử đọc kết quả đã lưu trong `experiments/`. Trang Huấn luyện chạy một phiên smoke mới: chọn bình thường hoặc giả lập poisoning, đặt ngưỡng L2 rồi bấm bắt đầu. Cần bật Docker Desktop và chuẩn bị dữ liệu, baseline, mạng blockchain như phần hướng dẫn bên dưới. Các chỉ số là Validation, không phải Test.
+
+Giao diện kiểm tra container theo đúng project Docker của phiên được chọn; nếu không truy cập được Docker thì báo trạng thái không xác định. Phiên đã kết thúc thường không còn container vì launcher tự dọn. Nhật ký và kết quả phiên mới nằm trong `experiments/`; log khởi chạy từ dashboard nằm trong `experiments/dashboard_logs/`. Giữ tiến trình Streamlit hoạt động trong khi phiên chạy. Tắt Streamlit bằng `Ctrl+C` sau khi phiên kết thúc; dashboard hiện không có nút dừng an toàn hoặc tự nối lại tiến trình sau khi khởi động lại ứng dụng.
+
+Ngưỡng kiểm tra là thử nghiệm và không đảm bảo phát hiện mọi kiểu poisoning. Không mở giao diện này ra mạng công cộng: đây là công cụ demo cục bộ có thể khởi chạy Docker, chưa có hệ thống đăng nhập.
+
 ## Lệnh nhanh theo giai đoạn
 
 Chạy các lệnh từ thư mục gốc trong PowerShell. Trước tiên cài môi trường, đặt đủ năm file dữ liệu gốc vào `data/raw/` (hoặc dùng bộ dữ liệu đã chuẩn bị đúng cấu trúc), rồi bật Docker Desktop. Các lệnh FL cần dữ liệu và baseline phù hợp; blockchain độc lập không cần chạy FL trước.
@@ -43,6 +58,8 @@ Sau khi đã có baseline full đạt yêu cầu, lệnh đầu chuẩn bị m�
 .\.venv\Scripts\python.exe scripts/run_phase3.py --prepare-network --mode smoke
 .\.venv\Scripts\python.exe scripts/run_phase3.py --suite
 ```
+
+Để thử cơ chế phát hiện cập nhật có độ lớn bất thường trước FedAvg và kịch bản model poisoning, xem [hướng dẫn bộ kiểm tra thử nghiệm](docs/PHASE3.md#thử-nghiệm-phát-hiện-cập-nhật-có-độ-lớn-bất-thường). Tính năng được bật riêng bằng `--update-norm-ratio` và chưa chứng minh khả năng chặn mọi kiểu poisoning.
 
 Xem [hướng dẫn giai đoạn 3](docs/PHASE3.md) để biết các lệnh chạy riêng một phiên, chạy đối chứng FL không blockchain, tạo báo cáo và xử lý suite bị gián đoạn. Blockchain ở giai đoạn 2 là mạng độc lập; chạy `blockchain up` không tự tích hợp mạng đó vào FL.
 

@@ -1,14 +1,17 @@
 """FedAvg requiring exactly the three expected clients in every round."""
 import time
+import math
+from pathlib import Path
 import numpy as np
 import torch
 from flwr.app import MetricRecord
 from flwr.serverapp.strategy import FedAvg
-from sgod.federated.common import state_digest, tensor_bytes, validate_state
+from sgod.federated.common import state_digest, tensor_bytes, validate_state, write_json
 
 
 class StrictFedAvg(FedAvg):
-    def __init__(self, expected_counts, connection_timeout=180, ledger=None):
+    def __init__(self, expected_counts, connection_timeout=180, ledger=None,
+                 update_norm_ratio=None, guard_output=None):
         super().__init__(fraction_train=1.0, fraction_evaluate=0.0,
                          min_train_nodes=3, min_evaluate_nodes=0, min_available_nodes=3,
                          train_metrics_aggr_fn=self.aggregate_metrics)
@@ -17,7 +20,36 @@ class StrictFedAvg(FedAvg):
             raise ValueError("Exactly clients 1, 2, 3 with positive sample counts are required")
         self.connection_timeout = connection_timeout
         self.ledger = ledger
+        if update_norm_ratio is not None and (isinstance(update_norm_ratio, bool) or
+                not isinstance(update_norm_ratio, (int, float)) or
+                not math.isfinite(update_norm_ratio) or update_norm_ratio <= 1):
+            raise ValueError("update_norm_ratio must be finite and greater than 1")
+        self.update_norm_ratio = update_norm_ratio
+        self.guard_output = Path(guard_output) if guard_output is not None else None
         self.round_audits = {}
+
+    def check_update_norms(self, server_round, updates):
+        """Experimental peer-relative bound; this does not establish update safety."""
+        norms = []
+        for client_id, state in updates:
+            squared = sum(torch.sum((state[name].double() - initial.double()) ** 2).item()
+                          for name, initial in self.input_state.items())
+            norm = math.sqrt(squared)
+            if not math.isfinite(norm):
+                raise ValueError("Non-finite update norm")
+            norms.append((client_id, norm))
+        median = sorted(norm for _, norm in norms)[len(norms)//2]
+        limit = median * self.update_norm_ratio
+        rejected = [cid for cid, norm in norms if norm > limit]
+        evidence = dict(round=server_round, method="peer_median_l2", ratio=self.update_norm_ratio,
+                        median_norm=median, limit=limit,
+                        clients=[dict(client_id=cid, update_norm=norm) for cid, norm in sorted(norms)],
+                        rejected_clients=rejected, status="rejected" if rejected else "passed")
+        if self.guard_output is not None:
+            write_json(self.guard_output/f"update_guard_round_{server_round:03d}.json", evidence)
+        if rejected:
+            raise ValueError(f"Suspicious update norm: clients {rejected}; median={median:.6g}, limit={limit:.6g}")
+        return evidence
 
     @staticmethod
     def aggregate_metrics(records, weight_key):
@@ -60,6 +92,7 @@ class StrictFedAvg(FedAvg):
         if {reply.metadata.src_node_id for reply in replies} != self.dispatched_nodes:
             raise ValueError("Round reply node identities do not match dispatch")
         seen, updates, clients, proofs = set(), [], [], []
+        guard_updates = []
         for reply in replies:
             audit, metrics = reply.content["audit"], reply.content["metrics"]
             client_id = audit["client-id"]
@@ -82,9 +115,12 @@ class StrictFedAvg(FedAvg):
                 proofs.append(self.ledger.verify(server_round, reply.metadata.src_node_id,
                     self.input_hash, output_hash, count, client_id, audit))
             updates.append((count, state))
+            guard_updates.append((client_id, state))
             clients.append(dict(client_id=client_id, sequences=count,
                                 input_state_sha256=self.input_hash, output_state_sha256=output_hash,
                                 tensor_payload_bytes=tensor_bytes(state), metrics=dict(metrics)))
+        guard_evidence = (self.check_update_norms(server_round, guard_updates)
+                          if self.update_norm_ratio is not None else None)
         if self.ledger:
             self.ledger.aggregation_started = True
         # A stable client order avoids reply-arrival-dependent floating-point summation.
@@ -110,6 +146,8 @@ class StrictFedAvg(FedAvg):
             download_tensor_payload_bytes=3*tensor_bytes(self.input_state),
             upload_tensor_payload_bytes=sum(tensor_bytes(state) for _,state in updates),
             byte_measurement_scope="model tensor payload only; excludes Flower/HTTP/TCP overhead")
+        if guard_evidence is not None:
+            self.round_audits[server_round]["update_guard"] = guard_evidence
         if self.ledger:
             self.round_audits[server_round]["blockchain"] = dict(
                 updates=proofs, verified_before_fedavg=True, global_hash_finalized=True)
