@@ -3,11 +3,24 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENTS = ROOT / "experiments"
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def list_compatible_baselines() -> list[str]:
+    source_path = str(ROOT / "src")
+    if source_path not in sys.path:
+        sys.path.insert(0, source_path)
+    from sgod.utils.run_selection import compatible_baselines
+
+    config = read_json(ROOT / "configs" / "federated.json")
+    if not isinstance(config, dict):
+        raise ValueError("Federated configuration is unavailable")
+    return compatible_baselines(ROOT, config)
 
 
 def read_json(path: Path, default=None):

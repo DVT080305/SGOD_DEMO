@@ -27,8 +27,9 @@ def expanded(path, env):
     return json.loads(re.sub(r"\$\{([A-Z0-9_]+)(?::[^}]*)?\}",
                             lambda match:env[match[1]],path.read_text(encoding="utf-8-sig")))
 
-def execute(network_dir, mode="smoke", attack=None, control=False, build=True, update_norm_ratio=None):
-    directory = prepare(ROOT,ROOT/"configs/federated.json",mode)
+def execute(network_dir, mode="smoke", attack=None, control=False, build=True, update_norm_ratio=None,
+            baseline_run=None):
+    directory = prepare(ROOT,ROOT/"configs/federated.json",mode,baseline_run)
     run = read_json(directory/"run.json")
     cfg = run["config"]
     if attack:
@@ -220,6 +221,7 @@ def main():
     parser.add_argument("--prepare-network",action="store_true")
     parser.add_argument("--network-run")
     parser.add_argument("--no-build",action="store_true")
+    parser.add_argument("--baseline-run",help="Use a compatible accepted full baseline run")
     parser.add_argument("--suite",action="store_true",help="Full comparison plus all five attack scenarios")
     parser.add_argument("--update-norm-ratio", type=float, default=None,
                         help="Enable experimental peer-median update norm guard (ratio > 1)")
@@ -227,6 +229,8 @@ def main():
     args = parser.parse_args()
     if args.control and args.attack:
         parser.error("Attack scenarios require blockchain")
+    if args.suite and args.baseline_run:
+        parser.error("--baseline-run is supported for individual runs, not the suite")
     if args.update_norm_ratio is not None:
         import math
         if not math.isfinite(args.update_norm_ratio) or args.update_norm_ratio <= 1:
@@ -243,7 +247,8 @@ def main():
                 not (ROOT/read_json(compilation)["artifact"]).is_file()):
             subprocess.run([sys.executable,str(ROOT/"scripts/compile_contract.py")],cwd=ROOT,check=True)
     if not args.suite:
-        execute(network_dir,args.mode,args.attack,args.control,not args.no_build,args.update_norm_ratio)
+        execute(network_dir,args.mode,args.attack,args.control,not args.no_build,
+                args.update_norm_ratio,args.baseline_run)
         return
     results_path = ROOT/args.results
     results = read_json(results_path) if results_path.exists() else {}

@@ -36,10 +36,11 @@ def publish_phase1(root, manifest_path):
     temporary.replace(target)
     return value
 
-def select_baseline(root, config):
+def compatible_baselines(root, config):
     root = Path(root).resolve()
     pointer, _ = current_manifest(root, config["phase1_pointer"])
     model_hash = sha256(root/"src/sgod/models/cnn_1d.py")
+    compatible = []
     for directory in sorted((root/"experiments").glob("baseline_full_*"), reverse=True):
         try:
             accepted = json.loads(read_json(directory/"acceptance.json"))
@@ -53,7 +54,13 @@ def select_baseline(root, config):
             if any(baseline_config[key] != config[key] for key in
                    ("seed", "batch_size", "learning_rate", "weight_decay")):
                 continue
-            return directory.relative_to(root).as_posix()
+            compatible.append(directory.relative_to(root).as_posix())
         except (OSError, ValueError, KeyError, TypeError):
             continue
+    return compatible
+
+def select_baseline(root, config):
+    compatible = compatible_baselines(root, config)
+    if compatible:
+        return compatible[0]
     raise ValueError("No compatible accepted full baseline. Run: python scripts/project.py baseline")

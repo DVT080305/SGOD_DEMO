@@ -11,7 +11,7 @@ Cài thêm Streamlit trong môi trường dự án và mở dashboard trên máy
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1
 ```
 
-Mở địa chỉ localhost do Streamlit in ra. Trang Tổng quan, Bảo mật và Lịch sử đọc kết quả đã lưu trong `experiments/`. Trang Huấn luyện chạy một phiên smoke mới: chọn bình thường hoặc giả lập poisoning, đặt ngưỡng L2 rồi bấm bắt đầu. Cần bật Docker Desktop và chuẩn bị dữ liệu, baseline, mạng blockchain như phần hướng dẫn bên dưới. Các chỉ số là Validation, không phải Test.
+Mở địa chỉ localhost do Streamlit in ra. Trang Tổng quan, Bảo mật và Lịch sử đọc kết quả đã lưu trong `experiments/`; Bảo mật và Lịch sử cho phép chọn phiên để xem. Trang Huấn luyện cho phép chọn phiên bình thường ở chế độ Smoke (1 vòng) hoặc Full (10 vòng), chọn baseline full đã nghiệm thu tương thích, và đặt ngưỡng L2. Kịch bản giả lập poisoning chạy smoke một vòng. Baseline được chọn cung cấp trọng số khởi tạo của lần FL, không dùng checkpoint tốt nhất của một phiên FL trước. Cần bật Docker Desktop và chuẩn bị dữ liệu, baseline, mạng blockchain như phần hướng dẫn bên dưới. Các chỉ số là Validation, không phải Test.
 
 Giao diện kiểm tra container theo đúng project Docker của phiên được chọn; nếu không truy cập được Docker thì báo trạng thái không xác định. Phiên đã kết thúc thường không còn container vì launcher tự dọn. Nhật ký và kết quả phiên mới nằm trong `experiments/`; log khởi chạy từ dashboard nằm trong `experiments/dashboard_logs/`. Giữ tiến trình Streamlit hoạt động trong khi phiên chạy. Tắt Streamlit bằng `Ctrl+C` sau khi phiên kết thúc; dashboard hiện không có nút dừng an toàn hoặc tự nối lại tiến trình sau khi khởi động lại ứng dụng.
 
