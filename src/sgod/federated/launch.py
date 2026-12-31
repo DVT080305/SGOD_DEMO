@@ -8,7 +8,7 @@ import traceback
 import numpy as np
 import torch
 from sgod.models.cnn_1d import CANConv1D
-from sgod.utils.run_selection import select_baseline
+from sgod.utils.run_selection import compatible_baselines, select_baseline
 from sgod.training.engine import class_weights
 from sgod.training.baseline import project_path
 from sgod.federated.common import (read_json, write_json, sha256, state_digest, validate_state,
@@ -23,7 +23,7 @@ def source_hashes(root):
     return {p.relative_to(root).as_posix(): sha256(p) for p in paths if p.is_file()}
 
 
-def prepare(root, config_path, mode="smoke"):
+def prepare(root, config_path, mode="smoke", baseline_run=None):
     root = Path(root).resolve()
     config = read_json(config_path)
     if mode not in ("smoke", "full"):
@@ -44,7 +44,11 @@ def prepare(root, config_path, mode="smoke"):
     manifest = read_json(manifest_path)
     if manifest["status"] != "verified" or set(manifest["clients"]) != {"1","2","3"}:
         raise ValueError("Expected verified Phase 1 with exactly three clients")
-    if config.get("baseline_run") in (None, "auto"):
+    if baseline_run is not None:
+        if baseline_run not in compatible_baselines(root, config):
+            raise ValueError("Selected baseline is not compatible with this project and Phase 1 data")
+        config["baseline_run"] = baseline_run
+    elif config.get("baseline_run") in (None, "auto"):
         config["baseline_run"] = select_baseline(root, config)
     baseline = project_path(root, config["baseline_run"])
     accepted = read_json(baseline/"acceptance.json")

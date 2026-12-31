@@ -34,7 +34,7 @@ class DashboardRuntimeTests(unittest.TestCase):
         with patch('dashboard.services.runtime.subprocess.Popen') as popen:
             for mode, ratio in [('arbitrary', 10), ('honest', float('nan')), ('honest', 1), ('honest', 1001)]:
                 with self.subTest(mode=mode, ratio=ratio), self.assertRaises(ValueError):
-                    manager.start(mode, ratio)
+                    manager.start(mode, ratio, 'smoke', 'experiments/baseline_full_test')
             popen.assert_not_called()
 
     def test_detects_run_from_launcher_instead_of_guessing_latest(self):
@@ -63,18 +63,65 @@ class DashboardRuntimeTests(unittest.TestCase):
         manager.process = Proc()
         with patch('dashboard.services.runtime.subprocess.Popen') as popen:
             with self.assertRaises(RuntimeError):
-                manager.start('honest', 10)
+                manager.start('honest', 10, 'smoke', 'experiments/baseline_full_test')
             popen.assert_not_called()
 
     def test_docker_engine_failure_does_not_start_session(self):
         from types import SimpleNamespace
         manager = runtime.RunManager()
         with patch('pathlib.Path.is_file', return_value=True), \
+             patch('dashboard.services.runtime.list_compatible_baselines',
+                   return_value=['experiments/baseline_full_test']), \
              patch('dashboard.services.runtime.subprocess.run', return_value=SimpleNamespace(returncode=1)), \
              patch('dashboard.services.runtime.subprocess.Popen') as popen:
             with self.assertRaisesRegex(RuntimeError, 'Docker'):
-                manager.start('honest', 10)
+                manager.start('honest', 10, 'smoke', 'experiments/baseline_full_test')
             popen.assert_not_called()
+
+    def test_selected_mode_and_baseline_are_passed_to_launcher(self):
+        from types import SimpleNamespace
+        import tempfile
+        manager = runtime.RunManager()
+        baseline = 'experiments/baseline_full_selected'
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(runtime, 'EXPERIMENTS', Path(temporary)), \
+             patch('pathlib.Path.is_file', return_value=True), \
+             patch('dashboard.services.runtime.list_compatible_baselines', return_value=[baseline]), \
+             patch('dashboard.services.runtime.subprocess.run', return_value=SimpleNamespace(returncode=0)), \
+             patch('dashboard.services.runtime.subprocess.Popen') as popen:
+            manager.start('honest', 10, 'full', baseline)
+        args = popen.call_args.args[0]
+        self.assertIn('--mode', args)
+        self.assertEqual(args[args.index('--mode') + 1], 'full')
+        self.assertIn('--baseline-run', args)
+        self.assertEqual(args[args.index('--baseline-run') + 1], baseline)
+
+    def test_unavailable_baseline_is_rejected_before_launch(self):
+        manager = runtime.RunManager()
+        with patch('pathlib.Path.is_file', return_value=True), \
+             patch('dashboard.services.runtime.list_compatible_baselines',
+                   return_value=['experiments/baseline_full_valid']), \
+             patch('dashboard.services.runtime.subprocess.Popen') as popen:
+            with self.assertRaisesRegex(ValueError, 'Baseline'):
+                manager.start('honest', 10, 'smoke', 'experiments/baseline_full_unknown')
+            popen.assert_not_called()
+
+    def test_poisoning_stays_one_round_even_if_full_is_requested(self):
+        from types import SimpleNamespace
+        import tempfile
+        manager = runtime.RunManager()
+        baseline = 'experiments/baseline_full_selected'
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(runtime, 'EXPERIMENTS', Path(temporary)), \
+             patch('pathlib.Path.is_file', return_value=True), \
+             patch('dashboard.services.runtime.list_compatible_baselines', return_value=[baseline]), \
+             patch('dashboard.services.runtime.subprocess.run', return_value=SimpleNamespace(returncode=0)), \
+             patch('dashboard.services.runtime.subprocess.Popen') as popen:
+            manager.start('poison_before_commit', 10, 'full', baseline)
+        args = popen.call_args.args[0]
+        self.assertEqual(args[args.index('--mode') + 1], 'smoke')
+        self.assertIn('--attack', args)
+        self.assertEqual(manager.run_mode, 'smoke')
 
 
 if __name__ == '__main__':

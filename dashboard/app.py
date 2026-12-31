@@ -12,7 +12,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from dashboard.services.results import list_runs, result_label, run_path, snapshot
+from dashboard.services.results import (list_compatible_baselines, list_runs, result_label,
+                                        run_path, snapshot)
 from dashboard.services.runtime import RunManager, docker_services
 
 st.set_page_config(page_title="SGOD Monitor", page_icon="◈", layout="wide",
@@ -51,6 +52,18 @@ p {color:#53647a;}
 div.stButton > button[kind="primary"] {background:#087f70;border:0;border-radius:9px;color:white;font-weight:700;}
 div.stButton > button {border-radius:9px;}
 [data-testid="stDataFrame"] {border-radius:10px;overflow:hidden;}
+[data-testid="stSidebar"] [data-testid="stButton"] {width:100%;margin:.18rem 0;}
+[data-testid="stSidebar"] [data-testid="stButton"] button {
+    width:100%;height:46px;justify-content:flex-start;text-align:left;
+    background:transparent!important;border:1px solid rgba(207,220,235,.12)!important;
+    color:#d7e1ef!important;border-radius:10px;padding:0 .9rem;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover {
+    background:rgba(85,217,191,.12)!important;border-color:rgba(85,217,191,.35)!important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] {
+    background:rgba(85,217,191,.16)!important;border-color:#55d9bf!important;color:#fff!important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -83,10 +96,8 @@ def node_card(name: str, service: dict | None, docker_available: bool | None):
     st.markdown(f'<div class="node"><div class="node-name">{name}</div><div class="node-state"><span class="dot {dot}"></span>{text}</div></div>', unsafe_allow_html=True)
 
 
-def details(data: dict, live: bool):
-    acceptance = data["acceptance"]
+def run_summary(data: dict, live: bool):
     history = data["history"]
-    guard = data["guard"]
     metrics = next((h.get("validation", {}) for h in reversed(history)
                     if isinstance(h, dict) and h.get("round", 0) > 0), {})
     completed = sum(1 for h in history if isinstance(h, dict) and h.get("round", 0) > 0)
@@ -107,6 +118,8 @@ def details(data: dict, live: bool):
             st.line_chart(pd.DataFrame(points).set_index("Vòng"), height=200, width="stretch")
             st.caption("Vòng 0 là mô hình khởi tạo trước huấn luyện.")
 
+
+def node_status(data: dict):
     st.markdown("## Trạng thái các thành phần")
     project = data.get("meta", {}).get("project_name")
     docker = docker_services(project)
@@ -121,6 +134,15 @@ def details(data: dict, live: bool):
     for index, (key, label) in enumerate(roles):
         with cols[index % 4]:
             node_card(label, docker["services"].get(key), docker["available"])
+
+
+def security_details(data: dict):
+    guard = data["guard"]
+    acceptance = data["acceptance"]
+    st.markdown('<div class="note">Kiểm tra L2 chỉ phát hiện một số cập nhật có độ lớn bất thường. Hash và chữ ký kiểm tra tính toàn vẹn, không chứng minh trọng số lành tính.</div>', unsafe_allow_html=True)
+    baseline = data["meta"].get("baseline_run") or data["meta"].get("config", {}).get("baseline_run")
+    if baseline:
+        st.caption("Baseline đầu vào: " + Path(baseline).name)
 
     left, right = st.columns([1.4, 1], gap="large")
     with left:
@@ -187,40 +209,15 @@ def progress_log(info: dict, data: dict | None):
         st.caption("Chưa có nhật ký để hiển thị.")
 
 
-st.sidebar.markdown('<div class="brand">◈ SGOD<span>.</span></div><div class="brand-sub">Federated security monitor</div>', unsafe_allow_html=True)
-st.sidebar.markdown("---")
-page = st.sidebar.radio("KHÔNG GIAN LÀM VIỆC", ["Tổng quan", "Huấn luyện", "Bảo mật", "Lịch sử"], label_visibility="collapsed")
+st.sidebar.markdown('<div class="brand">◈ SGOD</div><div class="brand-sub">Federated security monitor</div>', unsafe_allow_html=True)
 st.sidebar.markdown("---")
 st.sidebar.caption("SGOD IDS · Nhóm 6")
 st.sidebar.caption("Mô phỏng cục bộ · Dữ liệu Validation")
-
 st.markdown('<div class="eyebrow">SGOD / Federated Learning + Blockchain</div>', unsafe_allow_html=True)
-st.title({"Tổng quan": "Tổng quan hệ thống", "Huấn luyện": "Điều khiển huấn luyện", "Bảo mật": "Giám sát bảo mật", "Lịch sử": "Lịch sử phiên chạy"}[page])
-
-if page == "Tổng quan":
-    st.markdown('<div class="hero"><div class="tag">HỆ THỐNG MÔ PHỎNG</div><div class="hero-title">Theo dõi một vòng học liên kết, từ client đến blockchain.</div><p>Quan sát huấn luyện CNN, trạng thái các node và kiểm tra cập nhật trước FedAvg trên một màn hình.</p></div>', unsafe_allow_html=True)
-
-if page == "Huấn luyện":
-    st.caption("Mỗi lần bắt đầu sẽ tạo một phiên smoke mới, dùng dữ liệu và cấu hình hiện có. Quá trình có thể mất vài phút.")
-    with st.form("start_run"):
-        a, b = st.columns([2, 1])
-        with a:
-            mode = st.selectbox("Kịch bản", ["Phiên bình thường", "Giả lập poisoning"],
-                                help="Giả lập poisoning khuếch đại cập nhật của client 1 trước khi ghi hash.")
-        with b:
-            ratio = st.number_input("Ngưỡng × trung vị L2", min_value=1.1, max_value=1000.0, value=10.0, step=0.5)
-        submitted = st.form_submit_button("Bắt đầu phiên smoke", type="primary", width="stretch")
-    if submitted:
-        try:
-            manager().start("honest" if mode == "Phiên bình thường" else "poison_before_commit", float(ratio))
-            st.success("Đã bắt đầu khởi chạy. Chờ tạo phiên và theo dõi nhật ký bên dưới.")
-        except (ValueError, RuntimeError, OSError) as error:
-            st.error(str(error))
-    st.caption("Ngưỡng 10 là thử nghiệm; kiểm tra độ lớn không đảm bảo phát hiện mọi kiểu poisoning. Không đóng tiến trình Streamlit khi phiên đang chạy.")
 
 
 @st.fragment(run_every="4s")
-def monitor():
+def monitor(page: str):
     info = manager().info()
     runs = list_runs()
     names = [p.name for p in runs]
@@ -239,17 +236,27 @@ def monitor():
         return
     if st.session_state.get("selected_run") not in names:
         st.session_state["selected_run"] = names[0]
-    selected = st.selectbox("Phiên đang xem", names, key="selected_run")
+    selected = st.session_state["selected_run"]
+    if page != "Huấn luyện":
+        index = names.index(selected) if selected in names else 0
+        selected = st.selectbox(
+            "Phiên đang xem",
+            names,
+            index=index,
+            key=f"selected_run_{page}",
+        )
+        st.session_state["selected_run"] = selected
     path = run_path(selected)
     if not path:
         st.warning("Không tìm thấy thư mục của phiên.")
         return
     data = snapshot(path)
     live = info.get("run") == selected and info["state"] == "running"
-    if live:
-        st.caption("● PHIÊN ĐANG CHẠY TỪ GIAO DIỆN · Cập nhật mỗi 4 giây")
-    else:
-        st.caption("KẾT QUẢ ĐÃ LƯU / TRẠNG THÁI ĐỘNG ĐƯỢC KIỂM TRA LẠI")
+    if page != "Huấn luyện":
+        if live:
+            st.caption("● PHIÊN ĐANG CHẠY TỪ GIAO DIỆN · Cập nhật mỗi 4 giây")
+        else:
+            st.caption("KẾT QUẢ ĐÃ LƯU / TRẠNG THÁI ĐỘNG ĐƯỢC KIỂM TRA LẠI")
     if page == "Lịch sử":
         rows = []
         for run in runs[:100]:
@@ -258,13 +265,117 @@ def monitor():
             rows.append({"Phiên": run.name, "Kịch bản": item["meta"].get("phase3", {}).get("kind", "—"), "Kết quả": label})
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         st.caption("Chọn phiên phía trên để xem chi tiết. Các phiên được lưu trên máy hiện tại.")
-    details(data, live)
     if page == "Huấn luyện":
         if info.get("run") and info["run"] != selected:
             st.caption("Nhật ký khởi chạy bên dưới thuộc phiên được bắt đầu từ giao diện; kết quả phía trên thuộc phiên đã chọn.")
         progress_log(info, data)
     elif page == "Bảo mật":
-        st.markdown('<div class="note">Kiểm tra L2 chỉ phát hiện một số cập nhật có độ lớn bất thường. Hash và chữ ký kiểm tra tính toàn vẹn, không chứng minh trọng số lành tính.</div>', unsafe_allow_html=True)
+        security_details(data)
+    else:
+        run_summary(data, live)
+        node_status(data)
 
 
-monitor()
+if "page" not in st.session_state:
+    st.session_state["page"] = "Tổng quan"
+
+nav_items = [
+    ("Tổng quan", "◫"),
+    ("Huấn luyện", "▶"),
+    ("Bảo mật", "◆"),
+    ("Lịch sử", "◷"),
+]
+# st.sidebar.markdown("#### KHÔNG GIAN LÀM VIỆC")
+for label, icon in nav_items:
+    if st.sidebar.button(
+        f"{icon}  {label}",
+        key=f"nav_{label}",
+        type="primary" if st.session_state["page"] == label else "secondary",
+        width="stretch",
+    ):
+        st.session_state["page"] = label
+        st.rerun()
+
+page = st.session_state["page"]
+
+if page == "Tổng quan":
+    st.title("Tổng quan hệ thống")
+    st.markdown('<div class="hero"><div class="tag">HỆ THỐNG MÔ PHỎNG</div><div class="hero-title">Theo dõi một vòng học liên kết, từ client đến blockchain.</div><p>Quan sát huấn luyện CNN, trạng thái các node và kiểm tra cập nhật trước FedAvg trên một màn hình.</p></div>', unsafe_allow_html=True)
+    monitor("Tổng quan")
+
+elif page == "Huấn luyện":
+    st.title("Điều khiển huấn luyện")
+    st.caption("Chọn kịch bản, số vòng và baseline đã nghiệm thu để bắt đầu phiên kiểm thử.")
+    scenario = st.selectbox(
+        "Kịch bản",
+        ["Phiên bình thường", "Giả lập poisoning"],
+        help="Poisoning khuếch đại cập nhật của client 1 trước khi ghi hash.",
+    )
+    run_options = ["Smoke · 1 vòng"] if scenario == "Giả lập poisoning" else [
+        "Smoke · 1 vòng", "Full · 10 vòng"
+    ]
+    run_label = st.selectbox(
+        "Chế độ chạy",
+        run_options,
+        help="Kịch bản poisoning hiện được giữ ở một vòng để kiểm thử hành vi chặn.",
+    )
+    run_mode = "full" if run_label.startswith("Full") else "smoke"
+
+    baseline_error = None
+    try:
+        baselines = list_compatible_baselines()
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        baselines = []
+        baseline_error = str(error)
+    if baselines:
+        baseline_run = st.selectbox(
+            "Baseline full đã nghiệm thu",
+            baselines,
+            format_func=lambda value: Path(value).name,
+            help="Chỉ hiển thị baseline tương thích với dữ liệu Phase 1 và cấu hình hiện tại.",
+        )
+    else:
+        baseline_run = None
+        st.warning(
+            baseline_error
+            or "Chưa có baseline full tương thích. Chạy `python scripts/project.py baseline --mode full` trước."
+        )
+
+    with st.form("start_run"):
+        ratio = st.number_input(
+            "Ngưỡng × trung vị L2",
+            min_value=1.1,
+            max_value=1000.0,
+            value=10.0,
+            step=0.5,
+        )
+        submitted = st.form_submit_button(
+            "Bắt đầu phiên kiểm thử",
+            type="primary",
+            width="stretch",
+            disabled=baseline_run is None,
+        )
+    if submitted and baseline_run is not None:
+        try:
+            manager().start(
+                "honest" if scenario == "Phiên bình thường" else "poison_before_commit",
+                float(ratio),
+                run_mode,
+                baseline_run,
+            )
+            st.success("Đã bắt đầu khởi chạy. Chờ tạo phiên và theo dõi nhật ký bên dưới.")
+        except (ValueError, RuntimeError, OSError) as error:
+            st.error(str(error))
+    if scenario == "Giả lập poisoning":
+        st.caption("Kịch bản poisoning chạy một vòng, kể cả khi chọn chế độ Full. Ngưỡng L2 chỉ là thử nghiệm, không bảo đảm phát hiện mọi kiểu poisoning.")
+    else:
+        st.caption("Không đóng tiến trình Streamlit khi phiên đang chạy.")
+    monitor("Huấn luyện")
+
+elif page == "Bảo mật":
+    st.title("Giám sát bảo mật")
+    monitor("Bảo mật")
+
+else:
+    st.title("Lịch sử phiên chạy")
+    monitor("Lịch sử")

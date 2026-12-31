@@ -87,8 +87,15 @@ class StrictFedAvg(FedAvg):
 
     def _aggregate_checked(self, server_round, replies):
         replies = list(replies)
-        if len(replies) != 3 or any(reply.has_error() for reply in replies):
-            raise ValueError("Round aborted: three successful replies are required")
+        if len(replies) != 3:
+            raise ValueError(f"Round aborted: expected three replies, received {len(replies)}")
+        errors = [
+            dict(node_id=reply.metadata.src_node_id,
+                 code=reply.error.code, reason=reply.error.reason)
+            for reply in replies if reply.has_error()
+        ]
+        if errors:
+            raise ValueError(f"Round aborted: client error replies: {errors}")
         if {reply.metadata.src_node_id for reply in replies} != self.dispatched_nodes:
             raise ValueError("Round reply node identities do not match dispatch")
         seen, updates, clients, proofs = set(), [], [], []

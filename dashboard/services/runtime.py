@@ -10,7 +10,8 @@ import threading
 import uuid
 from pathlib import Path
 
-from dashboard.services.results import EXPERIMENTS, ROOT, run_path, tail
+from dashboard.services.results import (EXPERIMENTS, ROOT, list_compatible_baselines,
+                                        run_path, tail)
 
 
 class RunManager:
@@ -19,13 +20,16 @@ class RunManager:
         self.process = None
         self.output_path = None
         self.mode = None
+        self.run_mode = None
         self.launch_error = None
 
-    def start(self, mode: str, ratio: float):
+    def start(self, mode: str, ratio: float, run_mode: str, baseline_run: str):
         if mode not in ("honest", "poison_before_commit"):
             raise ValueError("Kịch bản không hợp lệ")
         if not math.isfinite(ratio) or not 1 < ratio <= 1000:
             raise ValueError("Ngưỡng phải lớn hơn 1 và không quá 1000")
+        if run_mode not in ("smoke", "full"):
+            raise ValueError("Chế độ chạy không hợp lệ")
         with self.lock:
             if self.process is not None and self.process.poll() is None:
                 raise RuntimeError("Một phiên đã được bắt đầu từ giao diện")
@@ -33,6 +37,8 @@ class RunManager:
                 raise RuntimeError("Chưa có dữ liệu đã chuẩn bị. Hãy chạy python scripts/project.py data trước.")
             if not (ROOT / "reports/blockchain_current.json").is_file():
                 raise RuntimeError("Chưa có mạng blockchain đã chuẩn bị. Hãy chạy python scripts/project.py blockchain prepare trước.")
+            if baseline_run not in list_compatible_baselines():
+                raise ValueError("Baseline đã chọn không tương thích hoặc chưa nghiệm thu.")
             try:
                 check = subprocess.run(["docker", "info", "--format", "{{.ServerVersion}}"],
                                        capture_output=True, timeout=12)
@@ -43,13 +49,16 @@ class RunManager:
             log_dir = EXPERIMENTS / "dashboard_logs"
             log_dir.mkdir(parents=True, exist_ok=True)
             self.output_path = log_dir / f"dashboard_{uuid.uuid4().hex}.log"
+            actual_run_mode = "smoke" if mode == "poison_before_commit" else run_mode
             args = [sys.executable, "-u", str(ROOT / "scripts" / "run_phase3.py"),
-                    "--mode", "smoke", "--update-norm-ratio", str(ratio)]
+                    "--mode", actual_run_mode, "--update-norm-ratio", str(ratio),
+                    "--baseline-run", baseline_run]
             if mode == "poison_before_commit":
                 args += ["--attack", "poison_before_commit"]
             # No shell, no arbitrary command, no global process termination.
             env = dict(os.environ, PYTHONUTF8="1", PYTHONUNBUFFERED="1")
             self.mode = mode
+            self.run_mode = actual_run_mode
             self.launch_error = None
             try:
                 with self.output_path.open("wb") as output:
@@ -72,7 +81,8 @@ class RunManager:
         directory = run_path(Path(match.group(1).strip()).name) if match else None
         code = process.poll()
         return {"state": "running" if code is None else ("finished" if code == 0 else "failed"),
-                "returncode": code, "mode": mode, "run": directory.name if directory else None,
+                "returncode": code, "mode": mode, "run_mode": self.run_mode,
+                "run": directory.name if directory else None,
                 "log": log, "error": launch_error}
 
 
